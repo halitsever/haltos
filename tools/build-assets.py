@@ -238,7 +238,8 @@ def site_wordmark(html_path):
     cw, ch = 10, 20
     cols = max(map(len, rows))
     w, h = (cols + 3) * cw, len(rows) * ch
-    parts = [f'<svg class="wm" viewBox="0 0 {w} {h}" role="img" aria-label="HaltOS">']
+    # The page's h1 carries the name as text; the SVG's hex <text> cells would otherwise become the heading text.
+    parts = [f'<svg class="wm" viewBox="0 0 {w} {h}" aria-hidden="true" focusable="false">']
     for r, line in enumerate(rows):
         for c, char in enumerate(line):
             rects = cell_rects(char, c * cw, r * ch, cw, ch)
