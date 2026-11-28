@@ -404,19 +404,48 @@ install_system() {
         log "sddm theme installed (used when sddm is the active display manager)"
     fi
 
+    install_plymouth
+    install_update_check
+    log "system branding installed. reconnect via SSH to see the new MOTD."
+}
+
+PLYMOUTH_THEMES=/usr/share/plymouth/themes
+PLYMOUTH_THEME=$PLYMOUTH_THEMES/haltos/haltos.plymouth
+
+# Rebuilding the initramfs only matters when the kernel actually shows a splash.
+shows_splash() { grep -qw splash /proc/cmdline; }
+
+install_plymouth() {
     if command -v plymouth-set-default-theme >/dev/null; then
-        rm -rf /usr/share/plymouth/themes/haltos
-        cp -r "$HERE/plymouth/haltos" /usr/share/plymouth/themes/
-        # Rebuilding the initramfs only matters when the kernel actually shows a splash.
-        if grep -qw splash /proc/cmdline; then
+        rm -rf "$PLYMOUTH_THEMES/haltos"
+        cp -r "$HERE/plymouth/haltos" "$PLYMOUTH_THEMES/"
+        if shows_splash; then
             plymouth-set-default-theme -R haltos
         else
             plymouth-set-default-theme haltos
-            log "plymouth theme set; add 'splash' to the kernel command line to see it"
         fi
+    elif [ -d "$PLYMOUTH_THEMES" ] && command -v update-alternatives >/dev/null; then
+        # Ubuntu ships no plymouth-set-default-theme and picks the theme through the default.plymouth alternative.
+        rm -rf "$PLYMOUTH_THEMES/haltos"
+        cp -r "$HERE/plymouth/haltos" "$PLYMOUTH_THEMES/"
+        update-alternatives --quiet --install "$PLYMOUTH_THEMES/default.plymouth" default.plymouth "$PLYMOUTH_THEME" 150
+        update-alternatives --quiet --set default.plymouth "$PLYMOUTH_THEME"
+        if shows_splash; then update-initramfs -u; fi
+    else
+        return 0
     fi
-    install_update_check
-    log "system branding installed. reconnect via SSH to see the new MOTD."
+    shows_splash || log "plymouth theme set; add 'splash' to the kernel command line and rebuild the initramfs to see it"
+}
+
+undo_plymouth() {
+    [ -d "$PLYMOUTH_THEMES/haltos" ] || return 0
+    if command -v plymouth-set-default-theme >/dev/null; then
+        plymouth-set-default-theme --reset
+    elif update-alternatives --list default.plymouth 2>/dev/null | grep -qx "$PLYMOUTH_THEME"; then
+        update-alternatives --quiet --remove default.plymouth "$PLYMOUTH_THEME"
+        if shows_splash; then update-initramfs -u; fi
+    fi
+    rm -rf "$PLYMOUTH_THEMES/haltos"
 }
 
 CONF=/etc/haltos.conf
@@ -503,7 +532,8 @@ finish_update() {
 install_update_check() {
     printf '[Unit]\nDescription=Check for a newer HaltOS release\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nType=oneshot\nExecStart=%s/install.sh check-update\n' \
         "$HERE" >/etc/systemd/system/haltos-update-check.service
-    printf '[Unit]\nDescription=Check for a newer HaltOS release every day\n\n[Timer]\nOnBootSec=5min\nOnUnitActiveSec=1d\nRandomizedDelaySec=1h\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n' \
+    # No Persistent=: it only applies to OnCalendar, and OnBootSec already catches up after downtime.
+    printf '[Unit]\nDescription=Check for a newer HaltOS release every day\n\n[Timer]\nOnBootSec=5min\nOnUnitActiveSec=1d\nRandomizedDelaySec=1h\n\n[Install]\nWantedBy=timers.target\n' \
         >/etc/systemd/system/haltos-update-check.timer
     systemctl daemon-reload
     systemctl enable -q --now haltos-update-check.timer
@@ -532,10 +562,7 @@ undo_system() {
     systemctl disable -q --now haltos-update-check.timer 2>/dev/null || true
     rm -rf /etc/systemd/system/haltos-update-check.service /etc/systemd/system/haltos-update-check.timer "$CONF" "$STATE"
     systemctl daemon-reload
-    if command -v plymouth-set-default-theme >/dev/null && [ -d /usr/share/plymouth/themes/haltos ]; then
-        plymouth-set-default-theme --reset
-        rm -rf /usr/share/plymouth/themes/haltos
-    fi
+    undo_plymouth
     log "system branding removed: $(. /etc/os-release && echo "$PRETTY_NAME")"
 }
 

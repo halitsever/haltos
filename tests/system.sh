@@ -18,12 +18,20 @@ diversions() { dpkg-divert --list | grep -cE '/usr/lib/os-release|/etc/lsb-relea
 
 echo "== dependencies"
 apt-get update -qq
-apt-get install -y -qq curl gpg lsb-release libkf6config-bin >/dev/null
-# A container has no systemd, so the update timer is recorded instead of started.
+apt-get install -y -qq curl gpg lsb-release libkf6config-bin plymouth >/dev/null
+# A container has no systemd and no kernel, so the update timer and initramfs rebuilds are recorded instead of run.
 shim=$(mktemp -d)
-printf '#!/bin/sh\necho "$*" >>%s/systemctl.log\n' "$shim" >"$shim/systemctl"
-chmod +x "$shim/systemctl"
+for cmd in systemctl update-initramfs; do
+    printf '#!/bin/sh\necho "$*" >>%s/%s.log\n' "$shim" "$cmd" >"$shim/$cmd"
+    chmod +x "$shim/$cmd"
+    : >"$shim/$cmd.log"
+done
 export PATH="$shim:$PATH"
+plymouth_theme() { { update-alternatives --query default.plymouth 2>/dev/null || true; } | sed -n 's/^Value: //p'; }
+rebuilds() { grep -c '^-u$' "$shim/update-initramfs.log" || true; }
+# The container shares the host's kernel command line, which decides whether the initramfs is rebuilt.
+if grep -qw splash /proc/cmdline; then splash_rebuilds=1; else splash_rebuilds=0; fi
+plymouth_before=$(plymouth_theme)
 
 orig=$(mktemp -d)
 cp -a /usr/lib/os-release /etc/lsb-release /etc/issue /etc/skel/.bashrc "$orig/"
@@ -48,6 +56,10 @@ check "kvantum theme installed" test -f /usr/share/Kvantum/HaltMono/HaltMono.kvc
 same "installed VERSION" "$(cat /usr/share/haltos/VERSION)" "$release"
 check "fastfetch banner matches VERSION" grep -q "v${release%.*} // $codename" /usr/share/haltos/fastfetch/haltos.txt
 check "update timer enabled" grep -q 'enable -q --now haltos-update-check.timer' "$shim/systemctl.log"
+check "update timer has no Persistent=" bash -c '! grep -q "^Persistent=" /etc/systemd/system/haltos-update-check.timer'
+check "plymouth theme copied" test -f /usr/share/plymouth/themes/haltos/haltos.script
+same "plymouth default is haltos" "$(plymouth_theme)" /usr/share/plymouth/themes/haltos/haltos.plymouth
+same "initramfs rebuilt only with splash" "$(rebuilds)" "$splash_rebuilds"
 check "VS Code installed" command -v code
 same "one VS Code source" "$(find /etc/apt/sources.list.d -name '*vscode*' | wc -l)" 1
 check "apt sees no duplicate sources" bash -c '! apt-get update 2>&1 | grep -q "configured multiple times"'
@@ -73,5 +85,7 @@ check "login banner removed" test ! -e /etc/update-motd.d/00-haltos
 check "/usr/share/haltos removed" test ! -e /usr/share/haltos
 check "no HaltOS keys in /etc/xdg" bash -c '! grep -rqs "HaltMono\|org.haltos.mono\|HaltOS.profile" /etc/xdg'
 check "/etc/haltos.conf removed" test ! -e /etc/haltos.conf
+check "plymouth theme removed" test ! -e /usr/share/plymouth/themes/haltos
+same "plymouth default restored" "$(plymouth_theme)" "$plymouth_before"
 
 finish

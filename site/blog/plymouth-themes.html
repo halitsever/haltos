@@ -166,9 +166,13 @@ sleep 5
 sudo plymouth quit</code></pre>
 <p>Run it from a text console (Ctrl+Alt+F3), not from inside a graphical session, or the splash and your desktop fight over the screen.</p>
 <h2 id="a-note-on-the-haltos-splash">A note on the HaltOS splash</h2>
-<p>HaltOS ships the theme above and its README lists "a Plymouth splash with a blinking cursor". Its installer only installs the theme when <code>plymouth-set-default-theme</code> exists:</p>
+<p>HaltOS ships the theme above and its README lists "a Plymouth splash with a blinking cursor". Up to release 1.3.0 its installer only installed the theme when <code>plymouth-set-default-theme</code> existed:</p>
 <pre class="post-code"><code>if command -v plymouth-set-default-theme &gt;/dev/null; then</code></pre>
-<p>Because Ubuntu does not ship that script, on Ubuntu, the only system HaltOS supports, this step is skipped today and the HaltOS splash is not installed. The HaltOS README also notes that the splash needs <code>splash</code> on the kernel command line, which many cloud images lack. To use the theme now, copy <code>plymouth/haltos/</code> from the repository into <code>/usr/share/plymouth/themes/haltos/</code> and follow the Ubuntu steps above with <code>haltos/haltos.plymouth</code>.</p>
+<p>Because Ubuntu does not ship that script, on Ubuntu, the only system HaltOS supports, the step was skipped and the HaltOS splash was not installed. Releases after 1.3.0 fall back to the Ubuntu steps above when the script is missing:</p>
+<pre class="post-code"><code>update-alternatives --install /usr/share/plymouth/themes/default.plymouth \
+  default.plymouth /usr/share/plymouth/themes/haltos/haltos.plymouth 150
+update-alternatives --set default.plymouth /usr/share/plymouth/themes/haltos/haltos.plymouth</code></pre>
+<p>The installer runs <code>update-initramfs -u</code> only when <code>splash</code> is on the kernel command line, because without it Plymouth draws nothing. The HaltOS README notes that many cloud images lack the flag; if you add it later, run <code>sudo update-initramfs -u</code> yourself. On a server still on 1.3.0 or earlier, copy <code>plymouth/haltos/</code> from the repository into <code>/usr/share/plymouth/themes/haltos/</code> and follow the Ubuntu steps above with <code>haltos/haltos.plymouth</code>.</p>
 <p>The graphical splash that does appear on HaltOS after login is the Plasma splash (KSplash), which is a different system and part of the <a href="../kde-plasma-theme/">Plasma theme</a>.</p>
 <h2 id="undo">Undo</h2>
 <p>On Ubuntu, <code>sudo update-alternatives --config default.plymouth</code> back to the previous entry, then <code>sudo update-initramfs -u</code>. With the helper script, <code>sudo plymouth-set-default-theme --reset</code> and rebuild. The login screen after the splash is configured separately; see <a href="sddm-themes.html">SDDM themes</a>.</p>
