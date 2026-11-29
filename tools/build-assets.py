@@ -232,6 +232,11 @@ def wallpaper(w, h, seed=0x48, plain=False):
     return scanlines(base, k).convert("RGB")
 
 
+def num(v):
+    """Two decimals without trailing zeros, so 10.00 is written as 10."""
+    return f"{v:.2f}".rstrip("0").rstrip(".")
+
+
 def site_wordmark(html_path):
     """Inlines the wordmark into the site as SVG cells, so it never depends on a web font having box glyphs."""
     rows = banner("HALTOS")
@@ -245,11 +250,10 @@ def site_wordmark(html_path):
             rects = cell_rects(char, c * cw, r * ch, cw, ch)
             if not rects:
                 continue
-            body = "".join(
-                f'<rect x="{x0:.2f}" y="{y0:.2f}" width="{x1 - x0:.2f}" height="{y1 - y0:.2f}"/>' for x0, y0, x1, y1 in rects
-            )
+            # One path per cell keeps the inline SVG small, since every byte counts against the page's text-to-HTML ratio.
+            d = "".join(f"M{num(x0)} {num(y0)}h{num(x1 - x0)}v{num(y1 - y0)}h-{num(x1 - x0)}z" for x0, y0, x1, y1 in rects)
             parts.append(
-                f'<g class="c" data-col="{c}">{body}</g>'
+                f'<path class="c" data-col="{c}" d="{d}"/>'
                 f'<text class="x" x="{c * cw + cw / 2:g}" y="{r * ch + 14.5:g}">0</text>'
             )
     # Block cursor on the last row, one cell after the wordmark, like the desktop mark.
