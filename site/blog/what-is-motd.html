@@ -172,7 +172,7 @@
 printf '\n  %s\n' "$PRETTY_NAME"
 printf '  load   %s\n' "$(cut -d' ' -f1-3 /proc/loadavg)"
 printf '  disk   %s\n\n' "$(df -h / | awk 'NR==2 {print $3 " / " $2}')"</code></pre>
-<p>Save it as <code>/etc/update-motd.d/01-custom</code>, <code>sudo chmod +x</code> it, and log in again over SSH. Keep it fast: every second it spends is a second added to every login. Anything that needs the network belongs in a timer, as above, not in the MOTD script.</p>
+<p>Save it as <code>/etc/update-motd.d/01-custom</code>, <code>sudo chmod +x</code> it, and log in again over SSH. Keep it fast: every second it spends is a second added to every login. Anything that needs the network belongs in a <a href="systemd-timer.html">systemd timer</a>, as above, not in the MOTD script.</p>
 <h2 id="motd-in-games">MOTD in games</h2>
 <p>Search for MOTD and you will also find Minecraft and other game servers. There it means the short message shown in the server list. Same name, unrelated feature.</p>
 <h2 id="faq">Questions</h2>
