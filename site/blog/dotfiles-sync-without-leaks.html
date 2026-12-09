@@ -63,7 +63,7 @@
     <figure class="post-cover"><img src="covers/dotfiles-sync-without-leaks.png" width="1200" height="630" alt=""></figure>
 <p class="post-lede">Publishing your KDE and Claude Code config to a git repository lets every new server look and behave like your own on the first login. It also makes it very easy to publish something you did not mean to. These are the guard rails claude-code-vps uses.</p>
 <h2>Capture, publish, sync</h2>
-<p>On your main machine, <code>claude-vps capture</code> copies the files listed in a manifest into the repository and <code>publish</code> commits and pushes them. Servers run <code>claude-vps sync</code>, by hand or every 30 minutes with a systemd timer, which pulls and applies them. Every file it replaces is backed up first.</p>
+<p>On your main machine, <code>claude-vps capture</code> copies the files listed in a manifest into the repository and <code>publish</code> commits and pushes them. Servers run <code>claude-vps sync</code>, by hand or every 30 minutes with a <a href="systemd-timer.html">systemd timer</a>, which pulls and applies them. Every file it replaces is backed up first.</p>
 <h2>Only what you list</h2>
 <p>Nothing is captured unless it is in the manifest. Credentials are simply never listed: Claude Code's credentials, SSH keys, KWallet and browser profiles stay out by design rather than by filter.</p>
 <h2>Scrub what you do capture</h2>
