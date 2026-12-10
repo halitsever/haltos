@@ -13,11 +13,11 @@
 <meta property="og:title" content="Secure a VPS for remote development: SSH keys, ufw and RDP">
 <meta property="og:description" content="Secure a VPS for remote development with key-only SSH, a default-deny ufw firewall, unattended upgrades and an RDP port you can keep closed to the internet.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/secure-vps-remote-development.html">
-<meta property="og:image" content="https://projects.halit.org/haltos/blog/covers/secure-vps-remote-development.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://projects.halit.org/haltos/blog/covers/secure-vps-remote-development.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://projects.halit.org/haltos/blog/covers/secure-vps-remote-development.png">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/blog/covers/secure-vps-remote-development.jpg">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@
   "@type": "BlogPosting",
   "headline": "Secure a VPS for remote development: SSH keys, ufw and RDP",
   "description": "Secure a VPS for remote development with key-only SSH, a default-deny ufw firewall, unattended upgrades and an RDP port you can keep closed to the internet.",
-  "image": "https://projects.halit.org/haltos/blog/covers/secure-vps-remote-development.png",
+  "image": "https://projects.halit.org/haltos/blog/covers/secure-vps-remote-development.jpg",
   "datePublished": "2026-11-16",
   "author": {
     "@type": "Person",
@@ -60,7 +60,7 @@
   <article>
     <p class="post-meta">16 November 2026, Halit Sever</p>
     <h1>Locking down a remote development VPS: SSH keys, ufw and RDP</h1>
-    <figure class="post-cover"><img src="covers/secure-vps-remote-development.png" width="1200" height="630" alt=""></figure>
+    <figure class="post-cover"><img src="covers/secure-vps-remote-development.jpg" width="1280" height="720" alt=""></figure>
 <p class="post-lede">A development VPS holds your code, your tokens and often your cloud credentials, and it is reachable from the whole internet. A few defaults make it a far smaller target. This is what claude-code-vps sets up, and why.</p>
 <h2>Keys only for SSH</h2>
 <p>Password logins are what automated scanners try all day. Turning them off removes the whole class of attack. claude-code-vps writes a small drop-in instead of editing the main config:</p>

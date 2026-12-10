@@ -13,11 +13,11 @@
 <meta property="og:title" content="KDE Plasma over RDP on a VPS with xrdp">
 <meta property="og:description" content="Run a KDE Plasma desktop on a headless VPS over RDP with xrdp: the X11 session, booting without a display manager and keeping it fast without a GPU.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/kde-plasma-over-rdp-xrdp.html">
-<meta property="og:image" content="https://projects.halit.org/haltos/blog/covers/kde-plasma-over-rdp-xrdp.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://projects.halit.org/haltos/blog/covers/kde-plasma-over-rdp-xrdp.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://projects.halit.org/haltos/blog/covers/kde-plasma-over-rdp-xrdp.png">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/blog/covers/kde-plasma-over-rdp-xrdp.jpg">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@
   "@type": "BlogPosting",
   "headline": "KDE Plasma over RDP on a VPS with xrdp",
   "description": "Run a KDE Plasma desktop on a headless VPS over RDP with xrdp: the X11 session, booting without a display manager and keeping it fast without a GPU.",
-  "image": "https://projects.halit.org/haltos/blog/covers/kde-plasma-over-rdp-xrdp.png",
+  "image": "https://projects.halit.org/haltos/blog/covers/kde-plasma-over-rdp-xrdp.jpg",
   "datePublished": "2026-11-16",
   "author": {
     "@type": "Person",
@@ -60,7 +60,7 @@
   <article>
     <p class="post-meta">16 November 2026, Halit Sever</p>
     <h1>Running a KDE Plasma desktop on a headless VPS through xrdp</h1>
-    <figure class="post-cover"><img src="covers/kde-plasma-over-rdp-xrdp.png" width="1200" height="630" alt=""></figure>
+    <figure class="post-cover"><img src="covers/kde-plasma-over-rdp-xrdp.jpg" width="1280" height="720" alt=""></figure>
 <p class="post-lede">A VPS has no screen, no GPU and nobody sitting in front of it. You can still run a full KDE Plasma desktop on it and reach it from any RDP client. Here is how the pieces fit.</p>
 <h2>xrdp and the X11 session</h2>
 <p><code>xrdp</code> speaks the RDP protocol and <code>xorgxrdp</code> gives it an X server to draw into. Plasma also runs on Wayland, but xrdp sessions use X11, so install the X11 session:</p>

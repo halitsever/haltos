@@ -13,11 +13,11 @@
 <meta property="og:title" content="Generate a Kvantum theme from design tokens">
 <meta property="og:description" content="Generate a Kvantum theme from a few design tokens instead of drawing hundreds of SVG elements, so every widget stays consistent and recolours in one place.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/kvantum-theme-from-design-tokens.html">
-<meta property="og:image" content="https://projects.halit.org/haltos/blog/covers/kvantum-theme-from-design-tokens.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://projects.halit.org/haltos/blog/covers/kvantum-theme-from-design-tokens.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://projects.halit.org/haltos/blog/covers/kvantum-theme-from-design-tokens.png">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/blog/covers/kvantum-theme-from-design-tokens.jpg">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@
   "@type": "BlogPosting",
   "headline": "Generate a Kvantum theme from design tokens",
   "description": "Generate a Kvantum theme from a few design tokens instead of drawing hundreds of SVG elements, so every widget stays consistent and recolours in one place.",
-  "image": "https://projects.halit.org/haltos/blog/covers/kvantum-theme-from-design-tokens.png",
+  "image": "https://projects.halit.org/haltos/blog/covers/kvantum-theme-from-design-tokens.jpg",
   "datePublished": "2026-11-16",
   "author": {
     "@type": "Person",
@@ -60,7 +60,7 @@
   <article>
     <p class="post-meta">16 November 2026, Halit Sever</p>
     <h1>Building a whole Kvantum theme from a handful of design tokens</h1>
-    <figure class="post-cover"><img src="covers/kvantum-theme-from-design-tokens.png" width="1200" height="630" alt=""></figure>
+    <figure class="post-cover"><img src="covers/kvantum-theme-from-design-tokens.jpg" width="1280" height="720" alt=""></figure>
 <p class="post-lede">Kvantum styles every Qt and KDE widget from an SVG file and a config file. A complete theme needs over a thousand SVG elements. HaltOS generates all of them from about a dozen colours taken from shadcn's zinc palette.</p>
 <h2>How Kvantum draws a widget</h2>
 <p>For each widget type, the <code>.kvconfig</code> names an element, say <code>button</code>. Kvantum then looks up nine pieces per state in the SVG: <code>button-normal-topleft</code>, <code>button-normal-top</code>, and so on around the edges, plus <code>button-normal</code> for the middle. It stretches the edges and keeps the corners, so one small drawing fits a button of any size. States are <code>normal</code>, <code>focused</code> (hover), <code>pressed</code>, <code>toggled</code> and <code>disabled</code>.</p>

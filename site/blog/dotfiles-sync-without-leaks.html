@@ -13,11 +13,11 @@
 <meta property="og:title" content="Keep your dotfiles in git without leaking private files">
 <meta property="og:description" content="Keep dotfiles in a public git repo without leaking private files: scrub home paths, drop history, skip binary files and keep a per-machine local-only list.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/dotfiles-sync-without-leaks.html">
-<meta property="og:image" content="https://projects.halit.org/haltos/blog/covers/dotfiles-sync-without-leaks.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://projects.halit.org/haltos/blog/covers/dotfiles-sync-without-leaks.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://projects.halit.org/haltos/blog/covers/dotfiles-sync-without-leaks.png">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/blog/covers/dotfiles-sync-without-leaks.jpg">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@
   "@type": "BlogPosting",
   "headline": "Keep your dotfiles in git without leaking private files",
   "description": "Keep dotfiles in a public git repo without leaking private files: scrub home paths, drop history, skip binary files and keep a per-machine local-only list.",
-  "image": "https://projects.halit.org/haltos/blog/covers/dotfiles-sync-without-leaks.png",
+  "image": "https://projects.halit.org/haltos/blog/covers/dotfiles-sync-without-leaks.jpg",
   "datePublished": "2026-11-16",
   "author": {
     "@type": "Person",
@@ -60,7 +60,7 @@
   <article>
     <p class="post-meta">16 November 2026, Halit Sever</p>
     <h1>Dotfiles in a public repo, with nothing private in it</h1>
-    <figure class="post-cover"><img src="covers/dotfiles-sync-without-leaks.png" width="1200" height="630" alt=""></figure>
+    <figure class="post-cover"><img src="covers/dotfiles-sync-without-leaks.jpg" width="1280" height="720" alt=""></figure>
 <p class="post-lede">Publishing your KDE and Claude Code config to a git repository lets every new server look and behave like your own on the first login. It also makes it very easy to publish something you did not mean to. These are the guard rails claude-code-vps uses.</p>
 <h2>Capture, publish, sync</h2>
 <p>On your main machine, <code>claude-vps capture</code> copies the files listed in a manifest into the repository and <code>publish</code> commits and pushes them. Servers run <code>claude-vps sync</code>, by hand or every 30 minutes with a <a href="systemd-timer.html">systemd timer</a>, which pulls and applies them. Every file it replaces is backed up first.</p>

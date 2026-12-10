@@ -13,11 +13,11 @@
 <meta property="og:title" content="Self-updating shell scripts without the footguns">
 <meta property="og:description" content="A self-updating shell script can run half the old file and half the new. How HaltOS updates safely with git, follows release tags and reports new versions.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/safe-self-updating-shell-scripts.html">
-<meta property="og:image" content="https://projects.halit.org/haltos/blog/covers/safe-self-updating-shell-scripts.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://projects.halit.org/haltos/blog/covers/safe-self-updating-shell-scripts.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://projects.halit.org/haltos/blog/covers/safe-self-updating-shell-scripts.png">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/blog/covers/safe-self-updating-shell-scripts.jpg">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@
   "@type": "BlogPosting",
   "headline": "Self-updating shell scripts without the footguns",
   "description": "A self-updating shell script can run half the old file and half the new. How HaltOS updates safely with git, follows release tags and reports new versions.",
-  "image": "https://projects.halit.org/haltos/blog/covers/safe-self-updating-shell-scripts.png",
+  "image": "https://projects.halit.org/haltos/blog/covers/safe-self-updating-shell-scripts.jpg",
   "datePublished": "2026-11-16",
   "author": {
     "@type": "Person",
@@ -60,7 +60,7 @@
   <article>
     <p class="post-meta">16 November 2026, Halit Sever</p>
     <h1>How HaltOS updates itself without running half a script</h1>
-    <figure class="post-cover"><img src="covers/safe-self-updating-shell-scripts.png" width="1200" height="630" alt=""></figure>
+    <figure class="post-cover"><img src="covers/safe-self-updating-shell-scripts.jpg" width="1280" height="720" alt=""></figure>
 <p class="post-lede">HaltOS is mostly a shell script, and <code>sudo haltos update</code> replaces that script while it runs. That is more dangerous than it sounds. These are the patterns that make it safe.</p>
 <h2>Bash reads your script while it runs</h2>
 <p>Bash does not load a script into memory before running it. It reads as it goes. If <code>git pull</code> rewrites the file halfway through, bash carries on reading at the same byte offset, now in the middle of the new file, and runs whatever it finds there.</p>

@@ -13,11 +13,11 @@
 <meta property="og:title" content="Run several Claude Code agents in parallel with git worktrees">
 <meta property="og:description" content="Two Claude Code agents in one checkout will edit the same files. Give each agent its own git worktree and branch, and run them side by side with claudegrid.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/parallel-claude-code-agents-git-worktrees.html">
-<meta property="og:image" content="https://projects.halit.org/haltos/blog/covers/parallel-claude-code-agents-git-worktrees.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://projects.halit.org/haltos/blog/covers/parallel-claude-code-agents-git-worktrees.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://projects.halit.org/haltos/blog/covers/parallel-claude-code-agents-git-worktrees.png">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/blog/covers/parallel-claude-code-agents-git-worktrees.jpg">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@
   "@type": "BlogPosting",
   "headline": "Run several Claude Code agents in parallel with git worktrees",
   "description": "Two Claude Code agents in one checkout will edit the same files. Give each agent its own git worktree and branch, and run them side by side with claudegrid.",
-  "image": "https://projects.halit.org/haltos/blog/covers/parallel-claude-code-agents-git-worktrees.png",
+  "image": "https://projects.halit.org/haltos/blog/covers/parallel-claude-code-agents-git-worktrees.jpg",
   "datePublished": "2026-11-16",
   "author": {
     "@type": "Person",
@@ -60,7 +60,7 @@
   <article>
     <p class="post-meta">16 November 2026, Halit Sever</p>
     <h1>One git worktree per agent: Claude Code in parallel without collisions</h1>
-    <figure class="post-cover"><img src="covers/parallel-claude-code-agents-git-worktrees.png" width="1200" height="630" alt=""></figure>
+    <figure class="post-cover"><img src="covers/parallel-claude-code-agents-git-worktrees.jpg" width="1280" height="720" alt=""></figure>
 <p class="post-lede">One Claude Code agent per task is the easy part. The moment you run a second one in the same checkout, both agents edit the same files and step on each other. Git worktrees fix that, and claudegrid sets them up for you.</p>
 <h2>The problem with one checkout</h2>
 <p>A repository has one working directory. If one agent refactors the API while another fixes a test, they share that directory: the second agent sees half-finished edits from the first, runs tests against code that is mid-change, and may overwrite a file the other just wrote. The result is a mess you have to untangle by hand.</p>
