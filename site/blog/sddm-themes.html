@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SDDM Themes: Install and Change the KDE Login Screen</title>
-<meta name="description" content="SDDM themes explained: where they live, the files a Qt 6 theme needs, how to switch from System Settings or the terminal, test mode, and why xrdp skips them.">
+<title>SDDM Themes: Install and Change the KDE Plasma 6 Login Screen</title>
+<meta name="description" content="Install and change SDDM themes on KDE Plasma 6: Qt 6 themes that load, the terminal config, test mode, why a theme falls back, and Plasma Login Manager.">
 <link rel="canonical" href="https://projects.halit.org/haltos/blog/sddm-themes.html">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HaltOS">
-<meta property="og:title" content="SDDM Themes: Install and Change the KDE Login Screen">
-<meta property="og:description" content="SDDM themes explained: where they live, the files a Qt 6 theme needs, how to switch from System Settings or the terminal, test mode, and why xrdp skips them.">
+<meta property="og:title" content="SDDM Themes: Install and Change the KDE Plasma 6 Login Screen">
+<meta property="og:description" content="Install and change SDDM themes on KDE Plasma 6: Qt 6 themes that load, the terminal config, test mode, why a theme falls back, and Plasma Login Manager.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/sddm-themes.html">
 <meta property="og:image" content="https://projects.halit.org/haltos/assets/screens/login.png">
 <meta property="og:image:width" content="1512">
@@ -30,12 +30,12 @@
     {
       "@type": "BlogPosting",
       "headline": "Installing and switching SDDM login screen themes",
-      "description": "SDDM themes explained: where they live, the files a Qt 6 theme needs, how to switch from System Settings or the terminal, test mode, and why xrdp skips them.",
+      "description": "Install and change SDDM themes on KDE Plasma 6: Qt 6 themes that load, the terminal config, test mode, why a theme falls back, and Plasma Login Manager.",
       "image": "https://projects.halit.org/haltos/assets/screens/login.png",
       "datePublished": "2026-11-28",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-10",
       "inLanguage": "en",
-      "keywords": "sddm themes",
+      "keywords": "sddm themes, kde login screen theme, plasma login manager",
       "author": {
         "@type": "Person",
         "name": "Halit Sever",
@@ -97,6 +97,22 @@
             "@type": "Answer",
             "text": "RDP sessions through xrdp log in with xrdp's own login dialog and never start SDDM, so the theme is only seen on a local display."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my SDDM theme not changing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually the theme has no QtVersion=6 line, the Qt 5 greeter is not installed, and SDDM loads its fallback theme. journalctl -b -u sddm shows \"Using fallback theme\" when that happens. Otherwise another config file sets Current= after yours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Plasma Login Manager use SDDM themes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Plasma Login Manager does not load QML themes; you set its wallpaper and other options in System Settings under Login Screen. For a custom theme, switch the display manager back to SDDM."
+          }
         }
       ]
     }
@@ -122,10 +138,10 @@
 
 <main id="main" class="post">
   <article>
-    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-10">10 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
     <h1>Installing and switching SDDM login screen themes</h1>
     <figure class="post-figure"><img src="../assets/screens/login.png" width="1512" height="949" alt="The HaltOS SDDM theme: a dark login card with user name and password fields and a white sign in button"><figcaption>The HaltOS SDDM theme: a dark login card with user name and password fields and a white sign in button</figcaption></figure>
-<p class="post-lede">SDDM is the login screen KDE Plasma uses. Its look comes from a theme: a folder of QML and images that the greeter loads. This post covers where themes live, how to switch them with or without a desktop, how to test one safely, and the catch for remote desktops, using the HaltOS theme as the example.</p>
+<p class="post-lede">SDDM is the login screen KDE Plasma uses. Its look comes from a theme: a folder of QML and images that the greeter loads. This post covers where themes live, which popular themes load on Plasma 6, how to switch them with or without a desktop, how to test one safely, and why a theme can silently fall back, using the HaltOS theme as the example. Plasma 6.6 also brought a second login manager, Plasma Login Manager, which takes no themes at all; the last section covers it.</p>
 <h2 id="where-themes-live">Where themes live</h2>
 <pre class="post-code"><code>ls /usr/share/sddm/themes/</code></pre>
 <p>Each folder is one theme. A Qt 6 theme for current SDDM needs at least:</p>
@@ -140,7 +156,12 @@ ConfigFile=theme.conf
 Theme-Id=haltos
 Theme-API=2.0
 QtVersion=6</code></pre>
-<p><code>QtVersion=6</code> tells SDDM to start its Qt 6 greeter (<code>sddm-greeter-qt6</code>). A theme written for Qt 5 without that line may fail to load on a Plasma 6 system.</p>
+<p><code>QtVersion=6</code> tells SDDM to start its Qt 6 greeter (<code>sddm-greeter-qt6</code>). Without the line, SDDM's <a href="https://github.com/sddm/sddm/blob/develop/src/common/ThemeMetadata.cpp">ThemeMetadata.cpp</a> assumes 5 and looks for the Qt 5 greeter. <a href="#theme-not-changing">Theme not changing?</a> shows what happens when that greeter is missing.</p>
+<h2 id="popular-themes-on-plasma-6">Popular themes that load on Plasma 6</h2>
+<p>Most themes people search for live on GitHub or the KDE Store. What matters on Plasma 6 is the <code>QtVersion</code> line in each theme's <code>metadata.desktop</code>. Read on 10 December 2026:</p>
+<div class="post-table"><table><thead><tr><th>Theme</th><th><code>QtVersion</code></th><th>Notes</th></tr></thead><tbody><tr><td><a href="https://github.com/Keyitdev/sddm-astronaut-theme">sddm-astronaut-theme</a></td><td>6</td><td>Presets in <code>Themes/</code>, such as <code>black_hole</code> and <code>cyberpunk</code>; <code>ConfigFile=</code> picks one</td></tr><tr><td><a href="https://github.com/uiriansan/SilentSDDM">SilentSDDM</a></td><td>6</td><td>Presets such as Nord, Gruvbox and Catppuccin in <code>configs/</code>; switch by changing <code>ConfigFile=</code></td></tr><tr><td><a href="https://github.com/catppuccin/sddm">catppuccin/sddm</a></td><td>6</td><td>One folder per flavour and accent, named <code>catppuccin-&lt;flavour&gt;-&lt;accent&gt;</code>; the README lists Qt 6 SVG and Quick Controls packages to install first</td></tr><tr><td><a href="https://github.com/Kangie/sddm-sugar-candy">Sugar Candy</a></td><td>none, so 5</td><td>Needs the Qt 5 greeter. On a Qt 6-only SDDM it falls back to the default theme</td></tr></tbody></table></div>
+<p>For a theme not in the list, open its <code>metadata.desktop</code> before installing:</p>
+<pre class="post-code"><code>grep -i qtversion /usr/share/sddm/themes/*/metadata.desktop</code></pre>
 <h2 id="switch-themes-in-system-settings">Switch themes in System Settings</h2>
 <p>On Plasma 6: <strong>System Settings</strong> → <strong>Colors &amp; Themes</strong> → <strong>Login Screen (SDDM)</strong>. Pick a theme, apply, enter your password. The same page has buttons to get new themes from the KDE Store and to install one from a file, and it writes the choice into SDDM's config for you.</p>
 <h2 id="switch-themes-from-the-terminal">Switch themes from the terminal</h2>
@@ -158,9 +179,25 @@ printf '[Theme]\nCurrent=haltos\n' | sudo tee /etc/sddm.conf.d/90-haltos.conf</c
 sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/my-theme
 printf '[Theme]\nCurrent=my-theme\n' | sudo tee /etc/sddm.conf.d/90-theme.conf</code></pre>
 <p>Themes from the KDE Store come as archives; unpack them so the folder with <code>metadata.desktop</code> sits directly under <code>themes/</code>.</p>
+<h2 id="theme-not-changing">Theme not changing? Check the greeter and the config</h2>
+<p>When SDDM cannot start the greeter a theme asks for, it shows no error on screen. Its <a href="https://github.com/sddm/sddm/blob/develop/src/daemon/Greeter.cpp">Greeter.cpp</a> logs a warning like this one and loads the fallback theme instead:</p>
+<pre class="post-code"><code>The theme at "/usr/share/sddm/themes/sugar-candy" requires missing "/usr/bin/sddm-greeter" . Using fallback theme.</code></pre>
+<p>That is the usual cause on Plasma 6. On Ubuntu 26.04 the <code>sddm</code> package ships only <code>/usr/bin/sddm-greeter-qt6</code>, so any theme without <code>QtVersion=6</code> lands on the fallback. Look for the warning after a reboot:</p>
+<pre class="post-code"><code>journalctl -b -u sddm | grep -i fallback
+ls /usr/bin/sddm-greeter*</code></pre>
+<p>If the log is clean, check three other things:</p>
+<ul><li><strong>Another file wins.</strong> Run the <code>grep -r Current</code> command above. A drop-in with a higher number, or a <code>Current=</code> in <code>/etc/sddm.conf</code>, overrides yours.</li><li><strong>The folder name and <code>Current=</code> differ.</strong> SDDM looks for <code>/usr/share/sddm/themes/&lt;Current&gt;</code>. An archive that unpacks to <code>theme-main/theme/</code> needs moving up one level.</li><li><strong>The theme is somewhere else.</strong> A <code>ThemeDir=</code> line under <code>[Theme]</code> changes the folder SDDM reads. The Ubuntu Budgie drop-in mentioned above sets it to the default path, so there it changes nothing.</li></ul>
 <h2 id="when-the-theme-never-shows">When the theme never shows</h2>
 <p>Two cases from the <a href="https://github.com/halitsever/haltos#known-limits">HaltOS README</a>:</p>
 <ul><li><strong>SDDM is not the display manager.</strong> Many Ubuntu flavours use GDM. The theme files can be installed, and <code>/etc/sddm.conf.d/</code> can point at them, but nobody sees them. HaltOS installs the theme only when <code>/usr/share/sddm/themes</code> exists, and says it is used when SDDM is the active display manager.</li><li><strong>You connect over RDP.</strong> xrdp shows its own login dialog and starts your desktop session directly, without SDDM. On a server set up with <a href="https://projects.halit.org/claude-code-vps/">claude-code-vps</a>, SDDM is even disabled, because nobody logs in at the console. The HaltOS login theme then only appears if you attach a display. <a href="xrdp-session-theme.html">xrdp looks different from your desktop?</a> covers what xrdp does start.</li></ul>
+<h2 id="plasma-login-manager">SDDM or Plasma Login Manager?</h2>
+<p>Plasma 6.6 introduced <a href="https://github.com/KDE/plasma-login-manager">Plasma Login Manager</a>, a display manager forked from SDDM with its own greeter and System Settings page. Fedora 44 made it the default for its KDE editions. Its <a href="https://fedoraproject.org/wiki/Changes/PlasmaLoginManager">change page</a> spells out the trade: Plasma Login Manager does not load arbitrary QML themes and stays on the Breeze look. You set its wallpaper and other options under <strong>System Settings</strong> → <strong>Login Screen</strong>, or in <code>/etc/plasmalogin.conf</code> and <code>/etc/plasmalogin.conf.d/</code>. None of the themes above work with it.</p>
+<p>Find out which one your machine starts:</p>
+<pre class="post-code"><code>readlink -f /etc/systemd/system/display-manager.service</code></pre>
+<p><code>sddm.service</code> means everything on this page applies. <code>plasmalogin.service</code> means you need SDDM back for a custom theme. On Fedora that is:</p>
+<pre class="post-code"><code>sudo dnf install sddm sddm-kcm sddm-wayland-plasma
+sudo systemctl enable --force sddm.service</code></pre>
+<p>Ubuntu 26.04 ships Plasma 6.6 with SDDM, and its archive had no <code>plasma-login-manager</code> package when this was written, so Kubuntu and HaltOS still use SDDM themes. To preview the Plasma Login greeter without logging out, its README gives <code>plasma-login-greeter --test</code>.</p>
 <h2 id="undo">Undo</h2>
 <p>HaltOS removes its theme with <code>sudo haltos undo-system</code>, which deletes <code>/usr/share/sddm/themes/haltos</code> and <code>/etc/sddm.conf.d/90-haltos.conf</code>. By hand, delete your drop-in file and the previous theme comes back. The boot splash before SDDM is a separate system; see <a href="plymouth-themes.html">Plymouth themes</a>.</p>
 <h2 id="faq">Questions</h2>
@@ -170,6 +207,10 @@ printf '[Theme]\nCurrent=my-theme\n' | sudo tee /etc/sddm.conf.d/90-theme.conf</
 <p>Create a file in /etc/sddm.conf.d/ with [Theme] on one line and Current=&lt;theme folder name&gt; on the next. Files there are read in name order and later ones win, so give yours a high number.</p>
 <h3>Why does my SDDM theme not show over RDP?</h3>
 <p>RDP sessions through xrdp log in with xrdp's own login dialog and never start SDDM, so the theme is only seen on a local display.</p>
+<h3>Why is my SDDM theme not changing?</h3>
+<p>Usually the theme has no QtVersion=6 line, the Qt 5 greeter is not installed, and SDDM loads its fallback theme. journalctl -b -u sddm shows "Using fallback theme" when that happens. Otherwise another config file sets Current= after yours.</p>
+<h3>Can Plasma Login Manager use SDDM themes?</h3>
+<p>No. Plasma Login Manager does not load QML themes; you set its wallpaper and other options in System Settings under Login Screen. For a custom theme, switch the display manager back to SDDM.</p>
 <h2 id="related">Related posts</h2>
 <ul><li><a href="plymouth-themes.html">Changing the Plymouth boot splash on Ubuntu and Debian</a></li><li><a href="xrdp-session-theme.html">Why xrdp opens a different desktop, and how to theme it</a></li><li><a href="konsole-theme.html">Konsole colour schemes and profiles, with a monochrome example</a></li></ul>
     <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
