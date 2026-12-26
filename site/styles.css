@@ -322,3 +322,26 @@ img { max-width: 100%; height: auto; display: block; }
   html { scroll-behavior: auto; }
   .cursor, .wm .cur { animation: none; }
 }
+
+/* fastfetch config generator */
+.ff { margin: 24px 0 0; padding: 20px; border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); }
+.ff [hidden] { display: none; }
+.ff fieldset { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
+.ff legend { margin-bottom: 8px; padding: 0; font-size: 15px; font-weight: 500; color: var(--ink); }
+.ff-chip { display: inline-block; margin: 0 6px 6px 0; cursor: pointer; }
+.ff-chip input { position: absolute; opacity: 0; }
+.ff-chip span { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 14px; border: 1px solid var(--rule); border-radius: 8px; font-size: 15px; color: var(--soft); }
+.ff-chip i { width: 12px; height: 12px; border-radius: 50%; }
+.ff-chip input:checked + span { border-color: var(--ink); color: var(--ink); background: #1c1c1f; }
+.ff-chip input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ff-row { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; font-size: 15px; color: var(--soft); }
+.ff textarea { display: block; width: 100%; margin-top: 6px; padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--void); color: var(--ink); font: 13px/1.3 var(--mono); white-space: pre; overflow-x: auto; }
+.ff-note { margin: 0 0 16px !important; font-size: 14.5px; color: var(--muted) !important; }
+.ff-screen { display: flex; gap: 28px; padding: 18px; border: 1px solid var(--rule); border-radius: 10px; background: #000; overflow-x: auto; }
+.ff-screen pre { margin: 0; font: 13px/1.45 var(--mono); color: var(--soft); }
+.ff-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; font: 14px var(--mono); color: var(--muted); }
+.ff-bar div { display: flex; gap: 8px; }
+.ff-bar button { min-height: 40px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; color: var(--ink); font: 500 14px var(--sans); cursor: pointer; }
+.ff-bar button:first-child { background: var(--ink); color: var(--void); }
+.ff .post-code { margin-top: 10px; max-height: 420px; background: var(--void); font-size: 13px; }
+@media (max-width: 640px) { .ff { padding: 16px; } .ff-screen { flex-direction: column; gap: 14px; } .ff-screen pre { font-size: 11.5px; } }

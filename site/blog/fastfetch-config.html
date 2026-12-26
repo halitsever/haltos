@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>fastfetch Config: Custom Logo and ASCII Banner</title>
-<meta name="description" content="A fastfetch config explained line by line: where config.jsonc lives, a custom ASCII logo file with colour slots, module keys, separators and presets.">
+<title>fastfetch Config Generator: Logo, Colors and Modules</title>
+<meta name="description" content="Build a fastfetch config in your browser: pick modules, a logo or your own ASCII art, colors and labels, then copy config.jsonc. Every setting explained.">
 <link rel="canonical" href="https://projects.halit.org/haltos/blog/fastfetch-config.html">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HaltOS">
-<meta property="og:title" content="fastfetch Config: Custom Logo and ASCII Banner">
-<meta property="og:description" content="A fastfetch config explained line by line: where config.jsonc lives, a custom ASCII logo file with colour slots, module keys, separators and presets.">
+<meta property="og:title" content="fastfetch Config Generator: Logo, Colors and Modules">
+<meta property="og:description" content="Build a fastfetch config in your browser: pick modules, a logo or your own ASCII art, colors and labels, then copy config.jsonc. Every setting explained.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/fastfetch-config.html">
 <meta property="og:image" content="https://projects.halit.org/haltos/assets/screens/terminal.png">
 <meta property="og:image:width" content="1110">
@@ -29,11 +29,11 @@
   "@graph": [
     {
       "@type": "BlogPosting",
-      "headline": "Writing a fastfetch config with your own logo and colours",
-      "description": "A fastfetch config explained line by line: where config.jsonc lives, a custom ASCII logo file with colour slots, module keys, separators and presets.",
+      "headline": "fastfetch config: build your own with a live preview",
+      "description": "Build a fastfetch config in your browser: pick modules, a logo or your own ASCII art, colors and labels, then copy config.jsonc. Every setting explained.",
       "image": "https://projects.halit.org/haltos/assets/screens/terminal.png",
       "datePublished": "2026-11-28",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-26",
       "inLanguage": "en",
       "keywords": "fastfetch config",
       "author": {
@@ -66,7 +66,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Writing a fastfetch config with your own logo and colours",
+          "name": "fastfetch config: build your own with a live preview",
           "item": "https://projects.halit.org/haltos/blog/fastfetch-config.html"
         }
       ]
@@ -97,6 +97,22 @@
             "@type": "Answer",
             "text": "Save the art in a text file, set logo.type to file and logo.source to its path. Put $1, $2 and so on in the file to switch between the colours set in logo.color."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I make fastfetch look like neofetch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run fastfetch -c neofetch to load the built-in preset, or start the generator on this page with \"Like neofetch\" and copy the file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do I see squares instead of icons?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your terminal font has no icon glyphs. Install a Nerd Font, choose it in the settings of the terminal, and open a new window."
+          }
         }
       ]
     }
@@ -123,9 +139,33 @@
 <main id="main" class="post">
   <article>
     <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
-    <h1>Writing a fastfetch config with your own logo and colours</h1>
-    <figure class="post-figure"><img src="../assets/screens/terminal.png" width="1110" height="380" alt="Konsole on HaltOS: fastfetch with the HALTOS banner, then the two-line prompt with the git branch"><figcaption>Konsole on HaltOS: fastfetch with the HALTOS banner, then the two-line prompt with the git branch</figcaption></figure>
-<p class="post-lede">fastfetch does not create a config file on its own. Without one you get the defaults: your distribution's logo and a long list of modules. With one, you choose the logo, the colours, the labels and which lines appear. This post goes through the config HaltOS ships, which replaces the logo with a generated HALTOS banner.</p>
+    <h1>fastfetch config: build your own with a live preview</h1>
+<p class="post-lede">fastfetch does not create a config file on its own. Without one you get the defaults: your distribution's logo and a long list of modules. With one, you choose the logo, the colours, the labels and which lines appear. Pick what you want below and copy the file. After that comes every setting, explained with the config HaltOS ships.</p>
+<h2 id="generator">Config generator</h2>
+<p>Everything runs in your browser. The values in the preview are examples, fastfetch fills in yours.</p>
+<noscript><p>The generator needs JavaScript. The rest of this page works without it.</p></noscript>
+<div class="ff" id="ff-builder" hidden>
+  <fieldset><legend>Start from</legend><label class="ff-chip"><input type="radio" name="ff-preset" value="minimal"><span>Minimal</span></label><label class="ff-chip"><input type="radio" name="ff-preset" value="neofetch" checked><span>Like neofetch</span></label><label class="ff-chip"><input type="radio" name="ff-preset" value="everything"><span>Everything</span></label></fieldset>
+  <fieldset><legend>Lines to show</legend><div data-modules></div><label class="ff-row"><input type="checkbox" id="ff-palette" checked> Color blocks at the end</label></fieldset>
+  <fieldset><legend>Logo</legend><label class="ff-chip"><input type="radio" name="ff-logo" value="auto" checked><span>My distribution</span></label><label class="ff-chip"><input type="radio" name="ff-logo" value="small"><span>Small version</span></label><label class="ff-chip"><input type="radio" name="ff-logo" value="own"><span>My own ASCII art</span></label><label class="ff-chip"><input type="radio" name="ff-logo" value="none"><span>None</span></label></fieldset>
+  <p class="ff-note" data-only="small">Not every distribution has a small logo. If yours is missing, use the normal one.</p>
+  <fieldset data-only="own"><legend><label for="ff-art">ASCII art</label></legend><textarea id="ff-art" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></fieldset>
+  <fieldset><legend>Color</legend><label class="ff-chip"><input type="radio" name="ff-color" value="blue" checked><span><i style="background:#60a5fa"></i>Blue</span></label><label class="ff-chip"><input type="radio" name="ff-color" value="cyan"><span><i style="background:#22d3ee"></i>Cyan</span></label><label class="ff-chip"><input type="radio" name="ff-color" value="green"><span><i style="background:#4ade80"></i>Green</span></label><label class="ff-chip"><input type="radio" name="ff-color" value="yellow"><span><i style="background:#facc15"></i>Yellow</span></label><label class="ff-chip"><input type="radio" name="ff-color" value="red"><span><i style="background:#f87171"></i>Red</span></label><label class="ff-chip"><input type="radio" name="ff-color" value="magenta"><span><i style="background:#e879f9"></i>Magenta</span></label><label class="ff-chip"><input type="radio" name="ff-color" value="white"><span><i style="background:#fafafa"></i>White</span></label><label class="ff-chip"><input type="radio" name="ff-color" value="custom"><span>Custom</span></label><label class="ff-row"><input type="color" id="ff-hex" value="#ff8800" aria-label="Custom color"></label></fieldset>
+  <fieldset><legend>Labels</legend><label class="ff-chip"><input type="radio" name="ff-labels" value="normal" checked><span>Normal</span></label><label class="ff-chip"><input type="radio" name="ff-labels" value="lower"><span>lowercase</span></label><label class="ff-chip"><input type="radio" name="ff-labels" value="icons"><span>With icons</span></label></fieldset>
+  <p class="ff-note" data-only="icons">The icons are part of fastfetch and need a Nerd Font in your terminal. The preview shows &#9670; in their place.</p>
+  <fieldset><legend>Between label and value</legend><label class="ff-chip"><input type="radio" name="ff-sep" value=": " checked><span>Colon</span></label><label class="ff-chip"><input type="radio" name="ff-sep" value="  "><span>Space</span></label><label class="ff-chip"><input type="radio" name="ff-sep" value=" → "><span>Arrow</span></label><label class="ff-chip"><input type="radio" name="ff-sep" value=" │ "><span>Line</span></label></fieldset>
+  <div class="ff-screen" data-screen role="img" aria-label="Preview of the fastfetch output"></div>
+  <div class="ff-bar"><span>config.jsonc</span><div><button type="button" data-copy-config>Copy</button><button type="button" data-download>Download</button></div></div>
+  <pre class="post-code"><code data-output></code></pre>
+</div>
+<h3>Put it in place</h3>
+<p>Try the downloaded file first. This changes nothing on your system:</p>
+<pre class="post-code"><code>fastfetch -c ~/Downloads/config.jsonc</code></pre>
+<p>If you like it, make it your default. The second line keeps a copy of a config you already have:</p>
+<pre class="post-code"><code>mkdir -p ~/.config/fastfetch
+[ -f ~/.config/fastfetch/config.jsonc ] &amp;&amp; cp ~/.config/fastfetch/config.jsonc ~/.config/fastfetch/config.backup.jsonc
+cp ~/Downloads/config.jsonc ~/.config/fastfetch/config.jsonc</code></pre>
+<p>The lines appear in the order of the <code>modules</code> list, so move a line in the file to move it on the screen. No fastfetch yet? See <a href="install-fastfetch-ubuntu.html">how to install it on Ubuntu 24.04 and newer</a>.</p>
 <h2 id="where-fastfetch-looks">Where fastfetch looks</h2>
 <pre class="post-code"><code>fastfetch --list-config-paths</code></pre>
 <p>On a HaltOS machine this prints, in order:</p>
@@ -141,6 +181,7 @@
 fastfetch --gen-config-full   # every option, commented</code></pre>
 <p>The file is JSONC: JSON that allows comments. The first line of HaltOS's file points at fastfetch's JSON schema, so an editor such as VS Code autocompletes every key.</p>
 <h2 id="the-haltos-config">The HaltOS config</h2>
+<figure class="post-figure"><img src="../assets/screens/terminal.png" width="1110" height="380" alt="Konsole on HaltOS: fastfetch with the HALTOS banner, then the two-line prompt with the git branch"><figcaption>Konsole on HaltOS: fastfetch with the HALTOS banner, then the two-line prompt with the git branch</figcaption></figure>
 <p>From <a href="https://github.com/halitsever/haltos/blob/main/system/fastfetch/config.jsonc">system/fastfetch/config.jsonc</a>, the logo part:</p>
 <pre class="post-code"><code>"logo": {
   "type": "file",
@@ -159,6 +200,7 @@ $1██║  ██║██║  ██║███████╗██║   �
 $1╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝    ╚═════╝ ╚══════╝
 $2  v1.3 // SIGKILL</code></pre>
 <p><code>$1</code> and <code>$2</code> switch to colour slots 1 and 2. The banner is white and the version tag underneath is grey. Generating it from a script means the version and codename update with each release instead of being edited by hand.</p>
+<p>The art can also live inside the config, with <code>"type": "data"</code> and the text as <code>source</code>. The generator does that, so there is only one file to copy. In both cases <code>$1</code> to <code>$9</code> switch colors, and a real dollar sign is written <code>$$</code>.</p>
 <p>To use your own art, save it to a file, add <code>$1</code> (and more slots if you want), and point <code>logo.source</code> at it. To try a file without editing the config: <code>fastfetch -l /path/to/logo.txt</code>. To pick a built-in logo instead: <code>fastfetch --list-logos</code>, then <code>"logo": "arch"</code> or any other name.</p>
 <h2 id="display-settings">Display settings</h2>
 <pre class="post-code"><code>"display": {
@@ -184,7 +226,7 @@ $2  v1.3 // SIGKILL</code></pre>
   { "type": "colors", "symbol": "block" }
 ]</code></pre>
 <p>Things worth noting:</p>
-<ul><li><strong>Keys are padded by hand</strong> to six characters, so values line up in a column without a separator character.</li><li>**<code>custom</code>** prints any text. Here it draws a grey rule under the title.</li><li>**<code>command</code>** runs a shell command and prints its output. HaltOS uses it for the OS line so it reads <code>PRETTY_NAME</code> from <code>/etc/os-release</code> (which HaltOS rebrands) plus the architecture.</li><li>**<code>disk</code> with <code>folders: "/"</code>** shows only the root filesystem instead of every mount.</li><li>**<code>break</code><strong> is an empty line, and </strong><code>colors</code>** prints the terminal's 16-colour palette as blocks.</li></ul>
+<ul><li><strong>Keys are padded by hand</strong> to six characters, so values line up in a column. <code>"display": { "key": { "width": 10 } }</code> does the same without the spaces, and that is what the generator writes.</li><li><code>custom</code> prints any text. Here it draws a grey rule under the title.</li><li><code>command</code> runs a shell command and prints its output. HaltOS uses it for the OS line so it reads <code>PRETTY_NAME</code> from <code>/etc/os-release</code> (which HaltOS rebrands) plus the architecture.</li><li><code>disk</code> with <code>folders: "/"</code> shows only the root filesystem instead of every mount.</li><li><code>break</code> is an empty line, and <code>colors</code> prints the terminal's 16-colour palette as blocks.</li></ul>
 <p><code>fastfetch --list-modules</code> lists all of them.</p>
 <h2 id="presets">Presets</h2>
 <p>fastfetch ships example configs. List them with <code>fastfetch --list-presets</code> and try one with <code>-c</code>:</p>
@@ -201,6 +243,10 @@ fastfetch -c examples/8    # one of the numbered examples</code></pre>
 <p>Run fastfetch --gen-config for a minimal file, or --gen-config-full for one with every option. Then edit ~/.config/fastfetch/config.jsonc.</p>
 <h3>How do I use my own ASCII art as the fastfetch logo?</h3>
 <p>Save the art in a text file, set logo.type to file and logo.source to its path. Put $1, $2 and so on in the file to switch between the colours set in logo.color.</p>
+<h3>How do I make fastfetch look like neofetch?</h3>
+<p>Run fastfetch -c neofetch to load the built-in preset, or start the generator on this page with "Like neofetch" and copy the file.</p>
+<h3>Why do I see squares instead of icons?</h3>
+<p>Your terminal font has no icon glyphs. Install a Nerd Font, choose it in the settings of the terminal, and open a new window.</p>
 <h2 id="related">Related posts</h2>
 <ul><li><a href="install-fastfetch-ubuntu.html">How to install fastfetch on any current Ubuntu release</a></li><li><a href="fastfetch-vs-neofetch.html">fastfetch or neofetch: the differences that matter now</a></li><li><a href="konsole-theme.html">Konsole colour schemes and profiles, with a monochrome example</a></li></ul>
     <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
@@ -211,5 +257,6 @@ fastfetch -c examples/8    # one of the numbered examples</code></pre>
   <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
   <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
 </footer>
+<script src="fastfetch-builder.js" defer></script>
 </body>
 </html>
