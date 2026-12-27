@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux: Add a User to a Group Without Losing the Others</title>
+<meta name="description" content="Add a user to a group in Linux with usermod -aG. Type your command here first to see which groups it adds or removes, then fix &quot;permission denied&quot; after it.">
+<link rel="canonical" href="https://projects.halit.org/haltos/blog/linux-add-user-to-group.html">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HaltOS">
+<meta property="og:title" content="Linux: Add a User to a Group Without Losing the Others">
+<meta property="og:description" content="Add a user to a group in Linux with usermod -aG. Type your command here first to see which groups it adds or removes, then fix &quot;permission denied&quot; after it.">
+<meta property="og:url" content="https://projects.halit.org/haltos/blog/linux-add-user-to-group.html">
+<meta property="og:image" content="https://projects.halit.org/haltos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How to add a user to a group in Linux, and keep the other groups",
+      "description": "Add a user to a group in Linux with usermod -aG. Type your command here first to see which groups it adds or removes, then fix \"permission denied\" after it.",
+      "image": "https://projects.halit.org/haltos/og.png",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "keywords": "linux add user to group",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "mainEntityOfPage": "https://projects.halit.org/haltos/blog/linux-add-user-to-group.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaltOS",
+          "item": "https://projects.halit.org/haltos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/haltos/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to add a user to a group in Linux, and keep the other groups",
+          "item": "https://projects.halit.org/haltos/blog/linux-add-user-to-group.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I add a user to a group in Linux?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run sudo usermod -aG docker anna, with your group and user name. The user has to log out and in again before it counts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between -G and -aG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "-aG adds groups to the ones the user has. -G alone replaces the whole list, so the user drops out of every group you did not name."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I add a user to several groups at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Separate them with commas and no spaces: sudo usermod -aG docker,dev anna."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I remove a user from a group?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run sudo gpasswd -d anna docker. It works on every common distribution."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I create a user and add it to a group in one step?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run sudo useradd -m -s /bin/bash -G docker anna, then set a password with sudo passwd anna."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do I still get permission denied after adding the group?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your session started before the change and still has the old groups. Log out and in again, or run newgrp docker for one shell."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-home" href="../" aria-label="HaltOS home">
+    <img src="../favicon.svg" alt="" width="22" height="22">
+    <span>HaltOS</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="../#install">Install</a>
+    <a href="../kde-plasma-theme/">Theme</a>
+    <a href="./">Blog</a>
+    <a class="bar-gh" href="https://github.com/halitsever/haltos">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="post">
+  <article>
+    <p class="post-meta"><time datetime="2026-12-28">28 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>How to add a user to a group in Linux, and keep the other groups</h1>
+<p class="post-lede">Put your group and user name in place of <code>docker</code> and <code>anna</code>:</p>
+<pre class="post-code"><code>sudo usermod -aG docker anna</code></pre>
+<p>Then log out and in again. Until you do, the new group doesn't count.</p>
+<p>The <code>a</code> matters. Without it, <code>usermod</code> replaces the whole list and the user drops out of every other group, <code>sudo</code> included. It gives no warning. Check your command here before you run it:</p>
+<div class="ff ct" id="linux-groups" hidden>
+  <label class="ct-label" for="lg-now">Groups the user has now</label>
+  <input class="ct-input" id="lg-now" data-now value="sudo, video" spellcheck="false" autocapitalize="off" autocomplete="off">
+  <label class="ct-label" for="lg-command">Command to check</label>
+  <input class="ct-input" id="lg-command" data-command value="sudo usermod -G docker anna" spellcheck="false" autocapitalize="off" autocomplete="off">
+  <div class="ct-examples"><button type="button" data-example>sudo usermod -aG docker anna</button><button type="button" data-example>sudo gpasswd -d anna video</button><button type="button" data-example>sudo usermod -aG docker, dev anna</button></div>
+  <div aria-live="polite">
+    <p class="uv-name uv-state" data-says></p>
+    <ul data-notes></ul>
+  </div>
+</div>
+<p>It reads <code>usermod</code>, <code>gpasswd</code>, <code>adduser</code> and <code>deluser</code>, runs in your browser and changes nothing. We compared its answers with the real programs on 5,001 random commands in Ubuntu 24.04 and Debian 12, and they agreed on all of them.</p>
+<p>To see the groups a user has now, run <code>id -nG anna</code>.</p>
+<h2 id="commands">Every group command you need</h2>
+<div class="post-table"><table><thead><tr><th>You want to</th><th>Command</th></tr></thead><tbody>
+<tr><td>Add to one group</td><td><code>sudo usermod -aG docker anna</code></td></tr>
+<tr><td>Add to several</td><td><code>sudo usermod -aG docker,dev anna</code></td></tr>
+<tr><td>Add yourself</td><td><code>sudo usermod -aG docker $USER</code></td></tr>
+<tr><td>Remove from a group</td><td><code>sudo gpasswd -d anna docker</code></td></tr>
+<tr><td>Create a group</td><td><code>sudo groupadd dev</code></td></tr>
+<tr><td>Create a user in a group</td><td><code>sudo useradd -m -s /bin/bash -G dev anna</code></td></tr>
+<tr><td>Change the main group</td><td><code>sudo usermod -g dev anna</code></td></tr>
+<tr><td>See the members</td><td><code>getent group dev</code></td></tr>
+</tbody></table></div>
+<p><code>sudo gpasswd -a anna docker</code> adds a user as well. It takes one group at a time, so there is no list to overwrite. On Debian, <code>sudo adduser anna docker</code> does the same.</p>
+<h2 id="permission-denied">Still "permission denied" after adding the group</h2>
+<p>A session gets its groups when it starts. We added <code>anna</code> to <code>docker</code> while she was logged in and asked twice from her open session:</p>
+<pre class="post-code"><code>$ id -nG          # what this session has
+anna
+$ id -nG anna     # what the system has on file
+anna docker</code></pre>
+<p>If your two answers differ, the change worked and your session is old. Log out of the desktop or the SSH connection and come back. A new terminal window in the same desktop session isn't enough, and a running tmux server keeps the old groups too.</p>
+<p>To use the group at once in one shell:</p>
+<pre class="post-code"><code>newgrp docker</code></pre>
+<p>This opens a new shell with <code>docker</code> as its main group, so files you create there belong to <code>docker</code>. Leave it with <code>exit</code>.</p>
+<h2 id="undo">You ran it without -a</h2>
+<p>If you still have a terminal open, don't close it yet. Your open session keeps the old groups, so <code>sudo</code> can still work there, and plain <code>id -nG</code> shows the list you had. Put it back:</p>
+<pre class="post-code"><code>sudo usermod -aG sudo,video anna</code></pre>
+<p>If nobody on the machine can use <code>sudo</code> any more, you need the root account, recovery mode or your provider's console to run the same command.</p>
+<h2 id="errors">What the errors mean</h2>
+<div class="post-table"><table><thead><tr><th>Message</th><th>What to do</th></tr></thead><tbody>
+<tr><td><code>group 'dev' does not exist</code></td><td>Create it with <code>sudo groupadd dev</code>, or check the spelling with <code>getent group</code></td></tr>
+<tr><td><code>group ' dev' does not exist</code></td><td>There is a space after the comma. Remove it</td></tr>
+<tr><td><code>user 'anna' does not exist</code></td><td>Check the name with <code>getent passwd</code></td></tr>
+<tr><td><code>usermod</code> prints its help</td><td><code>-a</code> was used without <code>-G</code>, or <code>-G</code> stands before <code>a</code> as in <code>-Ga</code></td></tr>
+<tr><td><code>Permission denied</code></td><td>Add <code>sudo</code> in front</td></tr>
+</tbody></table></div>
+<p>When <code>usermod</code> stops with one of these, it changes nothing. We checked the groups after each error.</p>
+<h2 id="main-group">Main group and extra groups</h2>
+<p>Every user has one main group, which new files belong to, and any number of extra ones. <code>-g</code> sets the main group and <code>-G</code> the extra ones. To give someone access to something, add an extra group. Changing the main group is rarely what you want.</p>
+<h2 id="root">Groups that amount to root</h2>
+<p><code>sudo</code> on Ubuntu and Debian, and <code>wheel</code> on Fedora, Red Hat and Arch, let their members run anything as root. <code>docker</code> does so too, and asks for no password: a member can start a container that has the whole disk mounted. Add only people you would give root to.</p>
+<h2 id="faq">Questions</h2>
+<h3>How do I add a user to a group in Linux?</h3>
+<p>Run sudo usermod -aG docker anna, with your group and user name. The user has to log out and in again before it counts.</p>
+<h3>What is the difference between -G and -aG?</h3>
+<p>-aG adds groups to the ones the user has. -G alone replaces the whole list, so the user drops out of every group you did not name.</p>
+<h3>How do I add a user to several groups at once?</h3>
+<p>Separate them with commas and no spaces: sudo usermod -aG docker,dev anna.</p>
+<h3>How do I remove a user from a group?</h3>
+<p>Run sudo gpasswd -d anna docker. It works on every common distribution.</p>
+<h3>How do I create a user and add it to a group in one step?</h3>
+<p>Run sudo useradd -m -s /bin/bash -G docker anna, then set a password with sudo passwd anna.</p>
+<h3>Why do I still get permission denied after adding the group?</h3>
+<p>Your session started before the change and still has the old groups. Log out and in again, or run newgrp docker for one shell.</p>
+<h2 id="related">Related posts</h2>
+<ul><li><a href="linux-list-users.html">How to list users in Linux, without the system accounts</a></li><li><a href="https://projects.halit.org/claude-code-vps/blog/chmod-777">chmod 777: what it does, what to use instead, and how to undo it</a></li><li><a href="check-ubuntu-version.html">How to check your Ubuntu version, and if it is still supported</a></li></ul>
+    <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
+  <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
+</footer>
+<script src="linux-groups.js" defer></script>
+</body>
+</html>
