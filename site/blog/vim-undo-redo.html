@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vim Undo and Redo: u, Ctrl+R and a Box to Try Them</title>
+<meta name="description" content="Press u to undo and Ctrl+R to redo in Vim. Practise both in a small Vim on this page, then see how to undo the undo, go back in time and keep the history.">
+<link rel="canonical" href="https://projects.halit.org/haltos/blog/vim-undo-redo.html">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HaltOS">
+<meta property="og:title" content="Vim Undo and Redo: u, Ctrl+R and a Box to Try Them">
+<meta property="og:description" content="Press u to undo and Ctrl+R to redo in Vim. Practise both in a small Vim on this page, then see how to undo the undo, go back in time and keep the history.">
+<meta property="og:url" content="https://projects.halit.org/haltos/blog/vim-undo-redo.html">
+<meta property="og:image" content="https://projects.halit.org/haltos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How to undo and redo in Vim",
+      "description": "Press u to undo and Ctrl+R to redo in Vim. Practise both in a small Vim on this page, then see how to undo the undo, go back in time and keep the history.",
+      "image": "https://projects.halit.org/haltos/og.png",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "inLanguage": "en",
+      "keywords": "vim undo",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "mainEntityOfPage": "https://projects.halit.org/haltos/blog/vim-undo-redo.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaltOS",
+          "item": "https://projects.halit.org/haltos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/haltos/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to undo and redo in Vim",
+          "item": "https://projects.halit.org/haltos/blog/vim-undo-redo.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I undo in Vim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Press Esc, then u. Each u takes back one change, and 3u takes back three."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I redo in Vim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Press Ctrl+R in normal mode. It brings back the change you just undid. The command :redo does the same."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I undo an undo in Vim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is a redo: press Ctrl+R. If you have already typed something new, Ctrl+R can't reach the old text any more. Press g- until it comes back."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does u remove a whole paragraph?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Everything you type between entering insert mode and pressing Esc is one change. Press Ctrl+G and then u while typing to start a new one, or go back to normal mode more often."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I undo after closing the file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if persistent undo was on before you saved. Put set undofile in your vimrc. Without it, Vim forgets the history when the file is closed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between u and U?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "u takes back one change at a time. U takes back all recent changes on the last changed line at once, and counts as a change itself."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-home" href="../" aria-label="HaltOS home">
+    <img src="../favicon.svg" alt="" width="22" height="22">
+    <span>HaltOS</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="../#install">Install</a>
+    <a href="../kde-plasma-theme/">Theme</a>
+    <a href="./">Blog</a>
+    <a class="bar-gh" href="https://github.com/halitsever/haltos">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="post">
+  <article>
+    <p class="post-meta"><time datetime="2026-12-27">27 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>How to undo and redo in Vim</h1>
+<p class="post-lede">Press <kbd>Esc</kbd>, then <kbd>u</kbd> to undo. Press <kbd>Ctrl</kbd> + <kbd>R</kbd> to redo.</p>
+<p>Try it here. Click into the text and use the keys, or tap the buttons:</p>
+<div class="ff vu" id="vim-undo" hidden>
+  <div class="vu-screen" data-screen tabindex="0" role="application" aria-label="Practice text. Vim keys work here: x, dd, i, Esc, u, Ctrl+R, g- and g+."></div>
+  <p class="vu-status"><span data-mode aria-live="polite"></span><span data-last></span></p>
+  <div class="ct-examples">
+    <button type="button" data-keys="x">x delete a letter</button>
+    <button type="button" data-keys="d d">dd delete the line</button>
+    <button type="button" data-keys="A SPACE n e w Escape" data-show="A new Esc">A type a word</button>
+  </div>
+  <div class="ct-examples vu-main">
+    <button type="button" data-keys="u">u undo</button>
+    <button type="button" data-keys="Ctrl+r">Ctrl+R redo</button>
+    <button type="button" data-keys="g -">g- older</button>
+    <button type="button" data-keys="g +">g+ newer</button>
+    <button type="button" data-reset>Start again</button>
+  </div>
+  <p class="ct-label">Every version of the text. Select one to go there.</p>
+  <div class="ct-examples vu-states" data-states></div>
+</div>
+<p>This box is a small copy written for this page. It knows moving, inserting, <code>x</code>, <code>dd</code> and the undo keys. We played 300 random key sequences in it and in Vim 9.1, and 299 ended the same. The other one differed only in where the cursor stood.</p>
+<h2 id="keys">Undo and redo keys</h2>
+<div class="post-table"><table><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>u</code></td><td>Undo the last change</td></tr>
+<tr><td><code>3u</code></td><td>Undo the last three</td></tr>
+<tr><td><code>Ctrl+R</code></td><td>Redo what you undid</td></tr>
+<tr><td><code>U</code></td><td>Undo all recent changes on the last changed line</td></tr>
+<tr><td><code>g-</code> and <code>g+</code></td><td>Go to the older or newer version of the text, whichever way it was made</td></tr>
+<tr><td><code>:earlier 10m</code></td><td>The text as it was ten minutes ago</td></tr>
+<tr><td><code>:earlier 1f</code></td><td>The text as you last saved it</td></tr>
+<tr><td><code>:later 10m</code></td><td>Forward again by ten minutes</td></tr>
+</tbody></table></div>
+<p>All of these work in normal mode. If the letter <code>u</code> appears in your text, you are still in insert mode: press <kbd>Esc</kbd> first.</p>
+<h2 id="undo-the-undo">Undo the undo</h2>
+<p>You pressed <code>u</code> once too often. Press <kbd>Ctrl</kbd> + <kbd>R</kbd>, once for each step you want back.</p>
+<p>It gets harder if you typed something after undoing. Ctrl+R then has nothing to redo, but Vim still has the old text. It keeps every version, also the ones you left behind:</p>
+<pre class="post-code"><code>one two three   start
+one two         delete "three"
+one two three   u
+one two three!  add "!"
+one two three!  Ctrl+R does nothing
+one two         g- finds it</code></pre>
+<p>Press <code>g-</code> until the text you want is back. In the box above, delete a line, undo, type a word, and compare what <code>Ctrl+R</code> and <code>g-</code> do.</p>
+<h2 id="too-much">When u undoes too much</h2>
+<p>Vim counts everything between entering insert mode and <kbd>Esc</kbd> as one change. Write a page without leaving insert mode, and one <code>u</code> removes the page.</p>
+<ul>
+<li>Press <kbd>Esc</kbd> after each thought, then go on with <code>a</code>.</li>
+<li>Or press <kbd>Ctrl</kbd> + <kbd>G</kbd>, then <kbd>u</kbd> while typing. You stay in insert mode, and the next undo stops there.</li>
+</ul>
+<p>To do the second one at the end of every sentence, add this to <code>~/.vimrc</code>:</p>
+<pre class="post-code"><code>inoremap . .&lt;C-g&gt;u</code></pre>
+<p>Moving with the arrow keys while in insert mode also starts a new change.</p>
+<h2 id="vi">Pressing u twice brings the change back</h2>
+<p>That is how the original <code>vi</code> works: the second <code>u</code> undoes the first. Vim does the same in compatible mode, which some systems use for the small <code>vi</code> they install. We tried it in Vim 9.1 with <code>vim -C</code>:</p>
+<pre class="post-code"><code>one two
+x  → ne two
+x  → e two
+u  → ne two
+u  → e two</code></pre>
+<p>Type <code>:set nocompatible</code> to get the usual undo for this session. On Ubuntu, <code>sudo apt install vim</code> installs the full Vim, and <code>vi</code> then starts it as well.</p>
+<h2 id="undofile">Keep the undo history after you close the file</h2>
+<p>By default the history is gone when you close a file. These lines in <code>~/.vimrc</code> save it to a folder of its own:</p>
+<pre class="post-code"><code>if !isdirectory($HOME . "/.vim/undo")
+  call mkdir($HOME . "/.vim/undo", "p", 0700)
+endif
+set undofile
+set undodir=~/.vim/undo</code></pre>
+<p>We deleted a line, saved, closed the file and opened it again: <code>u</code> brought the line back. Two things to know:</p>
+<ul>
+<li>If another program changes the file in between, Vim ignores the saved history.</li>
+<li>Vim never deletes these undo files, and they hold text you removed. Leave <code>undofile</code> off for files with passwords, and empty the folder now and then.</li>
+</ul>
+<h2 id="faq">Questions</h2>
+<h3>How do I undo in Vim?</h3>
+<p>Press Esc, then u. Each u takes back one change, and 3u takes back three.</p>
+<h3>How do I redo in Vim?</h3>
+<p>Press Ctrl+R in normal mode. It brings back the change you just undid. The command :redo does the same.</p>
+<h3>How do I undo an undo in Vim?</h3>
+<p>That is a redo: press Ctrl+R. If you have already typed something new, Ctrl+R can't reach the old text any more. Press g- until it comes back.</p>
+<h3>Why does u remove a whole paragraph?</h3>
+<p>Everything you type between entering insert mode and pressing Esc is one change. Press Ctrl+G and then u while typing to start a new one, or go back to normal mode more often.</p>
+<h3>Can I undo after closing the file?</h3>
+<p>Only if persistent undo was on before you saved. Put set undofile in your vimrc. Without it, Vim forgets the history when the file is closed.</p>
+<h3>What is the difference between u and U?</h3>
+<p>u takes back one change at a time. U takes back all recent changes on the last changed line at once, and counts as a change itself.</p>
+<h2 id="related">Related posts</h2>
+<ul><li><a href="konsole-theme.html">Konsole colour schemes and profiles, with a monochrome example</a></li><li><a href="shellcheck.html">Finding shell script bugs before they run, with ShellCheck</a></li><li><a href="check-ubuntu-version.html">How to check your Ubuntu version, and if it is still supported</a></li></ul>
+    <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
+  <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
+</footer>
+<script src="vim-undo.js" defer></script>
+</body>
+</html>

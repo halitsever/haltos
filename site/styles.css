@@ -365,3 +365,17 @@ img { max-width: 100%; height: auto; display: block; }
 .ff-bar button:first-child { background: var(--ink); color: var(--void); }
 .ff .post-code { margin-top: 10px; max-height: 420px; background: var(--void); font-size: 13px; }
 @media (max-width: 640px) { .ff { padding: 16px; } .ff-screen { flex-direction: column; gap: 14px; } .ff-screen pre { font-size: 11.5px; } }
+
+/* Vim practice box on blog/vim-undo-redo.html */
+.vu-screen { min-height: 148px; padding: 14px; border: 1px solid var(--rule); border-radius: 8px; background: #000; color: var(--ink); font: 17px/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; }
+.vu-screen:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.vu-cur { background: var(--muted); color: #000; }
+.vu-screen:focus .vu-cur { background: var(--ink); }
+.vu-screen .vu-cur.ins { background: transparent; color: inherit; box-shadow: inset 2px 0 0 var(--ink); }
+.vu-status { display: flex; justify-content: space-between; gap: 12px; min-height: 26px; margin: 8px 0 14px; color: var(--muted); font: 14px/1.8 var(--mono); }
+.vu .ct-examples { margin-bottom: 12px; }
+.vu .vu-main button { color: var(--ink); border-color: var(--dim); }
+.vu .vu-states { max-height: 148px; margin: 0; overflow-y: auto; }
+.vu .vu-states button[aria-current] { border-color: var(--ink); background: var(--ink); color: #000; }
+.post kbd { font: 0.88em var(--mono); }
+.vu .ct-label { margin: 18px 0 10px; }
