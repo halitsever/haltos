@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install VS Code on Ubuntu: apt Repo, .deb or Snap</title>
-<meta name="description" content="Install VS Code on Ubuntu from Microsoft&#x27;s apt repository, the .deb or the snap. The deb822 sources file, the debconf question and how updates arrive.">
+<title>Install VS Code on Ubuntu: apt vs .deb vs Snap</title>
+<meta name="description" content="Install VS Code on Ubuntu with apt, the .deb or snap: which to pick, download sizes compared, the exact commands, and fixes for GPG and missing-package errors.">
 <link rel="canonical" href="https://projects.halit.org/haltos/blog/install-vscode-ubuntu.html">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HaltOS">
-<meta property="og:title" content="Install VS Code on Ubuntu: apt Repo, .deb or Snap">
-<meta property="og:description" content="Install VS Code on Ubuntu from Microsoft&#x27;s apt repository, the .deb or the snap. The deb822 sources file, the debconf question and how updates arrive.">
+<meta property="og:title" content="Install VS Code on Ubuntu: apt vs .deb vs Snap">
+<meta property="og:description" content="Install VS Code on Ubuntu with apt, the .deb or snap: which to pick, download sizes compared, the exact commands, and fixes for GPG and missing-package errors.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/install-vscode-ubuntu.html">
 <meta property="og:image" content="https://projects.halit.org/haltos/og.png">
 <meta property="og:image:width" content="1200">
@@ -29,11 +29,11 @@
   "@graph": [
     {
       "@type": "BlogPosting",
-      "headline": "Three ways to get VS Code on Ubuntu, and the one HaltOS uses",
-      "description": "Install VS Code on Ubuntu from Microsoft's apt repository, the .deb or the snap. The deb822 sources file, the debconf question and how updates arrive.",
+      "headline": "Install VS Code on Ubuntu: apt, .deb or snap?",
+      "description": "Install VS Code on Ubuntu with apt, the .deb or snap: which to pick, download sizes compared, the exact commands, and fixes for GPG and missing-package errors.",
       "image": "https://projects.halit.org/haltos/og.png",
       "datePublished": "2026-11-28",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-27",
       "inLanguage": "en",
       "keywords": "install vscode on ubuntu",
       "author": {
@@ -66,7 +66,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Three ways to get VS Code on Ubuntu, and the one HaltOS uses",
+          "name": "Install VS Code on Ubuntu: apt, .deb or snap?",
           "item": "https://projects.halit.org/haltos/blog/install-vscode-ubuntu.html"
         }
       ]
@@ -74,6 +74,14 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I install VS Code with snap or deb?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The .deb, with Microsoft's apt repository. It downloads 263 MB instead of 636 MB and updates with the rest of the system. The snap runs without a sandbox too, so it is not the safer choice."
+          }
+        },
         {
           "@type": "Question",
           "name": "What is the best way to install VS Code on Ubuntu?",
@@ -122,9 +130,15 @@
 
 <main id="main" class="post">
   <article>
-    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
-    <h1>Three ways to get VS Code on Ubuntu, and the one HaltOS uses</h1>
-<p class="post-lede">Visual Studio Code is not in Ubuntu's own archive, so every install route starts at Microsoft. The VS Code docs describe three: a .deb you download, Microsoft's apt repository, and a snap. This post covers each one, then shows the exact commands HaltOS runs on a server, tested in an Ubuntu 26.04 container on 28 November 2026.</p>
+    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, updated 27 December 2026, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>Install VS Code on Ubuntu: apt, .deb or snap?</h1>
+<p class="post-lede">Use Microsoft's apt repository. VS Code then updates together with the rest of Ubuntu, and the download is less than half the size of the snap. The shortest way there is to download the .deb and say yes when it offers to add the repository:</p>
+<pre class="post-code"><code>sudo apt install ./code_*.deb</code></pre>
+<p>Visual Studio Code is not in Ubuntu's own archive, so <code>sudo apt install code</code> fails until that repository is there. Below are all three routes, how they compare, and the commands HaltOS runs on a server.</p>
+<h2 id="snap-vs-deb-vs-apt">VS Code snap vs .deb vs apt</h2>
+<div class="post-table"><table><thead><tr><th></th><th>apt or .deb</th><th>Snap</th></tr></thead><tbody><tr><td>Download</td><td>263 MB</td><td>636 MB</td></tr><tr><td>Updates</td><td>With <code>apt upgrade</code></td><td>On its own, in the background</td></tr><tr><td>Sandbox</td><td>None</td><td>None, it needs <code>--classic</code></td></tr><tr><td>Published by</td><td>Microsoft</td><td>Microsoft</td></tr><tr><td>Architectures</td><td>amd64, arm64, armhf</td><td>amd64</td></tr></tbody></table></div>
+<p>The .deb and the apt repository deliver the same package. The only difference is whether later versions reach you through apt. I read the sizes from Microsoft's repository index (version 1.151.1) and the Snap Store's stable channel on 27 December 2026.</p>
+<p>The snap makes sense if you want one command and never want to think about updates. It does not protect you more: with <code>--classic</code> it reaches your files like any other program.</p>
 <h2 id="option-1-the-deb-file">Option 1: the .deb file</h2>
 <p>The <a href="https://code.visualstudio.com/docs/setup/linux">VS Code Linux docs</a> link a .deb download. Install it with apt so dependencies are resolved:</p>
 <pre class="post-code"><code>sudo apt install ./code_*.deb</code></pre>
@@ -147,7 +161,30 @@ sudo apt install code</code></pre>
 <p><code>Signed-By</code> ties the repository to that one key, instead of trusting it for every source on the system. The docs add that the repository can lag a new release by up to three hours because of manual signing.</p>
 <h2 id="option-3-the-snap">Option 3: the snap</h2>
 <pre class="post-code"><code>sudo snap install --classic code</code></pre>
+<p>One thing to check if you have used the snap for a while: files deleted in the VS Code Explorer used to go to a trash folder inside the snap, where they kept taking up space. Microsoft <a href="https://github.com/microsoft/vscode/issues/266100">fixed that in November 2026</a>, but the fix does not empty the old folder. This shows whether you have one:</p>
+<pre class="post-code"><code>find ~/snap/code -type d -name Trash -exec du -sh {} +</code></pre>
 <p><code>--classic</code> gives the snap normal access to the file system, which an editor needs. The docs say the snap daemon updates VS Code in the background.</p>
+<h2 id="open-from-the-terminal">Open VS Code from the terminal</h2>
+<p>All three routes add the <code>code</code> command:</p>
+<pre class="post-code"><code>code .              # open the current folder
+code notes.md       # open one file
+code --version      # which version you have</code></pre>
+<h2 id="update">Update VS Code on Ubuntu</h2>
+<pre class="post-code"><code># apt or .deb
+sudo apt update &amp;&amp; sudo apt install --only-upgrade code
+
+# snap
+sudo snap refresh code</code></pre>
+<h2 id="errors">When the install fails</h2>
+<h3>gpg: no valid OpenPGP data found</h3>
+<p>gpg received something that is not a key, often an empty file or an error page. Look at what the server sends:</p>
+<pre class="post-code"><code>curl -sI https://packages.microsoft.com/keys/microsoft.asc | head -1</code></pre>
+<p>Anything other than a 200 means the download failed. packages.microsoft.com answers bursts of requests with HTTP 429, so wait a minute and run the key command again. Behind a company proxy, <code>wget</code> may be getting the proxy's page instead.</p>
+<h3>E: Unable to locate package code</h3>
+<p>The repository is missing, or <code>apt update</code> has not run since you added it. This should list a candidate from packages.microsoft.com:</p>
+<pre class="post-code"><code>apt-cache policy code</code></pre>
+<h3>E: Unsupported file ./code_*.deb given on commandline</h3>
+<p>apt found no such file in the current folder. Change to the folder with the download first, usually <code>cd ~/Downloads</code>, and keep the <code>./</code> in front of the name.</p>
 <h2 id="how-haltos-installs-it">How HaltOS installs it</h2>
 <p>HaltOS installs VS Code on the server during <code>install.sh system</code>, with the repository route (<a href="https://github.com/halitsever/haltos/blob/main/install.sh">install.sh</a>):</p>
 <pre class="post-code"><code>command -v code &gt;/dev/null &amp;&amp; return 0
@@ -159,7 +196,7 @@ apt-get update -qq
 DEBIAN_FRONTEND=noninteractive apt-get install -y -qq code</code></pre>
 <p>Three details. It skips everything when <code>code</code> is already on the <code>PATH</code>. It retries the key download, because packages.microsoft.com answers bursts of requests with HTTP 429. And it answers the debconf question with <strong>false</strong>: the sources file is already written, and the package would otherwise add a second copy of the same repository.</p>
 <h2 id="tested-in-a-container">Tested in a container</h2>
-<p>The same steps ran in an <code>ubuntu:26.04</code> container. Before the repository was added, <code>apt-cache policy code</code> showed no candidate. After it:</p>
+<p>The same steps ran in an <code>ubuntu:26.04</code> container on 28 November 2026. Before the repository was added, <code>apt-cache policy code</code> showed no candidate. After it:</p>
 <pre class="post-code"><code>code:
   Installed: (none)
   Candidate: 1.148.0-1795526052</code></pre>
@@ -172,6 +209,8 @@ sudo rm /etc/apt/sources.list.d/vscode.sources /usr/share/keyrings/microsoft.gpg
 sudo apt update</code></pre>
 <p>For the snap, <code>sudo snap remove code</code>.</p>
 <h2 id="faq">Questions</h2>
+<h3>Should I install VS Code with snap or deb?</h3>
+<p>The .deb, with Microsoft's apt repository. It downloads 263 MB instead of 636 MB and updates with the rest of the system. The snap runs without a sandbox too, so it is not the safer choice.</p>
 <h3>What is the best way to install VS Code on Ubuntu?</h3>
 <p>Microsoft's apt repository. VS Code then updates with the rest of the system through apt. The .deb from the website can add the same repository for you, and the snap updates itself in the background.</p>
 <h3>Is VS Code in the Ubuntu repositories?</h3>
