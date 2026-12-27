@@ -15,6 +15,7 @@ Install on a fresh Ubuntu 25.04 or newer server, as root: `curl -fsSL https://ra
 ## Optional
 
 - [Blog](https://projects.halit.org/haltos/blog/): all posts
+- [How to list users in Linux, without the system accounts](https://projects.halit.org/haltos/blog/linux-list-users.html): List all users in Linux with one command, or only the real people. Paste the output to sort it, then see who can use sudo and who is logged in now.
 - [How to undo and redo in Vim](https://projects.halit.org/haltos/blog/vim-undo-redo.html): Press u to undo and Ctrl+R to redo in Vim. Practise both in a small Vim on this page, then see how to undo the undo, go back in time and keep the history.
 - [How to check your Ubuntu version, and if it is still supported](https://projects.halit.org/haltos/blog/check-ubuntu-version.html): Check your Ubuntu version with one command, on a desktop, a server, WSL or in Docker. Paste the output to see when support ends and what to upgrade to.
 - [Install xrdp on Ubuntu 26.04 and 24.04, and fix a black screen](https://projects.halit.org/haltos/blog/install-xrdp-ubuntu.html): Install xrdp on Ubuntu 26.04 or 24.04 with Xfce or KDE Plasma. Tested on both: why GNOME gives a black screen, how to turn on TLS and keep port 3389 closed.
