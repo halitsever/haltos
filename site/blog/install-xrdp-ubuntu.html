@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install xrdp on Ubuntu 26.04 and 24.04, Fix a Black Screen</title>
+<meta name="description" content="Install xrdp on Ubuntu 26.04 or 24.04 with Xfce or KDE Plasma. Tested on both: why GNOME gives a black screen, how to turn on TLS and keep port 3389 closed.">
+<link rel="canonical" href="https://projects.halit.org/haltos/blog/install-xrdp-ubuntu.html">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HaltOS">
+<meta property="og:title" content="Install xrdp on Ubuntu 26.04 and 24.04, Fix a Black Screen">
+<meta property="og:description" content="Install xrdp on Ubuntu 26.04 or 24.04 with Xfce or KDE Plasma. Tested on both: why GNOME gives a black screen, how to turn on TLS and keep port 3389 closed.">
+<meta property="og:url" content="https://projects.halit.org/haltos/blog/install-xrdp-ubuntu.html">
+<meta property="og:image" content="https://projects.halit.org/haltos/blog/covers/xrdp-ubuntu-2604-plasma.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/blog/covers/xrdp-ubuntu-2604-plasma.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Install xrdp on Ubuntu 26.04 and 24.04, and fix a black screen",
+      "description": "Install xrdp on Ubuntu 26.04 or 24.04 with Xfce or KDE Plasma. Tested on both: why GNOME gives a black screen, how to turn on TLS and keep port 3389 closed.",
+      "image": "https://projects.halit.org/haltos/blog/covers/xrdp-ubuntu-2604-plasma.jpg",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "inLanguage": "en",
+      "keywords": "install xrdp ubuntu",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "mainEntityOfPage": "https://projects.halit.org/haltos/blog/install-xrdp-ubuntu.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaltOS",
+          "item": "https://projects.halit.org/haltos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/haltos/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Install xrdp on Ubuntu 26.04 and 24.04, and fix a black screen",
+          "item": "https://projects.halit.org/haltos/blog/install-xrdp-ubuntu.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does xrdp work on Ubuntu 26.04?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with a desktop that still has an X11 session. Xfce and KDE Plasma both opened in our test. The default GNOME desktop did not, because Ubuntu 26.04 ships it for Wayland only."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my xrdp screen black after login?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The desktop session ended or never started. Look for 'exited quickly' in /var/log/xrdp-sesman.log, then check that an X11 desktop is installed and that ~/.xsession starts it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a .xsession file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not if Xfce is the only desktop. Our test opened Xfce with and without the file. With two or more desktops installed, use the file to choose one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which port does xrdp use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TCP port 3389. You can change it, or limit it to the machine itself, on the port line in /etc/xrdp/xrdp.ini."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is xrdp in the Ubuntu repositories?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, in universe. On 27 December 2026 apt installed xrdp 0.10.1 on Ubuntu 26.04 and 0.9.24 on 24.04."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-home" href="../" aria-label="HaltOS home">
+    <img src="../favicon.svg" alt="" width="22" height="22">
+    <span>HaltOS</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="../#install">Install</a>
+    <a href="../kde-plasma-theme/">Theme</a>
+    <a href="./">Blog</a>
+    <a class="bar-gh" href="https://github.com/halitsever/haltos">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="post">
+  <article>
+    <p class="post-meta"><time datetime="2026-12-27">27 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>Install xrdp on Ubuntu 26.04 and 24.04, and fix a black screen</h1>
+<p class="post-lede">Install Xfce and xrdp, then connect with any Remote Desktop app. The one thing to avoid is the default GNOME desktop: xrdp needs an X11 session, and Ubuntu 26.04 no longer has one for GNOME. We installed xrdp on fresh 24.04 and 26.04 machines on 27 December 2026 and connected to each desktop.</p>
+<div class="post-table"><table><thead><tr><th>Desktop</th><th>26.04</th><th>24.04</th></tr></thead><tbody><tr><td>Xfce</td><td>Works</td><td>Works</td></tr><tr><td>KDE Plasma (X11)</td><td>Works</td><td>Works</td></tr><tr><td>GNOME</td><td>Closes at once</td><td>Error screen</td></tr></tbody></table></div>
+<p>GNOME was a minimal install on a virtual machine with no graphics card. A full 24.04 desktop may do better. On 26.04 the missing X11 session is the same everywhere.</p>
+<h2 id="install">Install xrdp with Xfce</h2>
+<p>Xfce took less disk space than Plasma in our test: 565 MB against 888 MB on 26.04. The same commands work on 26.04 and 24.04:</p>
+<pre class="post-code"><code>sudo apt update
+sudo apt install xfce4 dbus-x11 xrdp
+echo xfce4-session &gt; ~/.xsession
+sudo adduser xrdp ssl-cert
+sudo systemctl restart xrdp</code></pre>
+<p>If your server only uses SSH keys, your user may have no password yet. xrdp asks for one, so set it with <code>sudo passwd $USER</code>.</p>
+<p>Check that it runs:</p>
+<pre class="post-code"><code>systemctl is-active xrdp xrdp-sesman</code></pre>
+<p>You should see <code>active</code> twice. Do not open port 3389 yet. The <a href="#connect">connect section</a> shows a safer way in.</p>
+<figure class="post-figure"><img src="covers/xrdp-ubuntu-2404-xfce.jpg" width="1280" height="800" loading="lazy" alt="Xfce desktop on Ubuntu 24.04 seen through an xrdp connection"><figcaption>Xfce on Ubuntu 24.04 over xrdp</figcaption></figure>
+<h2 id="plasma">Use KDE Plasma instead</h2>
+<p>On 26.04 the X11 session is a separate package:</p>
+<pre class="post-code"><code>sudo apt install kde-plasma-desktop plasma-session-x11 kwin-x11 dbus-x11 xrdp</code></pre>
+<p>On 24.04 leave out <code>plasma-session-x11</code>, which does not exist there. Then put this in <code>~/.xsession</code>:</p>
+<pre class="post-code"><code>export XDG_SESSION_TYPE=x11
+export XDG_CURRENT_DESKTOP=KDE
+export DESKTOP_SESSION=plasma
+exec startplasma-x11</code></pre>
+<figure class="post-figure"><img src="covers/xrdp-ubuntu-2604-plasma.jpg" width="1280" height="800" loading="lazy" alt="KDE Plasma desktop on Ubuntu 26.04 seen through an xrdp connection"><figcaption>KDE Plasma on Ubuntu 26.04 over xrdp</figcaption></figure>
+<p>For a server without a screen, see <a href="kde-plasma-over-rdp-xrdp.html">KDE Plasma over RDP on a VPS</a>.</p>
+<h2 id="connect">Connect without opening port 3389</h2>
+<p>After the install, xrdp listens on every network address. Limit it to the machine itself, then reach it through SSH:</p>
+<pre class="post-code"><code>sudo sed -i '0,/^port=3389/s//port=tcp:\/\/.:3389/' /etc/xrdp/xrdp.ini
+sudo systemctl restart xrdp
+sudo ss -ltn | grep 3389</code></pre>
+<p>The last command should show <code>127.0.0.1:3389</code>. Now run this on your own computer and leave it open:</p>
+<pre class="post-code"><code>ssh -N -L 3390:127.0.0.1:3389 user@your-server</code></pre>
+<p>Open Remote Desktop on Windows, or Windows App on a Mac, and connect to <code>localhost:3390</code>. Keep the session type on <code>Xorg</code> and sign in with your Ubuntu user.</p>
+<p>On a home network you can skip the tunnel. Leave the port line alone and allow only your own network, for example <code>sudo ufw allow from 192.168.1.0/24 to any port 3389 proto tcp</code>.</p>
+<h2 id="black-screen">Fix a black screen or a session that closes</h2>
+<p>Read the session log first:</p>
+<pre class="post-code"><code>sudo tail -30 /var/log/xrdp-sesman.log</code></pre>
+<p>On 26.04 with GNOME, ours said:</p>
+<pre class="post-code"><code>[WARN ] Window manager (pid 7782, display 10) exited quickly (0 secs). This could indicate a window manager config problem</code></pre>
+<p>That means xrdp and your password are fine, but the desktop did not start. Go through these in order:</p>
+<ol>
+<li><strong>GNOME is the only desktop.</strong> Install Xfce or Plasma as above.</li>
+<li><strong>The wrong desktop starts.</strong> Check that <code>~/.xsession</code> names one you have installed.</li>
+<li><strong>You are signed in on the machine's own screen.</strong> Sign out there and connect again.</li>
+<li><strong>Nothing helps.</strong> Read <code>~/.xsession-errors</code>, where the desktop writes its own messages.</li>
+</ol>
+<p>On 24.04 GNOME showed this instead:</p>
+<figure class="post-figure"><img src="covers/xrdp-ubuntu-2404-gnome-error.jpg" width="1280" height="800" loading="lazy" alt="GNOME over xrdp on Ubuntu 24.04: Oh no! Something has gone wrong"><figcaption>GNOME on Ubuntu 24.04 over xrdp</figcaption></figure>
+<p>A black background with a panel and icons is not this fault. Xfce on 26.04 opened that way for us, and you only need to pick a wallpaper. If the desktop opens but looks wrong, see <a href="xrdp-session-theme.html">why xrdp looks different</a>.</p>
+<h2 id="tls">Turn on TLS on Ubuntu 24.04</h2>
+<p>On 24.04 xrdp could not read its own key file, so it used the older RDP encryption without telling the user. <code>/var/log/xrdp.log</code> showed it:</p>
+<pre class="post-code"><code>[ERROR] Cannot read private key file /etc/xrdp/key.pem: Permission denied
+[INFO ] Non-TLS connection established</code></pre>
+<p>The <code>adduser xrdp ssl-cert</code> line above fixes that. After it, and a restart, the same log said <code>TLS connection established</code> with TLSv1.3. On 26.04 TLS worked without the line, so there you can leave it out.</p>
+<h2 id="gnome">Keep GNOME: use its own remote desktop</h2>
+<p>If you want the normal Ubuntu desktop, you do not need xrdp. Ubuntu Desktop has an RDP server built in, under <strong>Settings &gt; System &gt; Remote Desktop</strong>. It works with Wayland. Don't run both on port 3389. We did not test this one.</p>
+<h2 id="how-tested">How we tested</h2>
+<p>We used GitHub's Ubuntu 24.04 and 26.04 virtual machines, installed each desktop and xrdp from apt, created a new user, connected with FreeRDP and took a screenshot after 45 seconds. We removed the test machine's own <code>XDG_CONFIG_HOME</code> setting first, because it broke Xfce for the new user. We did not test the Windows or Mac apps.</p>
+<h2 id="faq">Questions</h2>
+<h3>Does xrdp work on Ubuntu 26.04?</h3>
+<p>Yes, with a desktop that still has an X11 session. Xfce and KDE Plasma both opened in our test. The default GNOME desktop did not, because Ubuntu 26.04 ships it for Wayland only.</p>
+<h3>Why is my xrdp screen black after login?</h3>
+<p>The desktop session ended or never started. Look for 'exited quickly' in /var/log/xrdp-sesman.log, then check that an X11 desktop is installed and that ~/.xsession starts it.</p>
+<h3>Do I need a .xsession file?</h3>
+<p>Not if Xfce is the only desktop. Our test opened Xfce with and without the file. With two or more desktops installed, use the file to choose one.</p>
+<h3>Which port does xrdp use?</h3>
+<p>TCP port 3389. You can change it, or limit it to the machine itself, on the port line in /etc/xrdp/xrdp.ini.</p>
+<h3>Is xrdp in the Ubuntu repositories?</h3>
+<p>Yes, in universe. On 27 December 2026 apt installed xrdp 0.10.1 on Ubuntu 26.04 and 0.9.24 on 24.04.</p>
+<h2 id="related">Related posts</h2>
+<ul><li><a href="kde-plasma-over-rdp-xrdp.html">Running a KDE Plasma desktop on a headless VPS through xrdp</a></li><li><a href="xrdp-session-theme.html">Why xrdp opens a different desktop, and how to theme it</a></li><li><a href="secure-vps-remote-development.html">Secure a VPS for remote development</a></li></ul>
+    <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
+  <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
+</footer>
+</body>
+</html>
