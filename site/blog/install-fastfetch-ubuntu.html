@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install fastfetch on Ubuntu 24.04 and Later</title>
-<meta name="description" content="Install fastfetch on Ubuntu 24.04 with the official PPA or a .deb, and on 25.04 and later with apt. Check the version, run it at login, and remove it again.">
+<title>Install Fastfetch on Ubuntu 24.04, 22.04 and 26.04</title>
+<meta name="description" content="Install fastfetch on Ubuntu 24.04 with three commands. Pick your release to get the commands to install, update and remove it, plus fixes for two common errors.">
 <link rel="canonical" href="https://projects.halit.org/haltos/blog/install-fastfetch-ubuntu.html">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HaltOS">
-<meta property="og:title" content="Install fastfetch on Ubuntu 24.04 and Later">
-<meta property="og:description" content="Install fastfetch on Ubuntu 24.04 with the official PPA or a .deb, and on 25.04 and later with apt. Check the version, run it at login, and remove it again.">
+<meta property="og:title" content="Install Fastfetch on Ubuntu 24.04, 22.04 and 26.04">
+<meta property="og:description" content="Install fastfetch on Ubuntu 24.04 with three commands. Pick your release to get the commands to install, update and remove it, plus fixes for two common errors.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/install-fastfetch-ubuntu.html">
 <meta property="og:image" content="https://projects.halit.org/haltos/assets/screens/terminal.png">
 <meta property="og:image:width" content="1110">
@@ -29,11 +29,11 @@
   "@graph": [
     {
       "@type": "BlogPosting",
-      "headline": "How to install fastfetch on any current Ubuntu release",
-      "description": "Install fastfetch on Ubuntu 24.04 with the official PPA or a .deb, and on 25.04 and later with apt. Check the version, run it at login, and remove it again.",
+      "headline": "How to install fastfetch on Ubuntu 24.04 and other releases",
+      "description": "Install fastfetch on Ubuntu 24.04 with three commands. Pick your release to get the commands to install, update and remove it, plus fixes for two common errors.",
       "image": "https://projects.halit.org/haltos/assets/screens/terminal.png",
       "datePublished": "2026-11-28",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-27",
       "inLanguage": "en",
       "keywords": "install fastfetch ubuntu 24.04",
       "author": {
@@ -66,7 +66,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "How to install fastfetch on any current Ubuntu release",
+          "name": "How to install fastfetch on Ubuntu 24.04 and other releases",
           "item": "https://projects.halit.org/haltos/blog/install-fastfetch-ubuntu.html"
         }
       ]
@@ -79,7 +79,7 @@
           "name": "Is fastfetch in the Ubuntu 24.04 repositories?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. On 28 November 2026 Launchpad listed no official fastfetch package for noble. Use the PPA ppa:zhangsongcui3371/fastfetch or the .deb from the GitHub releases page."
+            "text": "No. On 27 December 2026 Ubuntu's own archive had no fastfetch package for 24.04. Use the PPA ppa:zhangsongcui3371/fastfetch or the .deb from the GitHub releases page."
           }
         },
         {
@@ -87,7 +87,15 @@
           "name": "Which Ubuntu versions have fastfetch in apt?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The fastfetch README says apt install fastfetch works on Ubuntu 25.04 or newer and Debian 13 or newer."
+            "text": "Ubuntu 25.04 and newer. Ubuntu 26.04 has version 2.57.1 and 26.10 has 2.66.0. Debian has it from version 13."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I install fastfetch on Linux Mint?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Download the .deb for your processor from the fastfetch releases page and install it with sudo apt install ./fastfetch-linux-amd64.deb."
           }
         },
         {
@@ -103,6 +111,7 @@
   ]
 }
 </script>
+<script src="fastfetch-install.js" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
 </head>
 <body>
@@ -122,27 +131,49 @@
 
 <main id="main" class="post">
   <article>
-    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
-    <h1>How to install fastfetch on any current Ubuntu release</h1>
-    <figure class="post-figure"><img src="../assets/screens/terminal.png" width="1110" height="380" alt="Konsole on HaltOS: fastfetch with the HALTOS banner, then the two-line prompt with the git branch"><figcaption>Konsole on HaltOS: fastfetch with the HALTOS banner, then the two-line prompt with the git branch</figcaption></figure>
-<p class="post-lede">fastfetch prints your system information next to a distribution logo, the job neofetch used to do. Whether apt can install it depends on your Ubuntu release. This post lists the route for each one, checked against Launchpad and the fastfetch README on 28 November 2026, and shows how HaltOS installs and starts it.</p>
-<h2 id="which-route-for-which-release">Which route for which release</h2>
-<div class="post-table"><table><thead><tr><th>Ubuntu</th><th>Install with</th></tr></thead><tbody><tr><td>25.04 and newer</td><td><code>sudo apt install fastfetch</code></td></tr><tr><td>24.04 LTS (noble)</td><td>the fastfetch PPA, or the <code>.deb</code> from GitHub releases</td></tr><tr><td>22.04 LTS (jammy)</td><td>the fastfetch PPA, or the <code>.deb</code></td></tr><tr><td>20.04</td><td>the <code>.deb</code></td></tr></tbody></table></div>
-<p>The <a href="https://github.com/fastfetch-cli/fastfetch">fastfetch README</a> gives these routes: apt on "Debian 13 or newer; Ubuntu 25.04 or newer", the PPA <code>ppa:zhangsongcui3371/fastfetch</code> for "Ubuntu 22.04 or newer; latest version", and a <code>.deb</code> from the release page for Ubuntu 20.04 and later. <a href="https://launchpad.net/ubuntu/+source/fastfetch">Launchpad</a> agrees: on the date above it listed no official noble package. It listed 2.57.1 for resolute (26.04), 2.66.0 for stonking and 2.70.0 for the release in development.</p>
-<h2 id="ubuntu-25-04-and-newer-apt">Ubuntu 25.04 and newer: apt</h2>
-<pre class="post-code"><code>sudo apt update
-sudo apt install fastfetch
-fastfetch --version</code></pre>
-<p>On a HaltOS machine running Ubuntu 26.04 this prints <code>fastfetch 2.57.1 (x86_64)</code>. The archive version trails the upstream release, which is fine for most people. For the newest version, use the PPA below on these releases too.</p>
-<h2 id="ubuntu-24-04-and-22-04-the-ppa">Ubuntu 24.04 and 22.04: the PPA</h2>
+    <p class="post-meta">Updated <time datetime="2026-12-27">27 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>How to install fastfetch on Ubuntu 24.04 and other releases</h1>
+<p class="post-lede">On Ubuntu 24.04, <code>apt install fastfetch</code> alone fails, because the package isn't in Ubuntu's own archive. Add the fastfetch PPA first:</p>
 <pre class="post-code"><code>sudo add-apt-repository ppa:zhangsongcui3371/fastfetch
 sudo apt update
 sudo apt install fastfetch</code></pre>
-<p>The PPA is run by a fastfetch maintainer and the README recommends it for the latest version. Packages from a PPA update with the rest of the system through <code>apt upgrade</code>.</p>
-<h2 id="any-release-the-deb">Any release: the .deb</h2>
-<p>Download <code>fastfetch-linux-amd64.deb</code> (or the <code>arm64</code> one) from the <a href="https://github.com/fastfetch-cli/fastfetch/releases">releases page</a>, then:</p>
-<pre class="post-code"><code>sudo apt install ./fastfetch-linux-amd64.deb</code></pre>
-<p>Using <code>apt install</code> with a path, rather than <code>dpkg -i</code>, pulls in any missing dependencies. A <code>.deb</code> does not update itself; download the new one when you want an upgrade.</p>
+<p>Then run <code>fastfetch</code>. The same commands work on 22.04 and 26.04. For another release, or without a PPA, pick what you have:</p>
+<div class="ff fi" id="fastfetch-install" hidden>
+  <fieldset><legend>Your system</legend><label class="ff-chip"><input type="radio" name="release" value="24.04" checked><span>Ubuntu 24.04</span></label><label class="ff-chip"><input type="radio" name="release" value="26.04"><span>Ubuntu 26.04</span></label><label class="ff-chip"><input type="radio" name="release" value="26.10"><span>Ubuntu 26.10</span></label><label class="ff-chip"><input type="radio" name="release" value="22.04"><span>Ubuntu 22.04</span></label><label class="ff-chip"><input type="radio" name="release" value="20.04"><span>Ubuntu 20.04</span></label><label class="ff-chip"><input type="radio" name="release" value="mint"><span>Linux Mint</span></label><label class="ff-chip"><input type="radio" name="release" value="debian13"><span>Debian 13</span></label><label class="ff-chip"><input type="radio" name="release" value="debian12"><span>Debian 12</span></label></fieldset>
+  <fieldset><legend>Install from</legend><label class="ff-chip"><input type="radio" name="way" value="ppa" checked><span>PPA</span></label><label class="ff-chip"><input type="radio" name="way" value="apt"><span>The system archive</span></label><label class="ff-chip"><input type="radio" name="way" value="deb"><span>.deb file</span></label></fieldset>
+  <fieldset data-arch><legend>Processor</legend><label class="ff-chip"><input type="radio" name="arch" value="amd64" checked><span>Intel or AMD</span></label><label class="ff-chip"><input type="radio" name="arch" value="aarch64"><span>ARM 64-bit</span></label></fieldset>
+  <p data-note aria-live="polite"></p>
+  <div class="fi-out"><div class="fi-head"><span>Install</span><button type="button" data-copy="install" aria-label="Copy the commands: Install">Copy</button></div><pre class="post-code"><code data-out="install"></code></pre></div>
+  <div class="fi-out"><div class="fi-head"><span>Update later</span><button type="button" data-copy="update" aria-label="Copy the commands: Update later">Copy</button></div><pre class="post-code"><code data-out="update"></code></pre></div>
+  <div class="fi-out"><div class="fi-head"><span>Remove</span><button type="button" data-copy="remove" aria-label="Copy the commands: Remove">Copy</button></div><pre class="post-code"><code data-out="remove"></code></pre></div>
+</div>
+<p>Not sure which release you have? <a href="check-ubuntu-version.html">Check your Ubuntu version</a> first.</p>
+    <figure class="post-figure"><img src="../assets/screens/terminal.png" width="1110" height="380" alt="Konsole on HaltOS: fastfetch with the HALTOS banner, then the two-line prompt with the git branch"><figcaption>Konsole on HaltOS: fastfetch with the HALTOS banner, then the two-line prompt with the git branch</figcaption></figure>
+<h2 id="which-route-for-which-release">Which version you get</h2>
+<div class="post-table"><table><thead><tr><th>Ubuntu</th><th>With apt alone</th><th>PPA</th></tr></thead><tbody>
+<tr><td>26.10</td><td>2.66.0</td><td>2.73.1</td></tr>
+<tr><td>26.04 LTS</td><td>2.57.1</td><td>2.73.1</td></tr>
+<tr><td>24.04 LTS</td><td>not there</td><td>2.73.1</td></tr>
+<tr><td>22.04 LTS</td><td>not there</td><td>2.73.1</td></tr>
+<tr><td>20.04 LTS</td><td>not there</td><td>not there, use the <code>.deb</code></td></tr>
+</tbody></table></div>
+<p>Versions from <a href="https://launchpad.net/ubuntu/+source/fastfetch">Ubuntu's package list</a> and the <a href="https://launchpad.net/~zhangsongcui3371/+archive/ubuntu/fastfetch">PPA page</a>, read on 27 December 2026. The <a href="https://github.com/fastfetch-cli/fastfetch">fastfetch README</a> names this PPA for Ubuntu 22.04 and newer.</p>
+<p>On 26.04 the plain <code>sudo apt install fastfetch</code> is enough if you don't need the newest version. A HaltOS machine on 26.04 shows <code>fastfetch 2.57.1 (x86_64)</code> that way.</p>
+<h2 id="any-release-the-deb">Install the .deb without a PPA</h2>
+<p>This works on Ubuntu 20.04 and newer, and on Debian 11 and newer.</p>
+<pre class="post-code"><code>wget https://github.com/fastfetch-cli/fastfetch/releases/latest/download/fastfetch-linux-amd64.deb
+sudo apt install ./fastfetch-linux-amd64.deb</code></pre>
+<p>On a 64-bit ARM machine the file is <code>fastfetch-linux-aarch64.deb</code>. Ubuntu itself calls that processor <code>arm64</code>, but a download address with <code>arm64</code> in it gives a 404.</p>
+<p>Keep the <code>./</code> in front of the name. It tells apt to install the file in this folder, together with anything it needs. The <code>.deb</code> doesn't update itself, so repeat both lines when you want a newer version.</p>
+<h2 id="errors">If it doesn't work</h2>
+<h3>E: Unable to locate package fastfetch</h3>
+<p>We get this on a clean Ubuntu 24.04 when the PPA isn't there. Add the PPA, run <code>sudo apt update</code>, and try again. This command shows what apt can see:</p>
+<pre class="post-code"><code>apt-cache policy fastfetch</code></pre>
+<p>No output means that no source has the package yet.</p>
+<h3>add-apt-repository: command not found</h3>
+<p>Small server and container images leave this tool out. Install it, then add the PPA:</p>
+<pre class="post-code"><code>sudo apt update
+sudo apt install software-properties-common</code></pre>
 <h2 id="run-it">Run it</h2>
 <pre class="post-code"><code>fastfetch</code></pre>
 <p>That prints the logo of your distribution and a list of modules: OS, kernel, uptime, packages, shell, desktop, CPU, memory, disk and more. Useful flags from <code>fastfetch --help</code>:</p>
@@ -165,9 +196,11 @@ rm -rf ~/.config/fastfetch</code></pre>
 <p>If you used the PPA, also remove it with <code>sudo add-apt-repository --remove ppa:zhangsongcui3371/fastfetch</code>. Coming from neofetch? <a href="fastfetch-vs-neofetch.html">fastfetch vs neofetch</a> covers the switch.</p>
 <h2 id="faq">Questions</h2>
 <h3>Is fastfetch in the Ubuntu 24.04 repositories?</h3>
-<p>No. On 28 November 2026 Launchpad listed no official fastfetch package for noble. Use the PPA ppa:zhangsongcui3371/fastfetch or the .deb from the GitHub releases page.</p>
+<p>No. On 27 December 2026 Ubuntu's own archive had no fastfetch package for 24.04. Use the PPA ppa:zhangsongcui3371/fastfetch or the .deb from the GitHub releases page.</p>
 <h3>Which Ubuntu versions have fastfetch in apt?</h3>
-<p>The fastfetch README says apt install fastfetch works on Ubuntu 25.04 or newer and Debian 13 or newer.</p>
+<p>Ubuntu 25.04 and newer. Ubuntu 26.04 has version 2.57.1 and 26.10 has 2.66.0. Debian has it from version 13.</p>
+<h3>How do I install fastfetch on Linux Mint?</h3>
+<p>Download the .deb for your processor from the fastfetch releases page and install it with sudo apt install ./fastfetch-linux-amd64.deb.</p>
 <h3>How do I run fastfetch every time I open a terminal?</h3>
 <p>Add a line that runs fastfetch to the end of ~/.bashrc or ~/.zshrc. Guard it with command -v fastfetch so a machine without it still starts cleanly.</p>
 <h2 id="related">Related posts</h2>
