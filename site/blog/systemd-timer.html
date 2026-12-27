@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>systemd Timer Examples: OnCalendar, Every 5 Minutes, vs Cron</title>
-<meta name="description" content="Create a systemd timer step by step: the .timer and .service pair, OnCalendar examples such as every 5 minutes, Persistent, list-timers, and cron compared.">
+<title>systemd Timer: Examples and a Cron to OnCalendar Converter</title>
+<meta name="description" content="Create a systemd timer step by step, or paste a cron line and get the .timer and .service files. With OnCalendar examples, every 5 minutes and Persistent.">
 <link rel="canonical" href="https://projects.halit.org/haltos/blog/systemd-timer.html">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HaltOS">
-<meta property="og:title" content="systemd Timer Examples: OnCalendar, Every 5 Minutes, vs Cron">
-<meta property="og:description" content="Create a systemd timer step by step: the .timer and .service pair, OnCalendar examples such as every 5 minutes, Persistent, list-timers, and cron compared.">
+<meta property="og:title" content="systemd Timer: Examples and a Cron to OnCalendar Converter">
+<meta property="og:description" content="Create a systemd timer step by step, or paste a cron line and get the .timer and .service files. With OnCalendar examples, every 5 minutes and Persistent.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/systemd-timer.html">
 <meta property="og:image" content="https://projects.halit.org/haltos/og.png">
 <meta property="og:image:width" content="1200">
@@ -29,13 +29,13 @@
   "@graph": [
     {
       "@type": "BlogPosting",
-      "headline": "Scheduling a daily job with a systemd timer instead of cron",
-      "description": "Create a systemd timer step by step: the .timer and .service pair, OnCalendar examples such as every 5 minutes, Persistent, list-timers, and cron compared.",
+      "headline": "How to create a systemd timer, with a cron converter",
+      "description": "Create a systemd timer step by step, or paste a cron line and get the .timer and .service files. With OnCalendar examples, every 5 minutes and Persistent.",
       "image": "https://projects.halit.org/haltos/og.png",
       "datePublished": "2026-11-28",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-27",
       "inLanguage": "en",
-      "keywords": "systemd timer, systemd timer example, OnCalendar, systemd timer every 5 minutes",
+      "keywords": "systemd timer, cron to systemd timer, systemd timer example, OnCalendar, systemd timer every 5 minutes",
       "author": {
         "@type": "Person",
         "name": "Halit Sever",
@@ -66,7 +66,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Scheduling a daily job with a systemd timer instead of cron",
+          "name": "How to create a systemd timer, with a cron converter",
           "item": "https://projects.halit.org/haltos/blog/systemd-timer.html"
         }
       ]
@@ -74,6 +74,14 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I convert a cron job to a systemd timer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Write the command into a .service file with Type=oneshot, and the schedule into a .timer file of the same name with OnCalendar=. For example, 30 2 * * * becomes OnCalendar=*-*-* 02:30:00. Then enable the timer and delete the cron line, so the job does not run twice."
+          }
+        },
         {
           "@type": "Question",
           "name": "What is the difference between a systemd timer and cron?",
@@ -138,9 +146,29 @@
 
 <main id="main" class="post">
   <article>
-    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-08">8 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
-    <h1>Scheduling a daily job with a systemd timer instead of cron</h1>
-<p class="post-lede">A systemd timer is a unit that starts another unit on a schedule. It does what a cron line does, with logs in the journal, a status you can query and options for random delays and missed runs. This post explains the pieces using the timer HaltOS installs to check for new releases once a day, read from a running HaltOS 1.2 server.</p>
+    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-27">27 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>How to create a systemd timer, with a cron converter</h1>
+<p class="post-lede">A systemd timer is a unit that starts another unit on a schedule. It does what a cron line does, with logs in the journal, a status you can query and options for random delays and missed runs. If you already have the cron line, paste it below and copy the two files.</p>
+<h2 id="cron-to-systemd-timer">Cron to systemd timer converter</h2>
+<div class="ff ct" id="cron-timer" hidden>
+  <label class="ct-label" for="ct-line">Your cron line</label>
+  <input class="ct-input" id="ct-line" type="text" value="30 2 * * * /usr/local/bin/backup.sh" spellcheck="false" autocapitalize="off" autocomplete="off">
+  <div class="ct-examples"><button type="button" data-example="*/5 * * * * /usr/local/bin/check.sh">Every 5 minutes</button><button type="button" data-example="30 2 * * * /usr/local/bin/backup.sh">Every night</button><button type="button" data-example="0 9 * * 1-5 /usr/local/bin/report.sh">Weekdays at 9</button><button type="button" data-example="* * * * * cd /var/www/app &amp;&amp; php artisan schedule:run &gt;&gt; /dev/null 2&gt;&amp;1">Laravel</button></div>
+  <label class="ct-label" for="ct-name">Name</label>
+  <input class="ct-input ct-short" id="ct-name" type="text" value="backup" spellcheck="false" autocapitalize="off" autocomplete="off">
+  <p class="ct-error" data-error role="alert" hidden></p>
+  <div data-output>
+    <div class="ff-bar"><span data-path="timer"></span><div><button type="button" data-copy="timer">Copy</button></div></div>
+    <pre class="post-code"><code data-file="timer"></code></pre>
+    <div class="ff-bar"><span data-path="service"></span><div><button type="button" data-copy="service">Copy</button></div></div>
+    <pre class="post-code"><code data-file="service"></code></pre>
+    <ul class="ct-notes" data-notes></ul>
+    <p>Save both in <code>/etc/systemd/system/</code>, then:</p>
+    <pre class="post-code"><code data-enable></code></pre>
+  </div>
+</div>
+<p>Everything runs in your browser. Use a line from <code>crontab -e</code>. Lines in <code>/etc/crontab</code> and <code>/etc/cron.d</code> have a user name after the five fields: take it out and put <code>User=name</code> under <code>[Service]</code>.</p>
+<p>I tested the converter on 28 schedules. For each one, the next runs that <code>systemd-analyze calendar</code> listed were the same as the runs worked out from cron's own rules, including the rule that trips people up: when both the date and the weekday are set, as in <code>0 0 1,15 * 5</code>, cron runs on either match. A single <code>OnCalendar=</code> line needs both to match, so the converter writes two.</p>
 <h2 id="create-a-systemd-timer">Create a systemd timer in four steps</h2>
 <ol>
 <li>Write the job as a service, <code>/etc/systemd/system/backup.service</code>, with <code>Type=oneshot</code> and the command in <code>ExecStart=</code>. Leave it without an <code>[Install]</code> section: the timer starts it.</li>
@@ -209,8 +237,9 @@ Normalized form: Mon..Fri *-*-* 09:00:00
     Next elapse: Mon 2026-11-30 09:00:00 UTC</code></pre>
 <p><code>systemd-analyze calendar</code> is the quickest way to check an expression before you put it in a unit.</p>
 <h2 id="oncalendar-examples">OnCalendar examples</h2>
-<p>Each normalized form below is what <code>systemd-analyze calendar</code> printed for the expression on systemd 259. The format is <code>DayOfWeek Year-Month-Day Hour:Minute:Second</code>, and <code>*</code> matches anything.</p>
-<div class="post-table"><table><thead><tr><th>Schedule</th><th><code>OnCalendar=</code></th><th>Normalized form</th></tr></thead><tbody><tr><td>Every 5 minutes</td><td><code>*:0/5</code></td><td><code>*-*-* *:00/5:00</code></td></tr><tr><td>Every hour</td><td><code>hourly</code></td><td><code>*-*-* *:00:00</code></td></tr><tr><td>Every 6 hours</td><td><code>00/6:00</code></td><td><code>*-*-* 00/6:00:00</code></td></tr><tr><td>Every day at midnight</td><td><code>daily</code></td><td><code>*-*-* 00:00:00</code></td></tr><tr><td>Weekdays at 09:00</td><td><code>Mon..Fri 09:00</code></td><td><code>Mon..Fri *-*-* 09:00:00</code></td></tr><tr><td>Weekends at 10:00</td><td><code>Sat,Sun 10:00</code></td><td><code>Sat,Sun *-*-* 10:00:00</code></td></tr><tr><td>Every Monday at midnight</td><td><code>weekly</code></td><td><code>Mon *-*-* 00:00:00</code></td></tr><tr><td>First of the month at 03:00</td><td><code>*-*-01 03:00</code></td><td><code>*-*-01 03:00:00</code></td></tr><tr><td>First of the month at midnight</td><td><code>monthly</code></td><td><code>*-*-01 00:00:00</code></td></tr></tbody></table></div>
+<p>The full format is <code>DayOfWeek Year-Month-Day Hour:Minute:Second</code>, and <code>*</code> matches anything. You can leave parts out: <code>systemd-analyze calendar</code> expands <code>*:0/5</code> to <code>*-*-* *:00/5:00</code>.</p>
+<div class="post-table cron-table"><table><thead><tr><th>Schedule</th><th><code>OnCalendar=</code></th><th>In cron</th></tr></thead><tbody><tr><td>Every 5 minutes</td><td><code>*:0/5</code></td><td><code>*/5 * * * *</code></td></tr><tr><td>Every hour</td><td><code>hourly</code></td><td><code>0 * * * *</code></td></tr><tr><td>Every 6 hours</td><td><code>00/6:00</code></td><td><code>0 */6 * * *</code></td></tr><tr><td>Every midnight</td><td><code>daily</code></td><td><code>0 0 * * *</code></td></tr><tr><td>Weekdays, 09:00</td><td><code>Mon..Fri 09:00</code></td><td><code>0 9 * * 1-5</code></td></tr><tr><td>Weekends, 10:00</td><td><code>Sat,Sun 10:00</code></td><td><code>0 10 * * 6,0</code></td></tr><tr><td>Mondays, midnight</td><td><code>weekly</code></td><td><code>0 0 * * 1</code></td></tr><tr><td>The 1st, 03:00</td><td><code>*-*-01 03:00</code></td><td><code>0 3 1 * *</code></td></tr><tr><td>The 1st, midnight</td><td><code>monthly</code></td><td><code>0 0 1 * *</code></td></tr></tbody></table></div>
+<p>Watch out for <code>weekly</code>. In systemd it means Monday at midnight, while cron's <code>@weekly</code> runs on Sunday.</p>
 <h3 id="every-5-minutes">A systemd timer every 5 minutes</h3>
 <p>There are two ways, and they behave differently. <code>OnCalendar=*:0/5</code> follows the clock and fires at :00, :05, :10 and so on. A monotonic pair follows the job instead:</p>
 <pre class="post-code"><code>[Timer]
@@ -246,6 +275,8 @@ sudo systemd-run --on-calendar="*-*-* 02:30:00" /usr/local/bin/backup.sh</code><
 <p>For a one-line personal job, cron is fine. For something you ship to other machines, like HaltOS's update check, a timer gives you status and logs without extra code. The update itself never runs from the timer: the <a href="safe-self-updating-shell-scripts.html">self-updating scripts post</a> explains why HaltOS only reports new releases and waits for <code>sudo haltos update</code>.</p>
 <p>User timers work the same way under <code>~/.config/systemd/user/</code> with <code>systemctl --user</code>.</p>
 <h2 id="faq">Questions</h2>
+<h3>How do I convert a cron job to a systemd timer?</h3>
+<p>Write the command into a .service file with Type=oneshot, and the schedule into a .timer file of the same name with OnCalendar=. For example, <code>30 2 * * *</code> becomes <code>OnCalendar=*-*-* 02:30:00</code>. Then enable the timer and delete the cron line, so the job does not run twice.</p>
 <h3>What is the difference between a systemd timer and cron?</h3>
 <p>A cron line runs a command. A systemd timer starts a service unit, so the job gets the journal, systemctl status, dependencies, resource limits and an exact record of the last and next run. Cron is shorter to write.</p>
 <h3>Does Persistent=true work with OnBootSec?</h3>
@@ -266,5 +297,6 @@ sudo systemd-run --on-calendar="*-*-* 02:30:00" /usr/local/bin/backup.sh</code><
   <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
   <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
 </footer>
+<script src="cron-to-timer.js" defer></script>
 </body>
 </html>

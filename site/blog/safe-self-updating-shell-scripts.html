@@ -80,7 +80,7 @@ exec "$HERE/install.sh" finish-update "$old"</code></pre>
 <p>Before switching versions, the update checks that the checkout has no local changes and stops with a clear message if it does. An update that silently throws away someone's edits is worse than no update.</p>
 <h2>Releasing is one command</h2>
 <p>On the other side, <code>tools/release.sh 1.1.0</code> checks that the <code>VERSION</code> file and the changelog agree, tags and pushes, and a GitHub Actions workflow publishes the release. The whole flow is in the <a href="https://github.com/halitsever/haltos">HaltOS repository</a>.</p>
-    <p>The daily release check described above runs from a systemd timer: <a href="systemd-timer.html">Scheduling a daily job with a systemd timer instead of cron</a>.</p>
+    <p>The daily release check described above runs from a systemd timer: <a href="systemd-timer.html">How to create a systemd timer, with a cron converter</a>.</p>
     <p class="post-links"><a href="./">All posts</a> <a href="parallel-claude-code-agents-git-worktrees.html">Next: Run several Claude Code agents in parallel with git worktrees</a></p>
   </article>
 </main>

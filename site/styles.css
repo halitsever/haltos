@@ -328,6 +328,17 @@ img { max-width: 100%; height: auto; display: block; }
 .ff [hidden] { display: none; }
 .ff fieldset { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
 .ff legend { margin-bottom: 8px; padding: 0; font-size: 15px; font-weight: 500; color: var(--ink); }
+.ct-label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 500; color: var(--ink); }
+.ct-input { display: block; width: 100%; min-height: 44px; margin-bottom: 12px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 8px; background: #000; color: var(--ink); font: 16px var(--mono); }
+.ct-input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ct-short { max-width: 280px; }
+.ct-examples { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.ct-examples button { min-height: 40px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; color: var(--soft); font: 14px var(--sans); cursor: pointer; }
+.ct-examples button:hover { color: var(--ink); border-color: var(--ink); }
+.ct-error { color: #fca5a5 !important; }
+.ct .post-code { margin: 10px 0 0; }
+.ct-notes { margin: 16px 0; }
+.cron-table td:last-child code { white-space: nowrap; }
 .ff-chip { display: inline-block; margin: 0 6px 6px 0; cursor: pointer; }
 .ff-chip input { position: absolute; opacity: 0; }
 .ff-chip span { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 14px; border: 1px solid var(--rule); border-radius: 8px; font-size: 15px; color: var(--soft); }
