@@ -339,6 +339,11 @@ img { max-width: 100%; height: auto; display: block; }
 .ct .post-code { margin: 10px 0 0; }
 .ct-notes { margin: 16px 0; }
 .cron-table td:last-child code { white-space: nowrap; }
+.fi-out { margin-top: 18px; }
+.fi-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 500; color: var(--ink); }
+.fi-head button { min-height: 40px; min-width: 84px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; color: var(--soft); font: 14px var(--sans); cursor: pointer; }
+.fi-head button:hover { color: var(--ink); border-color: var(--ink); }
+.fi .post-code { margin: 8px 0 0; background: #000; }
 .uv-examples { margin: 12px 0 20px; }
 .uv-name { font-size: 19px; font-weight: 500; color: var(--ink) !important; }
 .uv-state { color: #86efac !important; }
