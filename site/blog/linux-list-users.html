@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List Users in Linux: Real People, Groups and Sudo</title>
+<meta name="description" content="List all users in Linux with one command, or only the real people. Paste the output to sort it, then see who can use sudo and who is logged in now.">
+<link rel="canonical" href="https://projects.halit.org/haltos/blog/linux-list-users.html">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HaltOS">
+<meta property="og:title" content="List Users in Linux: Real People, Groups and Sudo">
+<meta property="og:description" content="List all users in Linux with one command, or only the real people. Paste the output to sort it, then see who can use sudo and who is logged in now.">
+<meta property="og:url" content="https://projects.halit.org/haltos/blog/linux-list-users.html">
+<meta property="og:image" content="https://projects.halit.org/haltos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How to list users in Linux, without the system accounts",
+      "description": "List all users in Linux with one command, or only the real people. Paste the output to sort it, then see who can use sudo and who is logged in now.",
+      "image": "https://projects.halit.org/haltos/og.png",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "inLanguage": "en",
+      "keywords": "linux list users",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "mainEntityOfPage": "https://projects.halit.org/haltos/blog/linux-list-users.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaltOS",
+          "item": "https://projects.halit.org/haltos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/haltos/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to list users in Linux, without the system accounts",
+          "item": "https://projects.halit.org/haltos/blog/linux-list-users.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the command to list all users in Linux?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "getent passwd. It prints one line per account, with system accounts included. cut -d: -f1 /etc/passwd prints only the names of local accounts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I list only real users?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Real users have IDs from 1000 on most distributions. Run lslogins -u, or filter /etc/passwd by the third field with awk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I see which users have sudo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run getent group sudo on Ubuntu and Debian, or getent group wheel on Fedora, Red Hat and Arch. For one person, sudo -l -U anna also shows rights given outside the group."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I list the groups of a user?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run groups anna, or id anna to see the numbers as well."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are there so many users I never created?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Programs get accounts of their own so that a fault in one can't touch the files of another. They have low IDs and usually can't log in. Leave them alone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need sudo to list users?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every user can read /etc/passwd. The passwords are in /etc/shadow, which only root can read."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-home" href="../" aria-label="HaltOS home">
+    <img src="../favicon.svg" alt="" width="22" height="22">
+    <span>HaltOS</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="../#install">Install</a>
+    <a href="../kde-plasma-theme/">Theme</a>
+    <a href="./">Blog</a>
+    <a class="bar-gh" href="https://github.com/halitsever/haltos">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="post">
+  <article>
+    <p class="post-meta"><time datetime="2026-12-27">27 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>How to list users in Linux, without the system accounts</h1>
+<p class="post-lede">This lists every account. It works on all common distributions and needs no <code>sudo</code>.</p>
+<pre class="post-code"><code>getent passwd</code></pre>
+<p>Only a few of those lines are people. The rest belong to the system. To get the people alone:</p>
+<pre class="post-code"><code>awk -F: '$3 &gt;= 1000 &amp;&amp; $3 &lt; 60000 {print $1}' /etc/passwd</code></pre>
+<p>Or paste the output here to have it sorted. Add <code>getent group</code> to see who can use sudo:</p>
+<div class="ff ct" id="linux-users" hidden>
+  <label class="ct-label" for="lu-input">Output of getent passwd; getent group</label>
+  <textarea id="lu-input" data-input rows="9" spellcheck="false" autocapitalize="off" autocomplete="off">root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin
+ubuntu:x:1000:1000:Ubuntu:/home/ubuntu:/bin/bash
+anna:x:1001:1001::/home/anna:/bin/bash
+backup-job:x:999:999::/home/backup-job:/usr/sbin/nologin
+carl:x:1003:1003::/home/carl:/bin/sh
+sudo:x:27:ubuntu,anna</textarea>
+  <div class="ct-examples uv-examples"><button type="button" data-clear>Clear</button></div>
+  <p class="ct-error" data-error role="alert" hidden>No account found yet. Paste lines that look like anna:x:1001:1001::/home/anna:/bin/bash.</p>
+  <div data-result aria-live="polite">
+    <p class="uv-name" data-name></p>
+    <ul data-people></ul>
+    <p data-services></p>
+    <p data-sudo hidden>To see who can use sudo, paste the output of <code>getent group</code> below it.</p>
+    <div data-warnbox hidden><p class="ct-error">Worth a look</p><ul data-warnings></ul></div>
+  </div>
+</div>
+<p>It runs in your browser, and nothing you paste is sent anywhere. These lines hold names and folders, no passwords.</p>
+<h2 id="commands">Which command to use</h2>
+<div class="post-table"><table><thead><tr><th>You want</th><th>Command</th></tr></thead><tbody>
+<tr><td>All accounts</td><td><code>getent passwd</code></td></tr>
+<tr><td>Only the names</td><td><code>cut -d: -f1 /etc/passwd</code></td></tr>
+<tr><td>Only real people, in a table</td><td><code>lslogins -u</code></td></tr>
+<tr><td>One user</td><td><code>id anna</code></td></tr>
+<tr><td>Groups of a user</td><td><code>groups anna</code></td></tr>
+<tr><td>Members of a group</td><td><code>getent group sudo</code></td></tr>
+<tr><td>Who is logged in now</td><td><code>who</code>, or <code>w</code> to see what they run</td></tr>
+<tr><td>Your own name</td><td><code>whoami</code></td></tr>
+</tbody></table></div>
+<p>We ran them in Ubuntu 24.04 and Debian 12. <code>lslogins -u</code> also lists <code>root</code>, and shows when each person last logged in.</p>
+<h2 id="line">What a line means</h2>
+<pre class="post-code"><code>anna:x:1001:1001:Anna Berg:/home/anna:/bin/bash</code></pre>
+<div class="post-table"><table><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>anna</code></td><td>Name used to log in</td></tr>
+<tr><td><code>x</code></td><td>The password is kept in <code>/etc/shadow</code></td></tr>
+<tr><td><code>1001</code></td><td>User ID</td></tr>
+<tr><td><code>1001</code></td><td>ID of the main group</td></tr>
+<tr><td><code>Anna Berg</code></td><td>Full name, often empty</td></tr>
+<tr><td><code>/home/anna</code></td><td>Home folder</td></tr>
+<tr><td><code>/bin/bash</code></td><td>Shell. <code>nologin</code> or <code>false</code> means that nobody can open a session</td></tr>
+</tbody></table></div>
+<p>The range for people is set in <code>/etc/login.defs</code>. Check it if your system is old or unusual:</p>
+<pre class="post-code"><code>grep -E '^UID_(MIN|MAX)' /etc/login.defs</code></pre>
+<p>On both systems we tested it was 1000 to 60000. <code>nobody</code> has the ID 65534 and is not a person, which is why a filter with "1000 or more" alone gives one name too many.</p>
+<h2 id="sudo">Users who can use sudo</h2>
+<pre class="post-code"><code>getent group sudo     # Ubuntu, Debian
+getent group wheel    # Fedora, Red Hat, Arch</code></pre>
+<p>The names are after the last colon. Rights can also come from a file in <code>/etc/sudoers.d</code>, and the group doesn't show those. Ask for one person to be sure:</p>
+<pre class="post-code"><code>sudo -l -U anna</code></pre>
+<h2 id="locked">Locked and deleted users</h2>
+<p>A locked account stays in the list. <code>sudo passwd -S anna</code> shows its state in the second word: <code>P</code> has a password, <code>L</code> is locked, <code>NP</code> has none. An account that never got a password shows <code>L</code> too, and may still log in with an SSH key.</p>
+<p>A folder in <code>/home</code> doesn't prove that the user exists. When we removed an account with <code>userdel ben</code>, its line went away and <code>/home/ben</code> stayed. So <code>ls /home</code> is not a user list.</p>
+<h2 id="ldap">Company logins are missing</h2>
+<p><code>/etc/passwd</code> holds local accounts only. <code>getent passwd</code> also asks a directory such as LDAP or Active Directory, but many setups refuse to hand out the full list. Ask for one name instead:</p>
+<pre class="post-code"><code>getent passwd anna</code></pre>
+<p>No output means that the system doesn't know this user.</p>
+<h2 id="faq">Questions</h2>
+<h3>What is the command to list all users in Linux?</h3>
+<p>getent passwd. It prints one line per account, with system accounts included. cut -d: -f1 /etc/passwd prints only the names of local accounts.</p>
+<h3>How do I list only real users?</h3>
+<p>Real users have IDs from 1000 on most distributions. Run lslogins -u, or filter /etc/passwd by the third field with awk.</p>
+<h3>How do I see which users have sudo?</h3>
+<p>Run getent group sudo on Ubuntu and Debian, or getent group wheel on Fedora, Red Hat and Arch. For one person, sudo -l -U anna also shows rights given outside the group.</p>
+<h3>How do I list the groups of a user?</h3>
+<p>Run groups anna, or id anna to see the numbers as well.</p>
+<h3>Why are there so many users I never created?</h3>
+<p>Programs get accounts of their own so that a fault in one can't touch the files of another. They have low IDs and usually can't log in. Leave them alone.</p>
+<h3>Do I need sudo to list users?</h3>
+<p>No. Every user can read /etc/passwd. The passwords are in /etc/shadow, which only root can read.</p>
+<h2 id="related">Related posts</h2>
+<ul><li><a href="check-ubuntu-version.html">How to check your Ubuntu version, and if it is still supported</a></li><li><a href="vim-undo-redo.html">How to undo and redo in Vim</a></li><li><a href="secure-vps-remote-development.html">Locking down a remote development VPS: SSH keys, ufw and RDP</a></li></ul>
+    <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
+  <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
+</footer>
+<script src="linux-users.js" defer></script>
+</body>
+</html>
