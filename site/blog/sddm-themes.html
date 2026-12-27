@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SDDM Themes: Install and Change the KDE Plasma 6 Login Screen</title>
-<meta name="description" content="Install and change SDDM themes on KDE Plasma 6: Qt 6 themes that load, the terminal config, test mode, why a theme falls back, and Plasma Login Manager.">
+<title>SDDM Themes for Plasma 6: Which Ones Work, How to Install</title>
+<meta name="description" content="18 popular SDDM themes checked: which load on Plasma 6 and which fall back. Copy the commands to install, preview and undo one, and fix one that fails.">
 <link rel="canonical" href="https://projects.halit.org/haltos/blog/sddm-themes.html">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HaltOS">
-<meta property="og:title" content="SDDM Themes: Install and Change the KDE Plasma 6 Login Screen">
-<meta property="og:description" content="Install and change SDDM themes on KDE Plasma 6: Qt 6 themes that load, the terminal config, test mode, why a theme falls back, and Plasma Login Manager.">
+<meta property="og:title" content="SDDM Themes for Plasma 6: Which Ones Work, How to Install">
+<meta property="og:description" content="18 popular SDDM themes checked: which load on Plasma 6 and which fall back. Copy the commands to install, preview and undo one, and fix one that fails.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/sddm-themes.html">
 <meta property="og:image" content="https://projects.halit.org/haltos/assets/screens/login.png">
 <meta property="og:image:width" content="1512">
@@ -29,11 +29,11 @@
   "@graph": [
     {
       "@type": "BlogPosting",
-      "headline": "Installing and switching SDDM login screen themes",
-      "description": "Install and change SDDM themes on KDE Plasma 6: Qt 6 themes that load, the terminal config, test mode, why a theme falls back, and Plasma Login Manager.",
+      "headline": "SDDM themes that work on Plasma 6, and how to install them",
+      "description": "18 popular SDDM themes checked: which load on Plasma 6 and which fall back. Copy the commands to install, preview and undo one, and fix one that fails.",
       "image": "https://projects.halit.org/haltos/assets/screens/login.png",
       "datePublished": "2026-11-28",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-27",
       "inLanguage": "en",
       "keywords": "sddm themes, kde login screen theme, plasma login manager",
       "author": {
@@ -66,7 +66,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Installing and switching SDDM login screen themes",
+          "name": "SDDM themes that work on Plasma 6, and how to install them",
           "item": "https://projects.halit.org/haltos/blog/sddm-themes.html"
         }
       ]
@@ -74,6 +74,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {"@type": "Question", "name": "Which SDDM themes work on Plasma 6?", "acceptedAnswer": {"@type": "Answer", "text": "Themes with QtVersion=6 in metadata.desktop, for example sddm-astronaut-theme, qylock, SilentSDDM, Catppuccin, Pixie and MineSDDM. Sugar Dark, Sugar Candy, Chili and Aerial don't have the line and need the Qt 5 greeter."}},
         {
           "@type": "Question",
           "name": "Where are SDDM themes stored?",
@@ -119,6 +120,7 @@
   ]
 }
 </script>
+<script src="sddm-install.js" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
 </head>
 <body>
@@ -138,10 +140,36 @@
 
 <main id="main" class="post">
   <article>
-    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-10">10 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
-    <h1>Installing and switching SDDM login screen themes</h1>
+    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-27">27 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>SDDM themes that work on Plasma 6, and how to install them</h1>
+<p class="post-lede">SDDM draws the KDE Plasma login screen, and a theme changes how it looks. Many well-known themes were made for Qt 5. On a Plasma 6 system that has only the Qt 6 greeter, SDDM skips them and shows its fallback theme. We checked 18 popular ones: 10 load, 8 don't.</p>
+<h2 id="popular-themes-on-plasma-6">10 SDDM themes that load on Plasma 6</h2>
+<div class="post-table"><table><thead><tr><th>Theme</th><th>Look</th><th>Last change</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/Keyitdev/sddm-astronaut-theme">sddm-astronaut-theme</a></td><td>Ten looks in one theme, some animated</td><td>Sep 2026</td></tr>
+<tr><td><a href="https://github.com/Darkkal44/qylock">qylock</a></td><td>A collection of 44 themes, many based on games</td><td>Dec 2026</td></tr>
+<tr><td><a href="https://github.com/uiriansan/SilentSDDM">SilentSDDM</a></td><td>Modern, with presets such as Nord and Gruvbox</td><td>Dec 2026</td></tr>
+<tr><td><a href="https://github.com/catppuccin/sddm">Catppuccin</a></td><td>Soft pastel colors, light or dark</td><td>Jun 2026</td></tr>
+<tr><td><a href="https://github.com/stepanzubkov/where-is-my-sddm-theme">Where is my SDDM theme?</a></td><td>Only a password field on an empty screen</td><td>Jul 2025</td></tr>
+<tr><td><a href="https://github.com/xCaptaiN09/pixie-sddm">Pixie</a></td><td>Clean, in the style of Google Pixel</td><td>Sep 2026</td></tr>
+<tr><td><a href="https://github.com/Davi-S/sddm-theme-minesddm">MineSDDM</a></td><td>The Minecraft menu</td><td>Dec 2026</td></tr>
+<tr><td><a href="https://github.com/Machillka/arona-sddm-login">Arona</a></td><td>Blue Archive</td><td>Aug 2025</td></tr>
+<tr><td><a href="https://github.com/Bqrry4/sddm-stray">Stray</a></td><td>The game Stray, with video</td><td>Jun 2025</td></tr>
+<tr><td><a href="https://github.com/saatvik333/obscure-sddm-theme">Obscure</a></td><td>Dark and nearly empty</td><td>Dec 2025</td></tr>
+</tbody></table></div>
+<p>Each of them has <code>QtVersion=6</code> in its <code>metadata.desktop</code>, the line that decides this. We read the files on GitHub on 27 December 2026.</p>
+<h3 id="qt5-themes">Themes that fall back</h3>
+<p><a href="https://github.com/3ximus/aerial-sddm-theme">Aerial</a>, <a href="https://github.com/MarianArlt/sddm-sugar-dark">Sugar Dark</a>, <a href="https://github.com/Kangie/sddm-sugar-candy">Sugar Candy</a>, <a href="https://github.com/MarianArlt/sddm-chili">Chili</a>, <a href="https://github.com/siddrs/tokyo-night-sddm">Tokyo Night</a>, <a href="https://github.com/EricKotato/sddm-slice">Slice</a>, <a href="https://github.com/lll2yu/sddm-lain-wired-theme">Lain Wired</a> and <a href="https://github.com/stuomas/delicious-sddm-theme">Delicious</a> have no <code>QtVersion</code> line, so SDDM treats them as Qt 5 themes. They still work where the Qt 5 greeter is installed. Adding the line yourself only starts the other greeter. The code inside stays written for Qt 5.</p>
+<h2 id="install-commands">Install a theme: get the commands</h2>
+<p>For Ubuntu and Debian with Plasma 6. Run the preview before you switch, because a broken theme can leave you without a login screen.</p>
+<div class="ff fi" id="sddm-install" hidden>
+  <fieldset><legend>Theme</legend><label class="ff-chip"><input type="radio" name="theme" value="sddm-astronaut-theme" checked><span>Astronaut</span></label><label class="ff-chip"><input type="radio" name="theme" value="pixie"><span>Pixie</span></label><label class="ff-chip"><input type="radio" name="theme" value="where_is_my_sddm_theme"><span>Where is my SDDM theme?</span></label><label class="ff-chip"><input type="radio" name="theme" value="minesddm"><span>MineSDDM</span></label><label class="ff-chip"><input type="radio" name="theme" value="stray"><span>Stray</span></label><label class="ff-chip"><input type="radio" name="theme" value="obscure"><span>Obscure</span></label></fieldset>
+  <div class="fi-out"><div class="fi-head"><span>1. Install</span><button type="button" data-copy="install" aria-label="Copy the commands: 1. Install">Copy</button></div><pre class="post-code"><code data-out="install"></code></pre></div>
+  <div class="fi-out"><div class="fi-head"><span>2. Preview in a window</span><button type="button" data-copy="test" aria-label="Copy the commands: 2. Preview in a window">Copy</button></div><pre class="post-code"><code data-out="test"></code></pre></div>
+  <div class="fi-out"><div class="fi-head"><span>3. Use it from the next login</span><button type="button" data-copy="use" aria-label="Copy the commands: 3. Use it from the next login">Copy</button></div><pre class="post-code"><code data-out="use"></code></pre></div>
+  <div class="fi-out"><div class="fi-head"><span>Undo</span><button type="button" data-copy="undo" aria-label="Copy the commands: Undo">Copy</button></div><pre class="post-code"><code data-out="undo"></code></pre></div>
+</div>
+<p>The folders and packages come from each theme's own files. We run the HaltOS theme ourselves and haven't installed these six, so take the preview seriously: missing packages show up there as <code>module is not installed</code>. qylock, SilentSDDM and Catppuccin have their own installer or download, linked in the table.</p>
     <figure class="post-figure"><img src="../assets/screens/login.png" width="1512" height="949" alt="The HaltOS SDDM theme: a dark login card with user name and password fields and a white sign in button"><figcaption>The HaltOS SDDM theme: a dark login card with user name and password fields and a white sign in button</figcaption></figure>
-<p class="post-lede">SDDM is the login screen KDE Plasma uses. Its look comes from a theme: a folder of QML and images that the greeter loads. This post covers where themes live, which popular themes load on Plasma 6, how to switch them with or without a desktop, how to test one safely, and why a theme can silently fall back, using the HaltOS theme as the example. Plasma 6.6 also brought a second login manager, Plasma Login Manager, which takes no themes at all; the last section covers it.</p>
 <h2 id="where-themes-live">Where themes live</h2>
 <pre class="post-code"><code>ls /usr/share/sddm/themes/</code></pre>
 <p>Each folder is one theme. A Qt 6 theme for current SDDM needs at least:</p>
@@ -157,10 +185,7 @@ Theme-Id=haltos
 Theme-API=2.0
 QtVersion=6</code></pre>
 <p><code>QtVersion=6</code> tells SDDM to start its Qt 6 greeter (<code>sddm-greeter-qt6</code>). Without the line, SDDM's <a href="https://github.com/sddm/sddm/blob/develop/src/common/ThemeMetadata.cpp">ThemeMetadata.cpp</a> assumes 5 and looks for the Qt 5 greeter. <a href="#theme-not-changing">Theme not changing?</a> shows what happens when that greeter is missing.</p>
-<h2 id="popular-themes-on-plasma-6">Popular themes that load on Plasma 6</h2>
-<p>Most themes people search for live on GitHub or the KDE Store. What matters on Plasma 6 is the <code>QtVersion</code> line in each theme's <code>metadata.desktop</code>. Read on 10 December 2026:</p>
-<div class="post-table"><table><thead><tr><th>Theme</th><th><code>QtVersion</code></th><th>Notes</th></tr></thead><tbody><tr><td><a href="https://github.com/Keyitdev/sddm-astronaut-theme">sddm-astronaut-theme</a></td><td>6</td><td>Presets in <code>Themes/</code>, such as <code>black_hole</code> and <code>cyberpunk</code>; <code>ConfigFile=</code> picks one</td></tr><tr><td><a href="https://github.com/uiriansan/SilentSDDM">SilentSDDM</a></td><td>6</td><td>Presets such as Nord, Gruvbox and Catppuccin in <code>configs/</code>; switch by changing <code>ConfigFile=</code></td></tr><tr><td><a href="https://github.com/catppuccin/sddm">catppuccin/sddm</a></td><td>6</td><td>One folder per flavour and accent, named <code>catppuccin-&lt;flavour&gt;-&lt;accent&gt;</code>; the README lists Qt 6 SVG and Quick Controls packages to install first</td></tr><tr><td><a href="https://github.com/Kangie/sddm-sugar-candy">Sugar Candy</a></td><td>none, so 5</td><td>Needs the Qt 5 greeter. On a Qt 6-only SDDM it falls back to the default theme</td></tr></tbody></table></div>
-<p>For a theme not in the list, open its <code>metadata.desktop</code> before installing:</p>
+<p>To see what the themes on your machine ask for:</p>
 <pre class="post-code"><code>grep -i qtversion /usr/share/sddm/themes/*/metadata.desktop</code></pre>
 <h2 id="switch-themes-in-system-settings">Switch themes in System Settings</h2>
 <p>On Plasma 6: <strong>System Settings</strong> → <strong>Colors &amp; Themes</strong> → <strong>Login Screen (SDDM)</strong>. Pick a theme, apply, enter your password. The same page has buttons to get new themes from the KDE Store and to install one from a file, and it writes the choice into SDDM's config for you.</p>
@@ -201,6 +226,8 @@ sudo systemctl enable --force sddm.service</code></pre>
 <h2 id="undo">Undo</h2>
 <p>HaltOS removes its theme with <code>sudo haltos undo-system</code>, which deletes <code>/usr/share/sddm/themes/haltos</code> and <code>/etc/sddm.conf.d/90-haltos.conf</code>. By hand, delete your drop-in file and the previous theme comes back. The boot splash before SDDM is a separate system; see <a href="plymouth-themes.html">Plymouth themes</a>.</p>
 <h2 id="faq">Questions</h2>
+<h3>Which SDDM themes work on Plasma 6?</h3>
+<p>Themes with QtVersion=6 in metadata.desktop, for example sddm-astronaut-theme, qylock, SilentSDDM, Catppuccin, Pixie and MineSDDM. Sugar Dark, Sugar Candy, Chili and Aerial don't have the line and need the Qt 5 greeter.</p>
 <h3>Where are SDDM themes stored?</h3>
 <p>System-wide themes live in /usr/share/sddm/themes, one folder per theme. The folder name is the theme name SDDM uses in its config.</p>
 <h3>How do I change the SDDM theme from the terminal?</h3>
