@@ -339,6 +339,10 @@ img { max-width: 100%; height: auto; display: block; }
 .ct .post-code { margin: 10px 0 0; }
 .ct-notes { margin: 16px 0; }
 .cron-table td:last-child code { white-space: nowrap; }
+.uv-examples { margin: 12px 0 20px; }
+.uv-name { font-size: 19px; font-weight: 500; color: var(--ink) !important; }
+.uv-state { color: #86efac !important; }
+.uv-state.uv-old { color: #fca5a5 !important; }
 .ff-chip { display: inline-block; margin: 0 6px 6px 0; cursor: pointer; }
 .ff-chip input { position: absolute; opacity: 0; }
 .ff-chip span { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 14px; border: 1px solid var(--rule); border-radius: 8px; font-size: 15px; color: var(--soft); }

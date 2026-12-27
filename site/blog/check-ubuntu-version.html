@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check Your Ubuntu Version and See If It Is Still Supported</title>
+<meta name="description" content="Check your Ubuntu version with one command, on a desktop, a server, WSL or in Docker. Paste the output to see when support ends and what to upgrade to.">
+<link rel="canonical" href="https://projects.halit.org/haltos/blog/check-ubuntu-version.html">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HaltOS">
+<meta property="og:title" content="Check Your Ubuntu Version and See If It Is Still Supported">
+<meta property="og:description" content="Check your Ubuntu version with one command, on a desktop, a server, WSL or in Docker. Paste the output to see when support ends and what to upgrade to.">
+<meta property="og:url" content="https://projects.halit.org/haltos/blog/check-ubuntu-version.html">
+<meta property="og:image" content="https://projects.halit.org/haltos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How to check your Ubuntu version, and if it is still supported",
+      "description": "Check your Ubuntu version with one command, on a desktop, a server, WSL or in Docker. Paste the output to see when support ends and what to upgrade to.",
+      "image": "https://projects.halit.org/haltos/og.png",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "inLanguage": "en",
+      "keywords": "check ubuntu version",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "mainEntityOfPage": "https://projects.halit.org/haltos/blog/check-ubuntu-version.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaltOS",
+          "item": "https://projects.halit.org/haltos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/haltos/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to check your Ubuntu version, and if it is still supported",
+          "item": "https://projects.halit.org/haltos/blog/check-ubuntu-version.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the command to check the Ubuntu version?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "cat /etc/os-release. It works on desktops, servers, WSL and in containers. lsb_release -a gives a shorter answer, but small images often come without it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I print only the version number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run . /etc/os-release && echo \"$VERSION_ID\". On Ubuntu 24.04 it prints 24.04. Use $VERSION_CODENAME for the codename, noble."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does uname -r show the Ubuntu version?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It shows the kernel version. In a container it shows the kernel of the host, which can be a different system."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the latest version of Ubuntu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On 27 December 2026 the newest LTS is 26.04 and the newest release is 26.10. For a server or a work computer, choose the LTS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does LTS mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Long-term support. An LTS comes out every two years and gets five years of standard security updates. The releases in between get nine months."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Ubuntu 22.04 still supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, until May 2027. With Ubuntu Pro, security updates go on until May 2032."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-home" href="../" aria-label="HaltOS home">
+    <img src="../favicon.svg" alt="" width="22" height="22">
+    <span>HaltOS</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="../#install">Install</a>
+    <a href="../kde-plasma-theme/">Theme</a>
+    <a href="./">Blog</a>
+    <a class="bar-gh" href="https://github.com/halitsever/haltos">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="post">
+  <article>
+    <p class="post-meta"><time datetime="2026-12-27">27 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>How to check your Ubuntu version, and if it is still supported</h1>
+<p class="post-lede">Open a terminal with Ctrl + Alt + T and run this command. The first lines show the version and the codename.</p>
+<pre class="post-code"><code>cat /etc/os-release</code></pre>
+<p>Then paste the output below. You see when support ends and which version to go to next.</p>
+<div class="ff ct" id="ubuntu-version" hidden>
+  <label class="ct-label" for="uv-input">Output, version number or codename</label>
+  <textarea id="uv-input" data-input rows="7" spellcheck="false" autocapitalize="off" autocomplete="off">PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+UBUNTU_CODENAME=noble</textarea>
+  <div class="ct-examples uv-examples"><button type="button" data-example="26.04">26.04</button><button type="button" data-example="24.04">24.04</button><button type="button" data-example="22.04">22.04</button><button type="button" data-example="20.04">20.04</button><button type="button" data-example="ID=linuxmint&#10;PRETTY_NAME=&quot;Linux Mint 22&quot;&#10;UBUNTU_CODENAME=noble">Linux Mint</button></div>
+  <p class="ct-error" data-error role="alert" hidden></p>
+  <div data-result aria-live="polite">
+    <p class="uv-name" data-name></p>
+    <p class="uv-state" data-state></p>
+    <p data-pro></p>
+    <p data-next></p>
+  </div>
+</div>
+<p>It runs in your browser, and nothing you paste is sent anywhere. The dates come from Ubuntu's <a href="https://ubuntu.com/about/release-cycle">release cycle page</a>, read on 27 December 2026.</p>
+<h2 id="commands">Which command to use</h2>
+<div class="post-table"><table><thead><tr><th>Command</th><th>Good for</th></tr></thead><tbody>
+<tr><td><code>cat /etc/os-release</code></td><td>Everywhere, also in Docker and WSL</td></tr>
+<tr><td><code>lsb_release -a</code></td><td>A short answer on a desktop or server</td></tr>
+<tr><td><code>hostnamectl</code></td><td>Version, kernel and hardware together</td></tr>
+<tr><td><code>cat /etc/issue</code></td><td>One line with the point release</td></tr>
+</tbody></table></div>
+<p>You don't need <code>sudo</code> for any of them. Over SSH they work the same way.</p>
+<h2 id="desktop">Without the terminal</h2>
+<p>On Ubuntu Desktop 24.04 and later, open <strong>Settings &gt; System &gt; About</strong>. On older releases, <strong>About</strong> is at the bottom of the Settings list. On Kubuntu, open <strong>System Settings</strong> and choose <strong>About this System</strong>.</p>
+<h2 id="script">Only the version number, for a script</h2>
+<p><code>/etc/os-release</code> is a list of shell variables, so a script can load it instead of searching the text:</p>
+<pre class="post-code"><code>. /etc/os-release
+echo "$VERSION_ID $VERSION_CODENAME"</code></pre>
+<p>On 24.04 this prints <code>24.04 noble</code>. <code>VERSION_ID</code> stays <code>24.04</code> after a point release such as 24.04.5, which is what you want when you compare versions.</p>
+<h2 id="docker">In Docker, and why some commands fail</h2>
+<p>We ran the commands in the official <code>ubuntu:24.04</code> image. Two of the four are missing there:</p>
+<pre class="post-code"><code>$ lsb_release -a
+bash: line 1: lsb_release: command not found
+$ hostnamectl
+bash: line 1: hostnamectl: command not found
+$ cat /etc/issue
+Ubuntu 24.04.5 LTS \n \l</code></pre>
+<p>Two other files can mislead you:</p>
+<ul>
+<li><strong><code>uname -r</code></strong> printed the kernel of the host, <code>7.0.14-linuxkit</code>. A container has no kernel of its own.</li>
+<li><strong><code>/etc/debian_version</code></strong> printed <code>trixie/sid</code>. That is the Debian branch this Ubuntu was made from, not your version.</li>
+</ul>
+<h2 id="mint">Linux Mint and other systems built on Ubuntu</h2>
+<p>These show their own name and number. When a guide asks for the Ubuntu codename, for example to add a package repository, look at this line:</p>
+<pre class="post-code"><code>grep UBUNTU_CODENAME /etc/os-release</code></pre>
+<p>If it says <code>noble</code>, packages made for Ubuntu 24.04 are the right ones. If you make your own system, keep that line: <a href="rebrand-ubuntu-os-release-dpkg-divert.html">how we rebrand os-release</a> shows how.</p>
+<h2 id="support">Ubuntu versions and how long they are supported</h2>
+<div class="post-table"><table><thead><tr><th>Version</th><th>Support ends</th><th>With Ubuntu Pro</th><th>Codename</th></tr></thead><tbody>
+<tr><td>26.10</td><td>July 2027</td><td>no</td><td>Stonking Stingray</td></tr><tr><td>26.04 LTS</td><td>May 2031</td><td>May 2036</td><td>Resolute Raccoon</td></tr><tr><td>25.10</td><td>ended July 2026</td><td>no</td><td>Questing Quokka</td></tr><tr><td>24.04 LTS</td><td>May 2029</td><td>May 2034</td><td>Noble Numbat</td></tr><tr><td>22.04 LTS</td><td>May 2027</td><td>May 2032</td><td>Jammy Jellyfish</td></tr><tr><td>20.04 LTS</td><td>ended May 2025</td><td>May 2030</td><td>Focal Fossa</td></tr><tr><td>18.04 LTS</td><td>ended May 2023</td><td>May 2028</td><td>Bionic Beaver</td></tr><tr><td>16.04 LTS</td><td>ended April 2021</td><td>ended May 2026</td><td>Xenial Xerus</td></tr>
+</tbody></table></div>
+<p>The first number is the year and the second is the month, so 24.04 came out in April 2024. A version whose support has ended still starts and runs. It stops getting security fixes, so don't leave it on the internet.</p>
+<h2 id="upgrade">Upgrade to a newer version</h2>
+<p>Back up, install all updates, then start the upgrade:</p>
+<pre class="post-code"><code>sudo apt update &amp;&amp; sudo apt upgrade
+sudo do-release-upgrade</code></pre>
+<p>From one LTS you go to the next one, never two at once: 22.04, then 24.04, then 26.04. If it says that no new release was found, look at <code>Prompt=</code> in <code>/etc/update-manager/release-upgrades</code>. <code>lts</code> shows you only LTS releases, <code>normal</code> shows every one.</p>
+<h2 id="faq">Questions</h2>
+<h3>What is the command to check the Ubuntu version?</h3>
+<p>cat /etc/os-release. It works on desktops, servers, WSL and in containers. lsb_release -a gives a shorter answer, but small images often come without it.</p>
+<h3>How do I print only the version number?</h3>
+<p>Run . /etc/os-release &amp;&amp; echo "$VERSION_ID". On Ubuntu 24.04 it prints 24.04. Use $VERSION_CODENAME for the codename, noble.</p>
+<h3>Does uname -r show the Ubuntu version?</h3>
+<p>No. It shows the kernel version. In a container it shows the kernel of the host, which can be a different system.</p>
+<h3>What is the latest version of Ubuntu?</h3>
+<p>On 27 December 2026 the newest LTS is 26.04 and the newest release is 26.10. For a server or a work computer, choose the LTS.</p>
+<h3>What does LTS mean?</h3>
+<p>Long-term support. An LTS comes out every two years and gets five years of standard security updates. The releases in between get nine months.</p>
+<h3>Is Ubuntu 22.04 still supported?</h3>
+<p>Yes, until May 2027. With Ubuntu Pro, security updates go on until May 2032.</p>
+<h2 id="related">Related posts</h2>
+<ul><li><a href="kubuntu-vs-ubuntu.html">What actually differs between Kubuntu and Ubuntu</a></li><li><a href="install-fastfetch-ubuntu.html">How to install fastfetch on any current Ubuntu release</a></li><li><a href="install-vscode-ubuntu.html">Install VS Code on Ubuntu: apt, .deb or snap?</a></li></ul>
+    <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
+  <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
+</footer>
+<script src="ubuntu-version.js" defer></script>
+</body>
+</html>
