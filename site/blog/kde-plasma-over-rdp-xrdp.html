@@ -62,6 +62,7 @@
     <h1>Running a KDE Plasma desktop on a headless VPS through xrdp</h1>
     <figure class="post-cover"><img src="covers/kde-plasma-over-rdp-xrdp.png" width="1200" height="630" alt=""></figure>
 <p class="post-lede">A VPS has no screen, no GPU and nobody sitting in front of it. You can still run a full KDE Plasma desktop on it and reach it from any RDP client. Here is how the pieces fit.</p>
+<p>For the full install steps on 26.04 and 24.04, and fixes for a black screen, see <a href="install-xrdp-ubuntu.html">Install xrdp on Ubuntu</a>.</p>
 <h2>xrdp and the X11 session</h2>
 <p><code>xrdp</code> speaks the RDP protocol and <code>xorgxrdp</code> gives it an X server to draw into. Plasma also runs on Wayland, but xrdp sessions use X11, so install the X11 session:</p>
 <pre class="post-code"><code>apt install kde-plasma-desktop plasma-session-x11 kwin-x11 xrdp xorgxrdp</code></pre>
