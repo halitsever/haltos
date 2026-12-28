@@ -379,3 +379,6 @@ img { max-width: 100%; height: auto; display: block; }
 .vu .vu-states button[aria-current] { border-color: var(--ink); background: var(--ink); color: #000; }
 .post kbd { font: 0.88em var(--mono); }
 .vu .ct-label { margin: 18px 0 10px; }
+
+/* Commands have to look the way they are typed: no joined <= or .. */
+code, .ct-input { font-variant-ligatures: none; }
