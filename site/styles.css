@@ -381,4 +381,10 @@ img { max-width: 100%; height: auto; display: block; }
 .vu .ct-label { margin: 18px 0 10px; }
 
 /* Commands have to look the way they are typed: no joined <= or .. */
-code, .ct-input { font-variant-ligatures: none; }
+code, .ct-input, .ff textarea { font-variant-ligatures: none; }
+
+.di-pc { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 16px; font-size: 15px; color: var(--soft); }
+.di-pc label { display: flex; align-items: center; gap: 8px; min-height: 28px; cursor: pointer; }
+.di-pc input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+#deb-install [data-remove] { margin-bottom: 28px; }
+#deb-install textarea { resize: vertical; font-size: 14px; line-height: 1.6; }
