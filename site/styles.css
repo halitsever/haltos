@@ -390,3 +390,10 @@ code, .ct-input, .ff textarea { font-variant-ligatures: none; }
 #deb-install textarea { resize: vertical; font-size: 14px; line-height: 1.6; }
 #ports [data-commands] { margin-bottom: 24px; }
 #ports [data-out] .post-table { margin-bottom: 20px; }
+#crontab textarea { resize: vertical; font-size: 14px; line-height: 1.6; }
+.cr-job + .cr-job { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.cr-line { font: 14px/1.6 var(--mono); overflow-wrap: anywhere; }
+#crontab .cr-runs, #crontab .cr-notes { margin: 8px 0 0; padding: 0; list-style: none; }
+#crontab .cr-runs li { margin: 0; padding: 4px 0; font-variant-numeric: tabular-nums; }
+#crontab .cr-notes { margin-top: 16px; }
+#crontab .cr-notes li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; margin: 0; padding: 10px 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
