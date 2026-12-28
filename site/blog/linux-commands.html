@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Commands Cheat Sheet With Your Own File Names</title>
+<meta name="description" content="82 Linux commands by task. Type your file, folder and server once and copy each command ready to run. Search the list, or print it and save it as a PDF.">
+<link rel="canonical" href="https://projects.halit.org/haltos/blog/linux-commands.html">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HaltOS">
+<meta property="og:title" content="Linux Commands Cheat Sheet With Your Own File Names">
+<meta property="og:description" content="82 Linux commands by task. Type your file, folder and server once and copy each command ready to run. Search the list, or print it and save it as a PDF.">
+<meta property="og:url" content="https://projects.halit.org/haltos/blog/linux-commands.html">
+<meta property="og:image" content="https://projects.halit.org/haltos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Linux commands cheat sheet, filled in with your names",
+      "description": "82 Linux commands by task. Type your file, folder and server once and copy each command ready to run. Search the list, or print it and save it as a PDF.",
+      "image": "https://projects.halit.org/haltos/og.png",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "keywords": "linux commands cheat sheet",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "mainEntityOfPage": "https://projects.halit.org/haltos/blog/linux-commands.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaltOS",
+          "item": "https://projects.halit.org/haltos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/haltos/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Linux commands cheat sheet, filled in with your names",
+          "item": "https://projects.halit.org/haltos/blog/linux-commands.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are the basic Linux commands?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with ls to list files, cd to change the folder, cp to copy, mv to move or rename, rm to delete, cat to read a file and man for the manual."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I download this cheat sheet as a PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Press Print or save as PDF and choose PDF as the printer. The names you typed are in it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do these commands work on every Linux?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most do. The apt commands, adduser and the sudo group are for Ubuntu and Debian. Fedora uses dnf, Arch uses pacman."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do they work on a Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many do, such as ls, cp, grep and ssh. free, systemctl, ss, ip and lsblk are missing there, and sed -i needs an extra argument."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I stop a command?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Press Ctrl C. In less, top and man, press q."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-home" href="../" aria-label="HaltOS home">
+    <img src="../favicon.svg" alt="" width="22" height="22">
+    <span>HaltOS</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="../#install">Install</a>
+    <a href="../kde-plasma-theme/">Theme</a>
+    <a href="./">Blog</a>
+    <a class="bar-gh" href="https://github.com/halitsever/haltos">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="post">
+  <article>
+    <p class="post-meta"><time datetime="2026-12-28">28 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>Linux commands cheat sheet, filled in with your names</h1>
+<p class="post-lede">Type your own names once. Every command below changes with them and is ready to copy.</p>
+<div class="ff ct lc" id="commands" hidden>
+  <div class="lc-fields"><label><span class="ct-label">A file</span><input class="ct-input" data-name="file" value="notes.txt" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label><span class="ct-label">A folder</span><input class="ct-input" data-name="folder" value="photos" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label><span class="ct-label">A server</span><input class="ct-input" data-name="server" value="example.com" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label><span class="ct-label">A user</span><input class="ct-input" data-name="user" value="anna" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label><span class="ct-label">A word to find</span><input class="ct-input" data-name="word" value="error" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
+  <label><span class="ct-label">Search the commands</span><input class="ct-input" data-search type="search" placeholder="copy, disk, port ..." autocomplete="off"></label>
+  <button type="button" data-print>Print or save as PDF</button>
+</div>
+<p class="lc-print">Your names stay in this page. A name with a space gets quotes, so the command still works. We ran 44 of the commands in Ubuntu 24.04, also with names that hold spaces and quotes. The others wait for a key, or need a network, a service or a program that isn't in our test system. We only checked how those are written.</p>
+<p data-none role="status" hidden>No command fits these words. Try one word, such as "size".</p>
+<section class="lc-part"><h2 id="files">Files and folders</h2>
+<ul class="lc-list">
+<li data-more="where current path"><code data-t="pwd">pwd</code><span>Show the folder you are in</span></li>
+<li data-more="dir show list"><code data-t="ls -la">ls -la</code><span>List everything here, hidden files too</span></li>
+<li data-more="change directory open"><code data-t="cd {folder}">cd photos</code><span>Go into a folder</span></li>
+<li data-more="back parent"><code data-t="cd ..">cd ..</code><span>Go one folder up</span></li>
+<li data-more="create new directory"><code data-t="mkdir -p {folder}">mkdir -p photos</code><span>Make a folder</span></li>
+<li data-more="create new"><code data-t="touch {file}">touch notes.txt</code><span>Make an empty file</span></li>
+<li data-more="duplicate backup"><code data-t="cp {file} {file.bak}">cp notes.txt notes.txt.bak</code><span>Copy a file</span></li>
+<li data-more="duplicate directory backup"><code data-t="cp -r {folder} {folder.bak}">cp -r photos photos.bak</code><span>Copy a folder with everything in it</span></li>
+<li data-more=""><code data-t="mv {file} {folder/}">mv notes.txt photos/</code><span>Move a file into a folder</span></li>
+<li data-more="name"><code data-t="mv {file} {file.old}">mv notes.txt notes.txt.old</code><span>Rename a file</span></li>
+<li data-more="remove"><code data-t="rm {file}">rm notes.txt</code><span>Delete a file. There is no trash</span></li>
+<li data-more="remove directory"><code data-t="rm -r {folder}">rm -r photos</code><span>Delete a folder and all that is in it. There is no undo</span></li>
+<li data-more="symlink symbolic shortcut"><code data-t="ln -s {file} shortcut">ln -s notes.txt shortcut</code><span>Make a link to a file</span></li>
+<li data-more="info details"><code data-t="stat {file}">stat notes.txt</code><span>Show size, dates and permissions of a file</span></li>
+</ul></section>
+<section class="lc-part"><h2 id="read">Read and edit text</h2>
+<ul class="lc-list">
+<li data-more="show open view"><code data-t="cat {file}">cat notes.txt</code><span>Print a file</span></li>
+<li data-more="show open view"><code data-t="less {file}">less notes.txt</code><span>Read a long file page by page. Press q to leave</span></li>
+<li data-more="top start"><code data-t="head -n 20 {file}">head -n 20 notes.txt</code><span>Show the first 20 lines</span></li>
+<li data-more="end bottom"><code data-t="tail -n 20 {file}">tail -n 20 notes.txt</code><span>Show the last 20 lines</span></li>
+<li data-more="watch live"><code data-t="tail -f {file}">tail -f notes.txt</code><span>Follow a log while it grows. Ctrl C stops it</span></li>
+<li data-more="editor write"><code data-t="nano {file}">nano notes.txt</code><span>Edit a file. Ctrl O saves, Ctrl X leaves</span></li>
+<li data-more="number"><code data-t="wc -l {file}">wc -l notes.txt</code><span>Count the lines</span></li>
+<li data-more="duplicates unique"><code data-t="sort {file} | uniq -c | sort -rn">sort notes.txt | uniq -c | sort -rn</code><span>Count equal lines, most common first</span></li>
+<li data-more="change text substitute"><code data-t="sed -i &#x27;s/old/new/g&#x27; {file}">sed -i 's/old/new/g' notes.txt</code><span>Replace a word in the whole file</span></li>
+<li data-more="compare changes"><code data-t="diff {file} {file.bak}">diff notes.txt notes.txt.bak</code><span>Show what differs between two files</span></li>
+</ul></section>
+<section class="lc-part"><h2 id="find">Find things</h2>
+<ul class="lc-list">
+<li data-more="search text"><code data-t="grep -n {word} {file}">grep -n error notes.txt</code><span>Find a word in a file, with line numbers</span></li>
+<li data-more="search text recursive"><code data-t="grep -rin {word} {folder}">grep -rin error photos</code><span>Find a word in all files of a folder, any case</span></li>
+<li data-more="search filename"><code data-t="find {folder} -name &quot;*.txt&quot;">find photos -name "*.txt"</code><span>Find files by name</span></li>
+<li data-more="big large space search"><code data-t="find . -type f -size +100M">find . -type f -size +100M</code><span>Find files over 100 MB</span></li>
+<li data-more="recent new search date"><code data-t="find {folder} -mtime -1">find photos -mtime -1</code><span>Find what changed in the last 24 hours</span></li>
+<li data-more="which path installed"><code data-t="command -v python3">command -v python3</code><span>Show where a program is</span></li>
+<li data-more="previous search"><code data-t="history | grep {word}">history | grep error</code><span>Find a command you typed before</span></li>
+</ul></section>
+<section class="lc-part"><h2 id="rights">Permissions and users</h2>
+<ul class="lc-list">
+<li data-more="permission run"><code data-t="chmod +x {file}">chmod +x notes.txt</code><span>Make a script executable</span></li>
+<li data-more="permission"><code data-t="chmod 644 {file}">chmod 644 notes.txt</code><span>You can write, everyone can read</span></li>
+<li data-more="owner"><code data-t="sudo chown {user}: {file}">sudo chown anna: notes.txt</code><span>Give a file to a user and their group</span></li>
+<li data-more="who am i"><code data-t="whoami">whoami</code><span>Show your user name</span></li>
+<li data-more="uid gid"><code data-t="id {user}">id anna</code><span>Show the groups of a user</span></li>
+<li data-more="create new account"><code data-t="sudo adduser {user}">sudo adduser anna</code><span>Add a user</span></li>
+<li data-more="admin group"><code data-t="sudo usermod -aG sudo {user}">sudo usermod -aG sudo anna</code><span>Let a user use sudo (Ubuntu and Debian)</span></li>
+<li data-more="change"><code data-t="sudo passwd {user}">sudo passwd anna</code><span>Set a new password for a user</span></li>
+</ul></section>
+<section class="lc-part"><h2 id="running">Programs and services</h2>
+<ul class="lc-list">
+<li data-more="process list"><code data-t="ps aux | grep {word}">ps aux | grep error</code><span>Find a running program and its number (PID)</span></li>
+<li data-more="cpu ram monitor task manager"><code data-t="top">top</code><span>Show what uses the processor and memory. Press q to leave</span></li>
+<li data-more="end process pid"><code data-t="kill 1234">kill 1234</code><span>Ask the program with number 1234 to stop</span></li>
+<li data-more="end process force pid"><code data-t="kill -9 1234">kill -9 1234</code><span>Force it, if it did not stop</span></li>
+<li data-more="kill end process name"><code data-t="pkill -f {word}">pkill -f error</code><span>Stop every program whose command line has this word</span></li>
+<li data-more="background"><code data-t="nohup ./run.sh &gt; run.log 2&gt;&amp;1 &amp;">nohup ./run.sh &gt; run.log 2&gt;&amp;1 &amp;</code><span>Keep a script running after you log out</span></li>
+<li data-more="running check"><code data-t="systemctl status ssh">systemctl status ssh</code><span>See whether a service runs</span></li>
+<li data-more="start stop"><code data-t="sudo systemctl restart ssh">sudo systemctl restart ssh</code><span>Restart a service</span></li>
+<li data-more="logs"><code data-t="journalctl -u ssh -n 50">journalctl -u ssh -n 50</code><span>Show the last 50 log lines of a service</span></li>
+</ul></section>
+<section class="lc-part"><h2 id="system">Disk, memory and system</h2>
+<ul class="lc-list">
+<li data-more="storage usage size"><code data-t="df -h">df -h</code><span>Show free space on every disk</span></li>
+<li data-more="disk space usage folder large"><code data-t="du -sh * | sort -h">du -sh * | sort -h</code><span>Show the size of everything here, biggest last</span></li>
+<li data-more="ram"><code data-t="free -h">free -h</code><span>Show used and free memory</span></li>
+<li data-more="running"><code data-t="uptime">uptime</code><span>Show how long the computer has been on, and its load</span></li>
+<li data-more="system release"><code data-t="uname -r">uname -r</code><span>Show the kernel version</span></li>
+<li data-more="distribution ubuntu release"><code data-t="cat /etc/os-release">cat /etc/os-release</code><span>Show the Linux version</span></li>
+<li data-more="drives usb size"><code data-t="lsblk">lsblk</code><span>List disks and partitions</span></li>
+<li data-more="clock"><code data-t="date">date</code><span>Show the date and time</span></li>
+<li data-more="reboot"><code data-t="sudo reboot">sudo reboot</code><span>Restart the computer</span></li>
+<li data-more="power off halt"><code data-t="sudo shutdown -h now">sudo shutdown -h now</code><span>Turn it off</span></li>
+</ul></section>
+<section class="lc-part"><h2 id="network">Network and other computers</h2>
+<ul class="lc-list">
+<li data-more="ifconfig address"><code data-t="ip a">ip a</code><span>Show your IP addresses</span></li>
+<li data-more="test connection"><code data-t="ping -c 4 {server}">ping -c 4 example.com</code><span>Check whether a computer answers</span></li>
+<li data-more="listening netstat"><code data-t="ss -tlnp">ss -tlnp</code><span>List open ports. Add sudo to see every program</span></li>
+<li data-more="http test"><code data-t="curl -I https://{server}">curl -I https://example.com</code><span>Show the headers a website sends</span></li>
+<li data-more="wget get"><code data-t="curl -LO https://{server}/file.zip">curl -LO https://example.com/file.zip</code><span>Download a file</span></li>
+<li data-more="remote connect"><code data-t="ssh {user}@{server}">ssh anna@example.com</code><span>Log in to another computer</span></li>
+<li data-more="upload send remote"><code data-t="scp {file} {user}@{server}:">scp notes.txt anna@example.com:</code><span>Copy a file to another computer</span></li>
+<li data-more="download get remote"><code data-t="scp {user}@{server}:{file} .">scp anna@example.com:notes.txt .</code><span>Copy a file from another computer</span></li>
+<li data-more="sync backup remote"><code data-t="rsync -av {folder/} {user}@{server}:{folder/}">rsync -av photos/ anna@example.com:photos/</code><span>Copy a folder and send only what changed</span></li>
+</ul></section>
+<section class="lc-part"><h2 id="archives">Archives and packages</h2>
+<ul class="lc-list">
+<li data-more="compress zip create"><code data-t="tar -czf {folder.tar.gz} {folder}">tar -czf photos.tar.gz photos</code><span>Pack a folder</span></li>
+<li data-more="extract open untar"><code data-t="tar -xzf {folder.tar.gz}">tar -xzf photos.tar.gz</code><span>Unpack a .tar.gz</span></li>
+<li data-more="list"><code data-t="tar -tzf {folder.tar.gz}">tar -tzf photos.tar.gz</code><span>Look inside without unpacking</span></li>
+<li data-more="compress pack"><code data-t="zip -r {folder.zip} {folder}">zip -r photos.zip photos</code><span>Make a zip</span></li>
+<li data-more="extract open"><code data-t="unzip {folder.zip}">unzip photos.zip</code><span>Unpack a zip</span></li>
+<li data-more="upgrade install"><code data-t="sudo apt update &amp;&amp; sudo apt upgrade">sudo apt update &amp;&amp; sudo apt upgrade</code><span>Update every program (Ubuntu and Debian)</span></li>
+<li data-more="add package"><code data-t="sudo apt install htop">sudo apt install htop</code><span>Install a program</span></li>
+<li data-more="uninstall delete package"><code data-t="sudo apt remove htop">sudo apt remove htop</code><span>Remove it</span></li>
+<li data-more="package"><code data-t="sudo apt install ./app.deb">sudo apt install ./app.deb</code><span>Install a .deb file you downloaded</span></li>
+</ul></section>
+<section class="lc-part"><h2 id="help">Help and shortcuts</h2>
+<ul class="lc-list">
+<li data-more="help documentation"><code data-t="man ls">man ls</code><span>Read the manual of a command. Press q to leave</span></li>
+<li data-more="manual options"><code data-t="ls --help">ls --help</code><span>A short summary of its options</span></li>
+<li data-more="repeat previous"><code data-t="!!">!!</code><span>The last command again. sudo !! adds sudo</span></li>
+<li data-more="redirect save"><code data-t="ls &gt; {file}">ls &gt; notes.txt</code><span>Write the output to a file. This replaces the file</span></li>
+<li data-more="append redirect save"><code data-t="ls &gt;&gt; {file}">ls &gt;&gt; notes.txt</code><span>Add the output to the end of a file</span></li>
+<li data-more="pipe count files"><code data-t="ls | wc -l">ls | wc -l</code><span>Send the output of one command to the next</span></li>
+</ul></section>
+<h2 id="mistakes">Three mistakes that cost data</h2>
+<ul>
+<li><code>rm -r</code> asks nothing and has no trash. Run <code>ls</code> with the same path first, then you see what will go.</li>
+<li><code>&gt;</code> empties the file before it writes. Use <code>&gt;&gt;</code> to add to the end.</li>
+<li><code>cp</code> and <code>mv</code> replace a file with the same name without a question. Add <code>-i</code> and they ask.</li>
+</ul>
+<h2 id="faq">Questions</h2>
+<h3>What are the basic Linux commands?</h3>
+<p>Start with ls to list files, cd to change the folder, cp to copy, mv to move or rename, rm to delete, cat to read a file and man for the manual.</p>
+<h3>Can I download this cheat sheet as a PDF?</h3>
+<p>Yes. Press Print or save as PDF and choose PDF as the printer. The names you typed are in it.</p>
+<h3>Do these commands work on every Linux?</h3>
+<p>Most do. The apt commands, adduser and the sudo group are for Ubuntu and Debian. Fedora uses dnf, Arch uses pacman.</p>
+<h3>Do they work on a Mac?</h3>
+<p>Many do, such as ls, cp, grep and ssh. free, systemctl, ss, ip and lsblk are missing there, and sed -i needs an extra argument.</p>
+<h3>How do I stop a command?</h3>
+<p>Press Ctrl C. In less, top and man, press q.</p>
+<h2 id="related">Related posts</h2>
+<ul><li><a href="bash-for-loop.html">Bash for loop: ranges, arrays and files, with a preview</a></li><li><a href="netstat-command.html">The netstat command: read the output, find who uses a port</a></li><li><a href="linux-add-user-to-group.html">How to add a user to a group in Linux, and keep the other groups</a></li></ul>
+    <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
+  <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
+</footer>
+<script src="linux-commands.js" defer></script>
+</body>
+</html>

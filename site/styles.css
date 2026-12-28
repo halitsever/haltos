@@ -397,3 +397,20 @@ code, .ct-input, .ff textarea { font-variant-ligatures: none; }
 #crontab .cr-runs li { margin: 0; padding: 4px 0; font-variant-numeric: tabular-nums; }
 #crontab .cr-notes { margin-top: 16px; }
 #crontab .cr-notes li { display: grid; grid-template-columns: 56px 1fr; gap: 12px; margin: 0; padding: 10px 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.lc-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 14px; }
+.lc > button, .lc-list button { min-height: 40px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; color: var(--soft); font: 14px var(--sans); cursor: pointer; }
+.lc > button:hover, .lc-list button:hover { color: var(--ink); border-color: var(--ink); }
+.lc-list { margin: 16px 0 0 !important; padding: 0 !important; list-style: none !important; }
+.lc-list li { display: grid; grid-template-columns: 1fr 76px; gap: 4px 16px; align-items: center; margin: 0 !important; padding: 12px 0; border-top: 1px solid var(--rule); }
+.lc-list li[hidden], .lc-part[hidden] { display: none; }
+.lc-list code { padding: 0; border: 0; background: none; color: var(--ink); font-size: 15px; overflow-wrap: anywhere; }
+.lc-list span { grid-row: 2; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.lc-list button { grid-column: 2; grid-row: 1 / 3; padding: 0; }
+@media print {
+  body:has(.lc) > :not(main), .lc, .lc-print, .lc-list button, .lc-part ~ :not(.lc-part), .post-lede { display: none !important; }
+  body:has(.lc), body:has(.lc) * { background: none !important; color: #000 !important; }
+  .lc-list { columns: 2; column-gap: 24px; }
+  .lc-list li { display: block; padding: 4px 0; border-color: #ccc; break-inside: avoid; }
+  .lc-list code, .lc-list span { display: block; font-size: 11px; line-height: 1.35; }
+  .lc-part h2 { margin: 14px 0 4px; font-size: 15px; break-after: avoid; }
+}
