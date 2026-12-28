@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install a .deb File on Ubuntu, and Fix the Errors</title>
+<meta name="description" content="Install a .deb file on Ubuntu with sudo apt install ./file.deb. Type the file name to get your command, or paste an apt or dpkg error to get the fix.">
+<link rel="canonical" href="https://projects.halit.org/haltos/blog/install-deb-file-ubuntu.html">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HaltOS">
+<meta property="og:title" content="Install a .deb File on Ubuntu, and Fix the Errors">
+<meta property="og:description" content="Install a .deb file on Ubuntu with sudo apt install ./file.deb. Type the file name to get your command, or paste an apt or dpkg error to get the fix.">
+<meta property="og:url" content="https://projects.halit.org/haltos/blog/install-deb-file-ubuntu.html">
+<meta property="og:image" content="https://projects.halit.org/haltos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How to install a .deb file on Ubuntu, and what its errors mean",
+      "description": "Install a .deb file on Ubuntu with sudo apt install ./file.deb. Type the file name to get your command, or paste an apt or dpkg error to get the fix.",
+      "image": "https://projects.halit.org/haltos/og.png",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "keywords": "install deb file ubuntu",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "mainEntityOfPage": "https://projects.halit.org/haltos/blog/install-deb-file-ubuntu.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaltOS",
+          "item": "https://projects.halit.org/haltos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/haltos/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to install a .deb file on Ubuntu, and what its errors mean",
+          "item": "https://projects.halit.org/haltos/blog/install-deb-file-ubuntu.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I install a .deb file on Ubuntu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run sudo apt install ./file.deb in the folder with the file, or write the whole path. apt also installs the packages it depends on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does apt say \"Unable to locate package\"?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Without ./ or a path in front, apt reads the file name as the name of a package in its own sources."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is dpkg -i or apt install better for a .deb file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "apt install. dpkg -i does not fetch missing packages, so it can leave the program unpacked but not set up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I uninstall a .deb package?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run sudo apt remove with the package name, not the file name. dpkg-deb -f file.deb Package prints the name."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I delete the .deb file after installing it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The program does not need it any more."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a program from a .deb file update itself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if its package added an update source, as Google Chrome does. Otherwise download the new .deb and install it the same way."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-home" href="../" aria-label="HaltOS home">
+    <img src="../favicon.svg" alt="" width="22" height="22">
+    <span>HaltOS</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="../#install">Install</a>
+    <a href="../kde-plasma-theme/">Theme</a>
+    <a href="./">Blog</a>
+    <a class="bar-gh" href="https://github.com/halitsever/haltos">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="post">
+  <article>
+    <p class="post-meta"><time datetime="2026-12-28">28 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>How to install a .deb file on Ubuntu, and what its errors mean</h1>
+<p class="post-lede">Open a terminal in the folder with the file and run:</p>
+<pre class="post-code"><code>sudo apt install ./FILE.deb</code></pre>
+<p>Keep the <code>./</code>. It tells apt that you mean a file. apt also installs the packages your file needs.</p>
+<p>Type the name of your file to get the exact command, and paste an error if you got one:</p>
+<div class="ff ct" id="deb-install" hidden>
+  <label class="ct-label" for="di-file">Name of the file, or its path</label>
+  <input class="ct-input" id="di-file" data-file value="google-chrome-stable_current_amd64.deb" spellcheck="false" autocapitalize="off" autocomplete="off">
+  <div class="di-pc" role="group" aria-label="Your computer"><label><input type="radio" name="di-pc" value="amd64" data-pc checked> Intel or AMD computer</label><label><input type="radio" name="di-pc" value="arm64" data-pc> ARM computer</label></div>
+  <div aria-live="polite">
+    <p class="uv-name uv-state" data-says></p>
+    <div data-command></div>
+    <p data-remove></p>
+  </div>
+  <label class="ct-label" for="di-error">What apt or dpkg said</label>
+  <textarea class="ct-input" id="di-error" data-error rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste the whole message"></textarea>
+  <div class="ct-examples"><button type="button" data-example="E: Unable to locate package code_1.96_amd64.deb">apt has no such package</button><button type="button" data-example="dpkg: dependency problems prevent configuration of demo:
+ demo depends on libdemo; however:
+  Package libdemo is not installed.">Dependency problems</button><button type="button" data-example="dpkg: error processing archive demo_1.0_arm64.deb (--install):
+ package architecture (arm64) does not match system (amd64)">Wrong architecture</button><button type="button" data-example=" demo : Depends: libc6 (&gt;= 2.42) but 2.39-0ubuntu8.13 is to be installed">Needs a newer system</button></div>
+  <div aria-live="polite" data-result hidden>
+    <p class="uv-name uv-state" data-title></p>
+    <p data-why></p>
+    <div data-steps></div>
+  </div>
+</div>
+<p>The box works in your browser and sends nothing. We made each of these mistakes on purpose in Ubuntu 24.04 and Debian 12 and wrote the answers from the messages they print. Newer releases word some messages differently.</p>
+<h2 id="commands">Commands for .deb files</h2>
+<div class="post-table"><table><thead><tr><th>You want to</th><th>Command</th></tr></thead><tbody>
+<tr><td>Install a file</td><td><code>sudo apt install ./FILE.deb</code></td></tr>
+<tr><td>See what it is and needs</td><td><code>apt show ./FILE.deb</code></td></tr>
+<tr><td>List the files inside</td><td><code>dpkg -c FILE.deb</code></td></tr>
+<tr><td>Try without installing</td><td><code>apt install -s ./FILE.deb</code></td></tr>
+<tr><td>Get the package name</td><td><code>dpkg-deb -f FILE.deb Package</code></td></tr>
+<tr><td>See if it is installed</td><td><code>dpkg -l NAME</code></td></tr>
+<tr><td>Remove it</td><td><code>sudo apt remove NAME</code></td></tr>
+<tr><td>Remove it with its settings</td><td><code>sudo apt purge NAME</code></td></tr>
+</tbody></table></div>
+<p>A package can run its own scripts as root while it installs. Take .deb files only from the maker of the program.</p>
+<h2 id="dpkg">apt install or dpkg -i</h2>
+<p>Many guides use <code>sudo dpkg -i FILE.deb</code>. It works when nothing is missing. When something is, dpkg unpacks the program, stops and leaves it half installed. After that, apt refuses to install anything else until you repair it:</p>
+<pre class="post-code"><code>sudo apt --fix-broken install</code></pre>
+<p>Read the list before you press Y. In our test, apt fetched the missing package when it could find it. When it could not, the same command <strong>removed</strong> the program instead. With <code>apt install ./FILE.deb</code> you see the problem first, and nothing changes.</p>
+<h2 id="errors">What the errors mean</h2>
+<div class="post-table"><table><thead><tr><th>Message</th><th>What to do</th></tr></thead><tbody>
+<tr><td><code>Unable to locate package FILE.deb</code></td><td>Put <code>./</code> in front of the name</td></tr>
+<tr><td><code>Unsupported file</code></td><td>The path is wrong. Look with <code>ls ~/Downloads/*.deb</code></td></tr>
+<tr><td><code>does not match system</code></td><td>Download the file for your processor. <code>dpkg --print-architecture</code> prints it</td></tr>
+<tr><td><code>dependency problems</code></td><td><code>sudo apt --fix-broken install</code></td></tr>
+<tr><td><code>is to be installed</code></td><td>The file is made for a newer Ubuntu. Get the one for yours</td></tr>
+<tr><td><code>trying to overwrite</code></td><td>Remove the package named in the message, then install again</td></tr>
+<tr><td><code>not a Debian format archive</code></td><td>You saved a web page or something else. Download it again</td></tr>
+<tr><td><code>Could not get lock</code></td><td>Another install is running. Wait, and leave the lock file alone</td></tr>
+<tr><td><code>dpkg was interrupted</code></td><td><code>sudo dpkg --configure -a</code></td></tr>
+</tbody></table></div>
+<h2 id="unsandboxed">"Download is performed unsandboxed as root"</h2>
+<p>This line starts with <code>N:</code> for note, and your program is installed. apt reads files as the user <code>_apt</code>. That user cannot open your home folder, so root read the file. There is nothing to fix.</p>
+<h2 id="desktop">Without a terminal</h2>
+<p>Double-click the file to open it in App Center, then click Install. When Ubuntu 24.04 came out, <a href="https://discourse.ubuntu.com/t/supporting-gui-deb-package-installs-in-noble/43156">App Center could not open .deb files</a>. If yours still says so, update the system or use the command above.</p>
+<h2 id="update">Updates</h2>
+<p>Some packages add their own source, and the program then updates with the rest of the system. Google Chrome does, and <a href="install-vscode-ubuntu.html">VS Code</a> offers it. For the others, install the newer .deb over the old one. Your settings stay.</p>
+<h2 id="faq">Questions</h2>
+<h3>How do I install a .deb file on Ubuntu?</h3>
+<p>Run sudo apt install ./file.deb in the folder with the file, or write the whole path. apt also installs the packages it depends on.</p>
+<h3>Why does apt say "Unable to locate package"?</h3>
+<p>Without ./ or a path in front, apt reads the file name as the name of a package in its own sources.</p>
+<h3>Is dpkg -i or apt install better for a .deb file?</h3>
+<p>apt install. dpkg -i does not fetch missing packages, so it can leave the program unpacked but not set up.</p>
+<h3>How do I uninstall a .deb package?</h3>
+<p>Run sudo apt remove with the package name, not the file name. dpkg-deb -f file.deb Package prints the name.</p>
+<h3>Can I delete the .deb file after installing it?</h3>
+<p>Yes. The program does not need it any more.</p>
+<h3>Does a program from a .deb file update itself?</h3>
+<p>Only if its package added an update source, as Google Chrome does. Otherwise download the new .deb and install it the same way.</p>
+<h2 id="related">Related posts</h2>
+<ul><li><a href="install-vscode-ubuntu.html">Install VS Code on Ubuntu: apt, .deb or snap?</a></li><li><a href="https://projects.halit.org/claude-code-vps/blog/install-chrome-ubuntu-server">How to install Google Chrome on Ubuntu 26.04 and 24.04</a></li><li><a href="check-ubuntu-version.html">How to check your Ubuntu version, and if it is still supported</a></li></ul>
+    <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
+  <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
+</footer>
+<script src="deb-install.js" defer></script>
+</body>
+</html>
