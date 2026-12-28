@@ -1,6 +1,8 @@
 /* Puts the names you type into every command on the page, filters the list and copies. Nothing leaves the page. */
 /** Quotes a value only when the shell would read it as something else. */
 function quote(value, path) {
+  if (path && (value === "~" || value === "~/")) return value;
+  if (path && /^~\.[\w.]+$/.test(value)) return `"$HOME${value.slice(1)}"`;
   if (path && value.startsWith("~/")) return `~/${value.length > 2 ? quote(value.slice(2), false) : ""}`;
   /* A file name that starts with a dash would be read as an option. */
   const safe = path && value.startsWith("-") ? `./${value}` : value;
