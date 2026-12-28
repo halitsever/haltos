@@ -388,3 +388,5 @@ code, .ct-input, .ff textarea { font-variant-ligatures: none; }
 .di-pc input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
 #deb-install [data-remove] { margin-bottom: 28px; }
 #deb-install textarea { resize: vertical; font-size: 14px; line-height: 1.6; }
+#ports [data-commands] { margin-bottom: 24px; }
+#ports [data-out] .post-table { margin-bottom: 20px; }

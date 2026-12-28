@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netstat Command: Read the Output, Find the Program</title>
+<meta name="description" content="Paste the output of netstat, ss or lsof and see which ports are open, who can reach them and which program it is. Commands for Windows, Linux and Mac.">
+<link rel="canonical" href="https://projects.halit.org/haltos/blog/netstat-command.html">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HaltOS">
+<meta property="og:title" content="Netstat Command: Read the Output, Find the Program">
+<meta property="og:description" content="Paste the output of netstat, ss or lsof and see which ports are open, who can reach them and which program it is. Commands for Windows, Linux and Mac.">
+<meta property="og:url" content="https://projects.halit.org/haltos/blog/netstat-command.html">
+<meta property="og:image" content="https://projects.halit.org/haltos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "The netstat command: read the output, find who uses a port",
+      "description": "Paste the output of netstat, ss or lsof and see which ports are open, who can reach them and which program it is. Commands for Windows, Linux and Mac.",
+      "image": "https://projects.halit.org/haltos/og.png",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "keywords": "netstat command",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "mainEntityOfPage": "https://projects.halit.org/haltos/blog/netstat-command.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaltOS",
+          "item": "https://projects.halit.org/haltos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/haltos/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The netstat command: read the output, find who uses a port",
+          "item": "https://projects.halit.org/haltos/blog/netstat-command.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does netstat do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It lists the network connections of your computer: which ports are open, what is connected right now and, with the right option, which program it is."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does netstat -ano show?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On Windows, every connection and open port (-a) as numbers (-n) with the process ID (-o). On Linux, -o shows timers instead, and on a Mac the option does not exist."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I find which program uses a port?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Windows: netstat -ano | findstr :8080. Linux: sudo ss -tlnp. Mac: sudo lsof -nP -iTCP:8080."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an open port dangerous?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not by itself. Look at the address first. A program on 127.0.0.1 is only open to your own computer. On 0.0.0.0 or [::] other devices can try to connect, unless a firewall stops them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is netstat still used?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On Windows and Mac, yes. On Linux its own manual calls it mostly obsolete and points to ss, which many systems have instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I install netstat on Ubuntu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run sudo apt install net-tools. For most jobs you do not need it: normal Ubuntu installs come with ss, and it takes the same letters t, u, l, n, p and a."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-home" href="../" aria-label="HaltOS home">
+    <img src="../favicon.svg" alt="" width="22" height="22">
+    <span>HaltOS</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="../#install">Install</a>
+    <a href="../kde-plasma-theme/">Theme</a>
+    <a href="./">Blog</a>
+    <a class="bar-gh" href="https://github.com/halitsever/haltos">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="post">
+  <article>
+    <p class="post-meta"><time datetime="2026-12-28">28 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>The netstat command: read the output, find who uses a port</h1>
+<p class="post-lede">Which program uses a port? On Windows run <code>netstat -ano</code>, on Linux <code>sudo ss -tulnp</code>, on a Mac <code>sudo lsof -nP -iTCP -sTCP:LISTEN</code>. Then paste the output here:</p>
+<div class="ff ct" id="ports" hidden>
+  <div class="di-pc" role="group" aria-label="Your system"><label><input type="radio" name="np-system" value="windows" data-system> Windows</label><label><input type="radio" name="np-system" value="linux" data-system checked> Linux</label><label><input type="radio" name="np-system" value="mac" data-system> Mac</label></div>
+  <label class="ct-label" for="np-port">Port, if you look for one</label>
+  <input class="ct-input" id="np-port" data-port inputmode="numeric" maxlength="5" placeholder="8080" autocomplete="off">
+  <div data-commands aria-live="polite"></div>
+  <label class="ct-label" for="np-text">What the command printed</label>
+  <textarea class="ct-input" id="np-text" data-text rows="7" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste it here"></textarea>
+  <div class="ct-examples"><button type="button" data-example="  Proto  Local Address          Foreign Address        State           PID
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       1044
+  TCP    127.0.0.1:5432         0.0.0.0:0              LISTENING       5120
+  TCP    192.168.1.20:52114     203.0.113.25:443       ESTABLISHED     9876
+  TCP    192.168.1.20:52120     203.0.113.34:443       TIME_WAIT       0
+  UDP    0.0.0.0:5353           *:*                                    2200">Windows, netstat -ano</button><button type="button" data-example="Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+udp   UNCONN 0      0            0.0.0.0:53        0.0.0.0:*    users:((&quot;dnsmasq&quot;,pid=611,fd=5))
+tcp   LISTEN 0      5          127.0.0.1:5432      0.0.0.0:*    users:((&quot;postgres&quot;,pid=842,fd=4))
+tcp   LISTEN 0      5            0.0.0.0:80        0.0.0.0:*    users:((&quot;nginx&quot;,pid=901,fd=3))">Linux, ss -tulnp</button><button type="button" data-example="COMMAND    PID USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+ControlCe 1434 anna   10u  IPv4 0x58ef8fe30361401c      0t0  TCP *:7000 (LISTEN)
+node      5120 anna   21u  IPv4 0x4c1b9a02aa31b1d1      0t0  TCP 127.0.0.1:3000 (LISTEN)">Mac, lsof</button></div>
+  <div data-out aria-live="polite"></div>
+</div>
+<p>The text stays in your browser. We tried the reader on Linux containers and on a Mac, where it read all 399 lines and found the same open ports as lsof. We had no Windows computer, so that part follows the format in <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat">Microsoft's documentation</a>.</p>
+<h2 id="address">Read the address first</h2>
+<p>The local address tells you who can connect. It matters more than the port number:</p>
+<div class="post-table"><table><thead><tr><th>Local address</th><th>Who can connect</th></tr></thead><tbody>
+<tr><td><code>127.0.0.1</code> or <code>[::1]</code></td><td>Only programs on the same computer</td></tr>
+<tr><td><code>0.0.0.0</code>, <code>[::]</code> or <code>*</code></td><td>Any device that reaches the computer, unless a firewall stops it</td></tr>
+<tr><td><code>192.168.1.20</code></td><td>Devices that reach it through that one network</td></tr>
+</tbody></table></div>
+<p>If a database shows <code>0.0.0.0</code> and only your own app needs it, bind it to <code>127.0.0.1</code>. To reach it from another computer, use an <a href="https://projects.halit.org/claude-code-vps/blog/ssh-port-forwarding">SSH tunnel</a>.</p>
+<h2 id="options">The same letter, three meanings</h2>
+<p>Commands from a guide for another system often fail or show something else. <code>-a</code> (all) and <code>-n</code> (numbers instead of names) are safe everywhere. These are not:</p>
+<div class="post-table"><table><thead><tr><th>Option</th><th>Windows</th><th>Linux</th><th>Mac</th></tr></thead><tbody>
+<tr><td><code>-o</code></td><td>Process ID</td><td>Timers</td><td>Error</td></tr>
+<tr><td><code>-p</code></td><td>Pick a protocol</td><td>Program name</td><td>Pick a protocol</td></tr>
+<tr><td><code>-b</code></td><td>Program name</td><td>Not in the manual</td><td>Bytes in and out</td></tr>
+</tbody></table></div>
+<p>So <code>netstat -tlnp</code> stops on a Mac with "option requires an argument", and <code>netstat -ano</code> with "illegal option".</p>
+<h2 id="states">What the states mean</h2>
+<div class="post-table"><table><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>LISTENING</code>, <code>LISTEN</code></td><td>The program waits for connections</td></tr>
+<tr><td><code>ESTABLISHED</code></td><td>Connected right now</td></tr>
+<tr><td><code>TIME_WAIT</code></td><td>Closed. The system keeps it for a moment, this is normal</td></tr>
+<tr><td><code>CLOSE_WAIT</code></td><td>The other side hung up and the program has not closed its end. Many of these that stay point to a bug in the program</td></tr>
+<tr><td><code>SYN_SENT</code></td><td>Trying to connect, no answer yet. Often a firewall or a wrong address</td></tr>
+</tbody></table></div>
+<p>UDP has no connections, so the state is empty.</p>
+<h2 id="ss">netstat and ss on Linux</h2>
+<p>The Linux manual calls netstat <a href="https://man7.org/linux/man-pages/man8/netstat.8.html">mostly obsolete</a>. Its replacements:</p>
+<div class="post-table"><table><thead><tr><th>Old</th><th>New</th></tr></thead><tbody>
+<tr><td><code>netstat -tulnp</code></td><td><code>ss -tulnp</code></td></tr>
+<tr><td><code>netstat -an</code></td><td><code>ss -an</code></td></tr>
+<tr><td><code>netstat -r</code></td><td><code>ip route</code></td></tr>
+<tr><td><code>netstat -i</code></td><td><code>ip -s link</code></td></tr>
+<tr><td><code>netstat -g</code></td><td><code>ip maddr</code></td></tr>
+</tbody></table></div>
+<p>Without <code>sudo</code>, ss leaves the program empty for processes of other users. To search one port, let ss filter: <code>sudo ss -tlnp 'sport = :80'</code>. With <code>grep 80</code> you also get 8080.</p>
+<h2 id="faq">Questions</h2>
+<h3>What does netstat do?</h3>
+<p>It lists the network connections of your computer: which ports are open, what is connected right now and, with the right option, which program it is.</p>
+<h3>What does netstat -ano show?</h3>
+<p>On Windows, every connection and open port (-a) as numbers (-n) with the process ID (-o). On Linux, -o shows timers instead, and on a Mac the option does not exist.</p>
+<h3>How do I find which program uses a port?</h3>
+<p>Windows: netstat -ano | findstr :8080. Linux: sudo ss -tlnp. Mac: sudo lsof -nP -iTCP:8080.</p>
+<h3>Is an open port dangerous?</h3>
+<p>Not by itself. Look at the address first. A program on 127.0.0.1 is only open to your own computer. On 0.0.0.0 or [::] other devices can try to connect, unless a firewall stops them.</p>
+<h3>Is netstat still used?</h3>
+<p>On Windows and Mac, yes. On Linux its own manual calls it mostly obsolete and points to ss, which many systems have instead.</p>
+<h3>How do I install netstat on Ubuntu?</h3>
+<p>Run sudo apt install net-tools. For most jobs you do not need it: normal Ubuntu installs come with ss, and it takes the same letters t, u, l, n, p and a.</p>
+<h2 id="related">Related posts</h2>
+<ul><li><a href="https://projects.halit.org/claude-code-vps/blog/ssh-port">SSH port: default 22, and how to change it</a></li><li><a href="linux-list-users.html">How to list users in Linux, without the system accounts</a></li><li><a href="install-deb-file-ubuntu.html">How to install a .deb file on Ubuntu, and what its errors mean</a></li></ul>
+    <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
+  <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
+</footer>
+<script src="ports.js" defer></script>
+</body>
+</html>
