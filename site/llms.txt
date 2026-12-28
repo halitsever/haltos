@@ -15,6 +15,7 @@ Install on a fresh Ubuntu 25.04 or newer server, as root: `curl -fsSL https://ra
 ## Optional
 
 - [Blog](https://projects.halit.org/haltos/blog/): all posts
+- [Bash for loop: ranges, arrays and files, with a preview](https://projects.halit.org/haltos/blog/bash-for-loop.html): Bash for loop examples for 1 to 10, arrays, files and one line. Type your loop to see every round before you run it, and why {1..$n} does not work.
 - [How to add a user to a group in Linux, and keep the other groups](https://projects.halit.org/haltos/blog/linux-add-user-to-group.html): Add a user to a group in Linux with usermod -aG. Type your command here first to see which groups it adds or removes, then fix "permission denied" after it.
 - [How to list users in Linux, without the system accounts](https://projects.halit.org/haltos/blog/linux-list-users.html): List all users in Linux with one command, or only the real people. Paste the output to sort it, then see who can use sudo and who is logged in now.
 - [How to undo and redo in Vim](https://projects.halit.org/haltos/blog/vim-undo-redo.html): Press u to undo and Ctrl+R to redo in Vim. Practise both in a small Vim on this page, then see how to undo the undo, go back in time and keep the history.
