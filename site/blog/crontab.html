@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crontab: See the Next Runs and Why a Job Fails</title>
+<meta name="description" content="Paste a crontab line to see when it runs next and what keeps it from working. With the format, crontab -e and -l, and lines for every 5 minutes or every hour.">
+<link rel="canonical" href="https://projects.halit.org/haltos/blog/crontab.html">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HaltOS">
+<meta property="og:title" content="Crontab: See the Next Runs and Why a Job Fails">
+<meta property="og:description" content="Paste a crontab line to see when it runs next and what keeps it from working. With the format, crontab -e and -l, and lines for every 5 minutes or every hour.">
+<meta property="og:url" content="https://projects.halit.org/haltos/blog/crontab.html">
+<meta property="og:image" content="https://projects.halit.org/haltos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Crontab: read a line, see its next runs, fix the job",
+      "description": "Paste a crontab line to see when it runs next and what keeps it from working. With the format, crontab -e and -l, and lines for every 5 minutes or every hour.",
+      "image": "https://projects.halit.org/haltos/og.png",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "inLanguage": "en",
+      "keywords": "crontab",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "mainEntityOfPage": "https://projects.halit.org/haltos/blog/crontab.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaltOS",
+          "item": "https://projects.halit.org/haltos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/haltos/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Crontab: read a line, see its next runs, fix the job",
+          "item": "https://projects.halit.org/haltos/blog/crontab.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is crontab?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A crontab is a list of jobs with a time for each. The program cron reads it every minute and starts what is due. The command crontab edits and shows the list."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does crontab -e do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It opens your own list in an editor. When you save and close it, the new jobs are active. You do not have to restart cron."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my cron job not run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often it does run and fails without telling you. Send its output to a file with >> \"$HOME/job.log\" 2>&1. Then look for a short path, a bare % or a command that only bash knows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I run a cron job every 5 minutes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Write */5 * * * * and then the command. It starts at minute 0, 5, 10 and so on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can cron run a job every 30 seconds?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, one minute is the shortest step. A systemd timer can, with AccuracySec=1s."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which time zone does cron use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The time zone of the server. Run date to see it. Many servers are set to UTC."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-home" href="../" aria-label="HaltOS home">
+    <img src="../favicon.svg" alt="" width="22" height="22">
+    <span>HaltOS</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="../#install">Install</a>
+    <a href="../kde-plasma-theme/">Theme</a>
+    <a href="./">Blog</a>
+    <a class="bar-gh" href="https://github.com/halitsever/haltos">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="post">
+  <article>
+    <p class="post-meta"><time datetime="2026-12-28">28 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>Crontab: read a line, see its next runs, fix the job</h1>
+<p class="post-lede">Paste a line, or everything that <code>crontab -l</code> prints. You see when each job runs next and what will keep it from working:</p>
+<div class="ff ct" id="crontab" hidden>
+  <label class="ct-label" for="cr-text">Your crontab</label>
+  <textarea class="ct-input" id="cr-text" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off">0 2 * * * backup.sh &gt; backup-$(date +%F).log</textarea>
+  <div class="ct-examples"><button type="button" data-example="0 2 * * * backup.sh &gt; backup-$(date +%F).log">Fails silently</button><button type="button" data-example="*/5 * * * * /home/anna/check.sh &gt;&gt; /home/anna/check.log 2&gt;&amp;1">Every 5 minutes</button><button type="button" data-example="30 4 1,15 * 5 /home/anna/report.sh &gt;&gt; /home/anna/report.log 2&gt;&amp;1">Two days set</button><button type="button" data-example="PATH=$PATH:/opt/bin
+* 3 * * * /opt/bin/cleanup &gt;&gt; /var/log/cleanup.log 2&gt;&amp;1
+@reboot node /srv/app/server.js">A whole crontab</button></div>
+  <div data-out aria-live="polite"></div>
+</div>
+<p>The text stays in your browser. The times use the time zone of the computer you are on now, your server may have another one. We compared the next runs of 25 schedules with a second program written from the manual, and they were the same.</p>
+<h2 id="format">The crontab format</h2>
+<pre class="post-code"><code>30 2 * * 1-5  /home/anna/backup.sh
+|  | | | |
+|  | | | weekday, 0-7, 0 is Sunday
+|  | | month, 1-12
+|  | day of the month, 1-31
+|  hour, 0-23
+minute, 0-59</code></pre>
+<p>Four signs do the rest:</p>
+<div class="post-table"><table><thead><tr><th>Sign</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>*</code></td><td>Every value</td></tr>
+<tr><td><code>1,15</code></td><td>1 and 15</td></tr>
+<tr><td><code>1-5</code></td><td>1 to 5</td></tr>
+<tr><td><code>*/10</code></td><td>Every tenth, counted from the start</td></tr>
+</tbody></table></div>
+<h2 id="examples">Lines to copy</h2>
+<div class="post-table"><table><thead><tr><th>Line</th><th>Runs</th></tr></thead><tbody>
+<tr><td><code>* * * * *</code></td><td>Every minute</td></tr>
+<tr><td><code>*/5 * * * *</code></td><td>Every 5 minutes</td></tr>
+<tr><td><code>*/15 * * * *</code></td><td>Every 15 minutes</td></tr>
+<tr><td><code>0 * * * *</code></td><td>Every hour</td></tr>
+<tr><td><code>0 */6 * * *</code></td><td>Every 6 hours</td></tr>
+<tr><td><code>0 0 * * *</code></td><td>Every day at midnight</td></tr>
+<tr><td><code>0 9 * * 1-5</code></td><td>Weekdays at 9</td></tr>
+<tr><td><code>0 0 * * 0</code></td><td>Every Sunday</td></tr>
+<tr><td><code>0 0 1 * *</code></td><td>On the first of the month</td></tr>
+<tr><td><code>@reboot</code></td><td>When the computer starts</td></tr>
+</tbody></table></div>
+<h2 id="commands">crontab -e, -l and -r</h2>
+<div class="post-table"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>crontab -e</code></td><td>Edit your list</td></tr>
+<tr><td><code>crontab -l</code></td><td>Show it</td></tr>
+<tr><td><code>crontab -r</code></td><td>Delete all of it</td></tr>
+<tr><td><code>sudo crontab -u anna -l</code></td><td>Show the list of another user</td></tr>
+</tbody></table></div>
+<p>On the keyboard, <code>e</code> and <code>r</code> are neighbours. Keep a copy: <code>crontab -l &gt; crontab.bak</code>. To bring it back, run <code>crontab crontab.bak</code>.</p>
+<h2 id="not-running">Why a job works in the terminal and not in cron</h2>
+<ul>
+<li><strong>It finds fewer programs.</strong> Your terminal reads your profile, cron does not. Write full paths, or set <code>PATH</code> at the top of the list. Write every folder out there, because cron does not fill in <code>$PATH</code>.</li>
+<li><strong>It starts in your home folder.</strong> <code>backup.sh</code> alone is not found. Use <code>/home/anna/backup.sh</code>, or <code>cd /srv/app &amp;&amp; ./run.sh</code>.</li>
+<li><strong>A <code>%</code> cuts the command.</strong> Write <code>date +\%F</code>, not <code>date +%F</code>.</li>
+<li><strong>It uses sh.</strong> On Ubuntu that is dash, which does not know <code>source</code> or <code>[[</code>. Put <code>SHELL=/bin/bash</code> above the job.</li>
+<li><strong>The last line has no end.</strong> The manual asks for a line break after every entry. Press Enter after the last one.</li>
+</ul>
+<p>First of all, make the error visible:</p>
+<pre class="post-code"><code>0 2 * * * /home/anna/backup.sh &gt;&gt; "$HOME/backup.log" 2&gt;&amp;1</code></pre>
+<p>The order counts. In our test on Ubuntu 24.04, <code>2&gt;&amp;1 &gt;&gt; file</code> left the error out of the file, and so did <code>&amp;&gt; file</code>.</p>
+<p>Did cron start the job at all? On Ubuntu and Debian, look with <code>journalctl -u cron --since today</code>.</p>
+<h2 id="traps">Four lines that surprise people</h2>
+<div class="post-table"><table><thead><tr><th>Line</th><th>What happens</th></tr></thead><tbody>
+<tr><td><code>* 3 * * *</code></td><td>60 runs, one in each minute from 3:00 to 3:59</td></tr>
+<tr><td><code>0 0 1 * 1</code></td><td>Runs on the first and on every Monday</td></tr>
+<tr><td><code>*/7 * * * *</code></td><td>After minute 56 the next run comes 4 minutes later</td></tr>
+<tr><td><code>0 0 31 * *</code></td><td>Skips every month with fewer days</td></tr>
+</tbody></table></div>
+<h2 id="mac">Crontab on a Mac</h2>
+<p><code>crontab -e</code> works there too. Two things differ in Apple's manual: a list of names such as <code>mon,wed</code> is not allowed, so use <code>1,3</code>. And <code>@AppleNotOnBattery</code> in front of the command skips the job while the Mac runs on battery.</p>
+<h2 id="faq">Questions</h2>
+<h3>What is crontab?</h3>
+<p>A crontab is a list of jobs with a time for each. The program cron reads it every minute and starts what is due. The command crontab edits and shows the list.</p>
+<h3>What does crontab -e do?</h3>
+<p>It opens your own list in an editor. When you save and close it, the new jobs are active. You do not have to restart cron.</p>
+<h3>Why does my cron job not run?</h3>
+<p>Often it does run and fails without telling you. Send its output to a file with &gt;&gt; "$HOME/job.log" 2&gt;&amp;1. Then look for a short path, a bare % or a command that only bash knows.</p>
+<h3>How do I run a cron job every 5 minutes?</h3>
+<p>Write */5 * * * * and then the command. It starts at minute 0, 5, 10 and so on.</p>
+<h3>Can cron run a job every 30 seconds?</h3>
+<p>No, one minute is the shortest step. A systemd timer can, with AccuracySec=1s.</p>
+<h3>Which time zone does cron use?</h3>
+<p>The time zone of the server. Run date to see it. Many servers are set to UTC.</p>
+<p>Sources: the crontab manuals of <a href="https://man7.org/linux/man-pages/man5/crontab.5.html">cronie</a> and <a href="https://manpages.debian.org/trixie/cron/crontab.5.en.html">Debian</a>.</p>
+<h2 id="related">Related posts</h2>
+<ul><li><a href="systemd-timer.html">How to create a systemd timer, with a cron converter</a></li><li><a href="bash-vs-sh.html">sh is not bash on Ubuntu: what breaks and how to tell</a></li><li><a href="shellcheck.html">Finding shell script bugs before they run, with ShellCheck</a></li></ul>
+    <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
+  <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
+</footer>
+<script src="crontab.js" defer></script>
+</body>
+</html>
