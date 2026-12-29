@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swap File: What It Is, How Big, and How to Make One</title>
+<meta name="description" content="What a swap file does and how big it should be. Choose your memory and copy the commands to make, resize or remove one on Linux, ext4 or Btrfs.">
+<link rel="canonical" href="https://projects.halit.org/haltos/blog/swap-file.html">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HaltOS">
+<meta property="og:title" content="Swap File: What It Is, How Big, and How to Make One">
+<meta property="og:description" content="What a swap file does and how big it should be. Choose your memory and copy the commands to make, resize or remove one on Linux, ext4 or Btrfs.">
+<meta property="og:url" content="https://projects.halit.org/haltos/blog/swap-file.html">
+<meta property="og:image" content="https://projects.halit.org/haltos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "What is a swap file, and how big should it be?",
+      "description": "What a swap file does and how big it should be. Choose your memory and copy the commands to make, resize or remove one on Linux, ext4 or Btrfs.",
+      "image": "https://projects.halit.org/haltos/og.png",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "en",
+      "keywords": "swap file",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "mainEntityOfPage": "https://projects.halit.org/haltos/blog/swap-file.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaltOS",
+          "item": "https://projects.halit.org/haltos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/haltos/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What is a swap file, and how big should it be?",
+          "item": "https://projects.halit.org/haltos/blog/swap-file.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a swap file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A file on the disk that the system uses when memory runs low. It moves data there that no program has needed for a while. Windows calls it a page file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a swap file the same as a page file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, it is the same idea with another name. On Windows the file is called pagefile.sys."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How big should a swap file be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With 2 to 8 GB of memory, as big as the memory. With 8 to 64 GB, at least 4 GB. To hibernate you need more, because the whole memory has to fit in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I delete a swap file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, after swapoff. Delete its line in /etc/fstab too. If your memory is nearly full, close programs first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a swap file slower than a swap partition?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On ext4 and XFS there is hardly a reason to prefer a partition. The kernel writes straight to the blocks of the file. A file is easier to make bigger later."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-home" href="../" aria-label="HaltOS home">
+    <img src="../favicon.svg" alt="" width="22" height="22">
+    <span>HaltOS</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="../#install">Install</a>
+    <a href="../kde-plasma-theme/">Theme</a>
+    <a href="./">Blog</a>
+    <a class="bar-gh" href="https://github.com/halitsever/haltos">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="post">
+  <article>
+    <p class="post-meta"><time datetime="2026-12-29">29 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>What is a swap file, and how big should it be?</h1>
+<p class="post-lede">A swap file is a file on your disk that the system uses as extra memory. When memory gets tight, it moves data there that no program has used for a while. That is slow, but better than a program that gets killed.</p>
+<p>Look what your computer has now:</p>
+<pre class="post-code"><code>swapon --show</code></pre>
+<p>No output means no swap. To make, change or remove a swap file on Linux, get the commands here:</p>
+<div class="ff ct" id="swap" hidden>
+<label class="ct-label" for="sw-action">What do you want?</label><select class="ct-input" id="sw-action" name="action" data-action><option value="create">Make a swap file</option><option value="resize">Change its size</option><option value="remove">Remove it</option></select>
+<div data-if-size><label class="ct-label" for="sw-ram">Memory (RAM) of the computer</label><select class="ct-input" id="sw-ram" name="ram" data-ram><option value="1">1 GB</option><option value="2">2 GB</option><option value="4">4 GB</option><option value="8" selected>8 GB</option><option value="16">16 GB</option><option value="32">32 GB</option><option value="64">64 GB</option><option value="128">128 GB</option></select><label class="ct-label" for="sw-size">Size of the swap file in GB</label><input class="ct-input" id="sw-size" name="size" data-size value="8" spellcheck="false" autocapitalize="off" autocomplete="off" inputmode="numeric"><p data-advice></p></div>
+<details><summary>Hibernation, place and file system</summary>
+<label class="ct-label" for="sw-hibernate">Do you hibernate the computer?</label><select class="ct-input" id="sw-hibernate" name="hibernate" data-hibernate><option value="no">No</option><option value="yes">Yes</option></select>
+<label class="ct-label" for="sw-fs">File system</label><select class="ct-input" id="sw-fs" name="fs" data-fs><option value="ext4">ext4 or XFS</option><option value="btrfs">Btrfs</option></select>
+<label class="ct-label" for="sw-path">File</label><input class="ct-input" id="sw-path" name="path" data-path value="/swapfile" spellcheck="false" autocapitalize="off" autocomplete="off">
+</details>
+<div data-out aria-live="polite"></div>
+</div>
+<p>Don't know your file system? <code>findmnt -no FSTYPE /</code> prints it. To change or remove a file, enter the name that <code>swapon --show</code> gives you. On Ubuntu it is often <code>/swapfile</code> or <code>/swap.img</code>.</p>
+<h2 id="size">How big should it be?</h2>
+<div class="post-table"><table><thead><tr><th>Memory</th><th>Swap</th><th>With hibernation</th></tr></thead><tbody>
+<tr><td>Up to 2 GB</td><td>2 times</td><td>3 times</td></tr>
+<tr><td>2 to 8 GB</td><td>The same</td><td>2 times</td></tr>
+<tr><td>8 to 64 GB</td><td>At least 4 GB</td><td>1.5 times</td></tr>
+<tr><td>Over 64 GB</td><td>At least 4 GB</td><td>Not advised</td></tr>
+</tbody></table></div>
+<p>This is <a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_storage_devices/getting-started-with-swap_managing-storage-devices">Red Hat's table</a>. It is a starting point. A server that builds large projects may need more, one that only sends out web pages less. Hibernating into a swap file also needs a boot setting, the size alone isn't enough.</p>
+<h2 id="resize">Change the size: fallocate doesn't shrink</h2>
+<p>Many guides change the size with <code>fallocate -l</code> on the old file. We tried it with a file of 64 MB:</p>
+<div class="post-table"><table><thead><tr><th>Command</th><th>Size after it</th></tr></thead><tbody>
+<tr><td><code>fallocate -l 32M f</code></td><td>Still 64 MB</td></tr>
+<tr><td><code>fallocate -l 128M f</code></td><td>128 MB</td></tr>
+</tbody></table></div>
+<p>There was no error either time. So it can make a file bigger, but not smaller. Delete it and make a new one, as the commands above do.</p>
+<h2 id="holes">"It appears to have holes"</h2>
+<p>The kernel writes to the disk blocks of the file directly. So each block has to exist. A file made with <code>truncate</code> has a size but no blocks, and <code>mkswap</code> already warns:</p>
+<pre class="post-code"><code>mkswap: h contains holes or other unsupported extents.
+        This swap file can be rejected by kernel on swap activation!</code></pre>
+<p><code>swapon</code> then says <code>skipping - it appears to have holes</code>. Copying a swap file with <code>cp</code> can lead there too. Make it with <code>dd</code>, that is what <a href="https://man7.org/linux/man-pages/man8/swapon.8.html">the manual</a> recommends as the way that works everywhere.</p>
+<h2 id="permissions">"Insecure permissions 0644"</h2>
+<p>Swap holds whatever was in memory, passwords included. If other users can read the file, they can read that. This fixes it:</p>
+<pre class="post-code"><code>sudo chmod 600 /swapfile</code></pre>
+<h2 id="btrfs">Btrfs needs its own command</h2>
+<p>A normal file doesn't work there, because Btrfs writes changed data to a new place. <code>btrfs filesystem mkswapfile</code> makes a fitting file. Put it in its own subvolume: the one it is in <a href="https://btrfs.readthedocs.io/en/latest/Swapfile.html">can't be snapshotted</a> while swap is on.</p>
+<h2 id="often">Linux swaps although memory is free</h2>
+<p>That is normal. Data that nobody needs makes room for files that are read often. Only when <code>vmstat 1</code> shows large numbers under <code>si</code> and <code>so</code> all the time, memory is really short. Then more swap doesn't help, more memory does.</p>
+<p>How early Linux swaps is set by <code>vm.swappiness</code>. The kernel's default is 60. This shows your value:</p>
+<pre class="post-code"><code>cat /proc/sys/vm/swappiness</code></pre>
+<h2 id="windows">Swap file on Windows</h2>
+<p>Windows calls it the page file. It is <code>C:\pagefile.sys</code>, hidden, and Windows chooses the size by itself. Leave it on. Some programs need it, and so does Windows if it should <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file">save a report after a crash</a>.</p>
+<h2 id="vim">Vim found a swap file</h2>
+<p>That is something else with the same name. Vim keeps unsaved changes in a hidden file next to yours, such as <code>.notes.txt.swp</code>. The message means that the file is open in another Vim, or that Vim crashed. If it is still open, press Q and go there. After a crash, press R to get the changes back, save, and delete the <code>.swp</code> file.</p>
+<h2 id="faq">Questions</h2>
+<h3>What is a swap file?</h3>
+<p>A file on the disk that the system uses when memory runs low. It moves data there that no program has needed for a while. Windows calls it a page file.</p>
+<h3>Is a swap file the same as a page file?</h3>
+<p>Yes, it is the same idea with another name. On Windows the file is called pagefile.sys.</p>
+<h3>How big should a swap file be?</h3>
+<p>With 2 to 8 GB of memory, as big as the memory. With 8 to 64 GB, at least 4 GB. To hibernate you need more, because the whole memory has to fit in.</p>
+<h3>Can I delete a swap file?</h3>
+<p>Yes, after swapoff. Delete its line in /etc/fstab too. If your memory is nearly full, close programs first.</p>
+<h3>Is a swap file slower than a swap partition?</h3>
+<p>On ext4 and XFS there is hardly a reason to prefer a partition. The kernel writes straight to the blocks of the file. A file is easier to make bigger later.</p>
+<p>We tested the commands for the file and for <code>/etc/fstab</code> in Ubuntu 24.04 on 29 December 2026. We didn't test switching swap on and off, or Btrfs. Those parts follow the manuals linked above.</p>
+<h2 id="related">Related posts</h2>
+<ul><li><a href="linux-commands.html">Linux commands cheat sheet, filled in with your names</a></li><li><a href="find-file-linux.html">Find a file in Linux by name, size, date or text</a></li><li><a href="vim-undo-redo.html">How to undo and redo in Vim</a></li><li><a href="systemd-timer.html">How to create a systemd timer, with a cron converter</a></li></ul>
+    <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
+  <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
+</footer>
+<script src="swap-file.js" defer></script>
+</body>
+</html>
