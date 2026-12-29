@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exit Code Lookup: 1, 137, 139 and -1073741819 Explained</title>
+<meta name="description" content="Paste an exit code and see what stopped the program and what to do next. For Linux, Docker, Mac and Windows, with the codes Minecraft shows after a crash.">
+<link rel="canonical" href="https://projects.halit.org/haltos/blog/exit-codes.html">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HaltOS">
+<meta property="og:title" content="Exit Code Lookup: 1, 137, 139 and -1073741819 Explained">
+<meta property="og:description" content="Paste an exit code and see what stopped the program and what to do next. For Linux, Docker, Mac and Windows, with the codes Minecraft shows after a crash.">
+<meta property="og:url" content="https://projects.halit.org/haltos/blog/exit-codes.html">
+<meta property="og:image" content="https://projects.halit.org/haltos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Exit codes: what 1, 137, 139 and -1073741819 mean",
+      "description": "Paste an exit code and see what stopped the program and what to do next. For Linux, Docker, Mac and Windows, with the codes Minecraft shows after a crash.",
+      "image": "https://projects.halit.org/haltos/og.png",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "en",
+      "keywords": "exit code",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "mainEntityOfPage": "https://projects.halit.org/haltos/blog/exit-codes.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaltOS",
+          "item": "https://projects.halit.org/haltos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/haltos/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Exit codes: what 1, 137, 139 and -1073741819 mean",
+          "item": "https://projects.halit.org/haltos/blog/exit-codes.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does exit code 137 mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The program was killed from outside with signal 9. The usual reason is that the memory ran out. In Docker, docker inspect tells you with OOMKilled true or false."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does exit code 1 mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only that something failed. The program chose the number, so the reason is in the lines it printed before it stopped, or in its log."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does exit code 139 mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The program touched memory that is not its own, which is called a segmentation fault. It is a bug in the program or in a library it loads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does exit code -1073741819 mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the Windows code 0xC0000005, an access violation. The program, a mod or a driver touched memory that is not its own."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does exit code -805306369 mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The program stopped responding and was closed. The code does not say why it froze. Too little memory is one possible reason."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is exit code 0 an error?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. 0 means that everything worked."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-home" href="../" aria-label="HaltOS home">
+    <img src="../favicon.svg" alt="" width="22" height="22">
+    <span>HaltOS</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="../#install">Install</a>
+    <a href="../kde-plasma-theme/">Theme</a>
+    <a href="./">Blog</a>
+    <a class="bar-gh" href="https://github.com/halitsever/haltos">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="post">
+  <article>
+    <p class="post-meta"><time datetime="2026-12-29">29 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>Exit codes: what 1, 137, 139 and -1073741819 mean</h1>
+<p class="post-lede">An exit code is the number a program leaves behind when it ends. 0 means it worked. Paste yours, alone or with the whole line:</p>
+<div class="ff ct" id="exitcode" hidden>
+  <div class="di-pc" role="group" aria-label="Your system"><label><input type="radio" name="ec-system" value="linux" data-system checked> Linux or Docker</label><label><input type="radio" name="ec-system" value="mac" data-system> Mac</label><label><input type="radio" name="ec-system" value="windows" data-system> Windows</label></div>
+  <label class="ct-label" for="ec-code">Exit code</label>
+  <input class="ct-input" id="ec-code" data-code value="137" spellcheck="false" autocapitalize="off" autocomplete="off">
+  <div class="ct-examples"><button type="button" data-example="app exited with code 137" data-on="linux">Docker, 137</button><button type="button" data-example="Process finished with exit code 139" data-on="linux">Segfault, 139</button><button type="button" data-example="Exit Code: -1073741819" data-on="windows">Minecraft, -1073741819</button><button type="button" data-example="Exit Code: -805306369" data-on="windows">Frozen game, -805306369</button></div>
+  <div data-out aria-live="polite"></div>
+</div>
+<p>The text stays in your browser.</p>
+<h2 id="linux">Linux and Docker</h2>
+<p>Take 128 away from a number above 128, and you usually get the signal that ended the program. 137 is 128 + 9, and signal 9 is <code>SIGKILL</code>. We produced each of these with Ubuntu 24.04 containers:</p>
+<div class="post-table"><table><thead><tr><th>Code</th><th>What happened</th></tr></thead><tbody>
+<tr><td><code>1</code></td><td>A general error, the reason is in the output</td></tr>
+<tr><td><code>2</code></td><td>Wrong use: a syntax error in Bash, a missing file for ls</td></tr>
+<tr><td><code>124</code></td><td>timeout stopped the program</td></tr>
+<tr><td><code>125</code></td><td>Docker itself failed, the program never ran</td></tr>
+<tr><td><code>126</code></td><td>Found, but not executable</td></tr>
+<tr><td><code>127</code></td><td>Command not found</td></tr>
+<tr><td><code>130</code></td><td>Ctrl+C</td></tr>
+<tr><td><code>134</code></td><td>The program gave up by itself</td></tr>
+<tr><td><code>137</code></td><td>Killed, often because the memory ran out</td></tr>
+<tr><td><code>139</code></td><td>Segmentation fault</td></tr>
+<tr><td><code>143</code></td><td>Asked to stop</td></tr>
+<tr><td><code>255</code></td><td>Ended with -1</td></tr>
+</tbody></table></div>
+<h2 id="137">137 is not always the memory</h2>
+<p>Ask Docker before you give the container more memory:</p>
+<pre class="post-code"><code>docker inspect -f '{{.State.ExitCode}} {{.State.OOMKilled}}' my-app</code></pre>
+<p>We got 137 in two ways. A container that went past its limit of 64 MB showed <code>137 true</code>. A Node.js container that we ended with <code>docker stop</code> showed <code>137 false</code>: Node ran as the first process, ignored the polite request to stop, and Docker killed it after the waiting time. With <code>docker run --init</code> the same container ended with 143.</p>
+<p>It works the other way too. When Node.js reached its own heap limit in the Alpine image, the code was 139, not 137. The line <code>JavaScript heap out of memory</code> above it told the real story.</p>
+<h2 id="windows">Windows</h2>
+<p>Windows has room for bigger numbers. The same code can appear as <code>-1073741819</code>, <code>3221225477</code> or <code>0xC0000005</code>, depending on the program that shows it.</p>
+<div class="post-table"><table><thead><tr><th>Code</th><th>What happened</th></tr></thead><tbody>
+<tr><td><code>-1073741819</code></td><td>Touched memory that isn't its own</td></tr>
+<tr><td><code>-1073740791</code></td><td>Stopped itself after a serious error</td></tr>
+<tr><td><code>-1073740940</code></td><td>Its memory was damaged</td></tr>
+<tr><td><code>-1073741571</code></td><td>Stack full</td></tr>
+<tr><td><code>-1073741515</code></td><td>A DLL is missing</td></tr>
+<tr><td><code>-1073741510</code></td><td>Closed with Ctrl+C</td></tr>
+<tr><td><code>-805306369</code></td><td>Stopped responding</td></tr>
+</tbody></table></div>
+<p>Two of them mislead people. Microsoft calls <code>-1073740791</code> a "stack buffer overrun", but its own developer blog <a href="https://devblogs.microsoft.com/oldnewthing/20190108-00/?p=100655">explains</a> that it usually isn't one any more. And <code>-805306369</code> is often explained as "out of memory". Chrome's source code <a href="https://github.com/chromium/chromium/blob/main/tools/metrics/histograms/metadata/stability/enums.xml">lists it</a> as "Hung browser killed": the program froze and was closed, for whatever reason.</p>
+<h2 id="minecraft">Minecraft and other Java games</h2>
+<p>The launcher shows the exit code of Java. What it tells you is where to look:</p>
+<ul><li><strong>1 or -1:</strong> the game stopped with an error. Open the newest file in <code>crash-reports</code>, or the end of <code>logs/latest.log</code>. With mods, the name of the guilty one is often there.</li><li><strong>-1073741819, -1073740791, -1073740940:</strong> Java itself crashed. Look in the game folder for a file that starts with <code>hs_err_pid</code>. The line under <code>Problematic frame</code> names the file it happened in. If it is a graphics driver, update the driver.</li><li><strong>-805306369:</strong> the game froze. Look at the end of <code>logs/latest.log</code> for what it was doing, and take out the mod you added last.</li><li><strong>1853227067:</strong> not a Windows code. In the five public crash reports we could check, the computer had an NVIDIA card, so start with the driver.</li></ul>
+<h2 id="see">See the exit code of a command</h2>
+<div class="post-table"><table><thead><tr><th>Where</th><th>Right after the command</th></tr></thead><tbody>
+<tr><td>Bash and Zsh</td><td><code>echo $?</code></td></tr>
+<tr><td>PowerShell</td><td><code>$LASTEXITCODE</code></td></tr>
+<tr><td>Command Prompt</td><td><code>echo %ERRORLEVEL%</code></td></tr>
+<tr><td>Docker</td><td><code>docker ps -a</code></td></tr>
+</tbody></table></div>
+<p>In a pipe, Bash shows only the code of the last command. <code>set -o pipefail</code> at the top of a script makes a failure further left count too.</p>
+<h2 id="faq">Questions</h2>
+<h3>What does exit code 137 mean?</h3>
+<p>The program was killed from outside with signal 9. The usual reason is that the memory ran out. In Docker, docker inspect tells you with OOMKilled true or false.</p>
+<h3>What does exit code 1 mean?</h3>
+<p>Only that something failed. The program chose the number, so the reason is in the lines it printed before it stopped, or in its log.</p>
+<h3>What does exit code 139 mean?</h3>
+<p>The program touched memory that is not its own, which is called a segmentation fault. It is a bug in the program or in a library it loads.</p>
+<h3>What does exit code -1073741819 mean?</h3>
+<p>It is the Windows code 0xC0000005, an access violation. The program, a mod or a driver touched memory that is not its own.</p>
+<h3>What does exit code -805306369 mean?</h3>
+<p>The program stopped responding and was closed. The code does not say why it froze. Too little memory is one possible reason.</p>
+<h3>Is exit code 0 an error?</h3>
+<p>No. 0 means that everything worked.</p>
+<p>Sources: Microsoft's <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55">list of status codes</a>, <a href="https://docs.docker.com/engine/containers/run/#exit-status">Docker</a> and Java's <a href="https://docs.oracle.com/en/java/javase/21/troubleshoot/fatal-error-log.html">guide to its crash file</a>. We tested the Linux and Docker codes. We had no Windows computer, so that part follows the sources.</p>
+<h2 id="related">Related posts</h2>
+<ul><li><a href="bash-for-loop.html">Bash for loop: ranges, arrays and files, with a preview</a></li><li><a href="linux-commands.html">Linux commands cheat sheet, filled in with your names</a></li><li><a href="shellcheck.html">Finding shell script bugs before they run, with ShellCheck</a></li><li><a href="crontab.html">Crontab: read a line, see its next runs, fix the job</a></li></ul>
+    <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
+  <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
+</footer>
+<script src="exit-codes.js" defer></script>
+</body>
+</html>
