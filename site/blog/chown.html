@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chown Command in Linux: Change Owner, Recursive, Examples</title>
+<meta name="description" content="Change the owner of a file or folder with chown. Fill in your names and copy the command, and see why chown -R sometimes changes nothing without an error.">
+<link rel="canonical" href="https://projects.halit.org/haltos/blog/chown.html">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HaltOS">
+<meta property="og:title" content="chown Command in Linux: Change Owner, Recursive, Examples">
+<meta property="og:description" content="Change the owner of a file or folder with chown. Fill in your names and copy the command, and see why chown -R sometimes changes nothing without an error.">
+<meta property="og:url" content="https://projects.halit.org/haltos/blog/chown.html">
+<meta property="og:image" content="https://projects.halit.org/haltos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "chown: change the owner of a file or a whole folder",
+      "description": "Change the owner of a file or folder with chown. Fill in your names and copy the command, and see why chown -R sometimes changes nothing without an error.",
+      "image": "https://projects.halit.org/haltos/og.png",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "en",
+      "keywords": "chown",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "mainEntityOfPage": "https://projects.halit.org/haltos/blog/chown.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaltOS",
+          "item": "https://projects.halit.org/haltos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/haltos/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "chown: change the owner of a file or a whole folder",
+          "item": "https://projects.halit.org/haltos/blog/chown.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does chown do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It changes who owns a file or folder. The owner can change its permissions, and most files can only be changed by their owner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I change the owner of a folder and everything in it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use -R: sudo chown -R anna:web /srv/site/ gives the folder and all that is in it to the user anna and the group web."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between chown and chmod?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "chown sets who owns a file. chmod sets what the owner, the group and everyone else may do with it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does chown say \"Operation not permitted\"?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only root may give a file to another user, even if the file is yours. Put sudo in front."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I undo chown -R?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, it does not remember the old owners. Save them first with find, as shown on this page."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-home" href="../" aria-label="HaltOS home">
+    <img src="../favicon.svg" alt="" width="22" height="22">
+    <span>HaltOS</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="../#install">Install</a>
+    <a href="../kde-plasma-theme/">Theme</a>
+    <a href="./">Blog</a>
+    <a class="bar-gh" href="https://github.com/halitsever/haltos">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="post">
+  <article>
+    <p class="post-meta"><time datetime="2026-12-29">29 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>chown: change the owner of a file or a whole folder</h1>
+<p class="post-lede">Every file on Linux belongs to a user and a group. <code>chown</code> changes both. For a folder and everything in it:</p>
+<pre class="post-code"><code>sudo chown -R anna:web /srv/site/</code></pre>
+<p><code>anna</code> is the user, <code>web</code> the group. Fill in your own names:</p>
+<div class="ff ct" id="chown" hidden>
+<label class="ct-label" for="co-what">What should change?</label><select class="ct-input" id="co-what" name="what" data-what><option value="all">A folder and everything in it</option><option value="file">One file or folder</option><option value="group">Only the group of a folder</option><option value="from">Only the files of one old owner</option></select>
+<div data-if-user><label class="ct-label" for="co-user">New owner</label><input class="ct-input" id="co-user" name="user" data-user value="anna" spellcheck="false" autocapitalize="off" autocomplete="off"></div>
+<label class="ct-label" for="co-group">Group (may stay empty)</label><input class="ct-input" id="co-group" name="group" data-group value="web" spellcheck="false" autocapitalize="off" autocomplete="off">
+<div data-if-old hidden><label class="ct-label" for="co-old">Old owner</label><input class="ct-input" id="co-old" name="old" data-old value="root" spellcheck="false" autocapitalize="off" autocomplete="off"></div>
+<label class="ct-label" for="co-path">File or folder</label><input class="ct-input" id="co-path" name="path" data-path value="/srv/site" spellcheck="false" autocapitalize="off" autocomplete="off">
+<div data-out aria-live="polite"></div>
+</div>
+<p>We tried chown for this page as root in an Ubuntu 24.04 container, with version 9.4.</p>
+<h2 id="colon">With and without the colon</h2>
+<div class="post-table"><table><thead><tr><th>You write</th><th>What changes</th></tr></thead><tbody>
+<tr><td><code>anna</code></td><td>The owner</td></tr>
+<tr><td><code>anna:web</code></td><td>Owner and group</td></tr>
+<tr><td><code>anna:</code></td><td>Owner, and the group to anna's main group</td></tr>
+<tr><td><code>:web</code></td><td>The group</td></tr>
+</tbody></table></div>
+<p>Old guides write <code>anna.web</code> with a dot. It still works, but chown warns that the dot should be a colon.</p>
+<h2 id="link">chown -R did nothing? It may be a link</h2>
+<p>This one is easy to miss, because there is no error. We made a link called <code>current</code> that points to a folder:</p>
+<div class="post-table"><table><thead><tr><th>Command</th><th>Files in the folder</th></tr></thead><tbody>
+<tr><td><code>chown -R ben current</code></td><td>Not changed</td></tr>
+<tr><td><code>chown -R ben current/</code></td><td>Changed</td></tr>
+</tbody></table></div>
+<p>Without the slash, only the link itself gets the new owner. With it, chown goes into the folder. Many websites are set up like that, with a <code>current</code> that points to the newest version.</p>
+<p>Links <em>inside</em> the folder are safe. <code>-R</code> changes the link and leaves the file it points to alone. For a single file it is the other way round: <code>chown ben link</code> changes the file behind the link. Use <code>chown -h</code> to change the link.</p>
+<h2 id="star">Don't use the star</h2>
+<pre class="post-code"><code>sudo chown -R anna site/*</code></pre>
+<p>The star leaves out hidden files. In our test, <code>site/.env</code> and the folder itself still belonged to root. Write <code>site/</code> instead.</p>
+<h2 id="errors">Error messages</h2>
+<div class="post-table"><table><thead><tr><th>Message</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Operation not permitted</td><td>Put <code>sudo</code> in front. You can't even give away your own files without it</td></tr>
+<tr><td>invalid user</td><td>The name is wrong, or there is no such user here. <code>id anna</code> tells you</td></tr>
+<tr><td>invalid group</td><td>See the groups with <code>getent group</code></td></tr>
+<tr><td>No such file or directory</td><td>Check the path. A name with spaces needs quotes</td></tr>
+</tbody></table></div>
+<p>There is one thing you can do without sudo: set the group of your own file to another group you are in.</p>
+<h2 id="numbers">The owner is a number</h2>
+<p>If <code>ls -l</code> shows a number such as <code>1000</code> instead of a name, no user here has that number. That often happens with files from another computer or a container. <code>chown</code> takes numbers too:</p>
+<pre class="post-code"><code>sudo chown -R 1000:1000 /srv/site/</code></pre>
+<h2 id="undo">Save the owners first</h2>
+<p>There is no undo. Before you change a large folder, write down who owns what:</p>
+<pre class="post-code"><code>sudo find /srv/site/ -printf '%U:%G %p\0' &gt; owners.txt</code></pre>
+<p>This puts everything back:</p>
+<pre class="post-code"><code>while IFS= read -r -d '' x; do
+  sudo chown -h "${x%% *}" "${x#* }" &lt;/dev/null
+done &lt; owners.txt</code></pre>
+<h2 id="system">Never on /, /usr or /etc</h2>
+<p><code>chown -R anna /</code> isn't stopped. In a test container it changed the whole system without asking. If you write scripts, add <code>--preserve-root</code>, then chown refuses.</p>
+<p>The damage has two parts. Programs find files with the wrong owner. And chown removes the special permission that lets a program run as root: in our test, mode <code>4755</code> became <code>755</code>. <code>sudo</code> needs that permission. So giving <code>/usr</code> back to root doesn't bring sudo back.</p>
+<h2 id="faq">Questions</h2>
+<h3>What does chown do?</h3>
+<p>It changes who owns a file or folder. The owner can change its permissions, and most files can only be changed by their owner.</p>
+<h3>How do I change the owner of a folder and everything in it?</h3>
+<p>Use -R: sudo chown -R anna:web /srv/site/ gives the folder and all that is in it to the user anna and the group web.</p>
+<h3>What is the difference between chown and chmod?</h3>
+<p>chown sets who owns a file. chmod sets what the owner, the group and everyone else may do with it.</p>
+<h3>Why does chown say "Operation not permitted"?</h3>
+<p>Only root may give a file to another user, even if the file is yours. Put sudo in front.</p>
+<h3>Can I undo chown -R?</h3>
+<p>No, it does not remember the old owners. Save them first with find, as shown on this page.</p>
+<p>Source: the <a href="https://www.gnu.org/software/coreutils/manual/html_node/chown-invocation.html">manual of GNU chown</a>, read on 29 December 2026. On a Mac, chown is a different version.</p>
+<h2 id="related">Related posts</h2>
+<ul><li><a href="linux-add-user-to-group.html">How to add a user to a group in Linux, and keep the other groups</a></li><li><a href="add-user-to-sudoers.html">Add a user to sudoers, and fix "not in the sudoers file"</a></li><li><a href="linux-commands.html">Linux commands cheat sheet, filled in with your names</a></li><li><a href="https://projects.halit.org/claude-code-vps/blog/chmod-777">chmod 777: what it does and what to use instead</a></li></ul>
+    <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
+  <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
+</footer>
+<script src="chown.js" defer></script>
+</body>
+</html>
