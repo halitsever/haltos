@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add User to Sudoers, and Fix "Not in the Sudoers File"</title>
+<meta name="description" content="Get the commands to give a user sudo on Ubuntu, Debian, Fedora, Arch, Mac or WSL: full rights, without a password, or for a few commands only.">
+<link rel="canonical" href="https://projects.halit.org/haltos/blog/add-user-to-sudoers.html">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HaltOS">
+<meta property="og:title" content="Add User to Sudoers, and Fix &quot;Not in the Sudoers File&quot;">
+<meta property="og:description" content="Get the commands to give a user sudo on Ubuntu, Debian, Fedora, Arch, Mac or WSL: full rights, without a password, or for a few commands only.">
+<meta property="og:url" content="https://projects.halit.org/haltos/blog/add-user-to-sudoers.html">
+<meta property="og:image" content="https://projects.halit.org/haltos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Add a user to sudoers, and fix \"not in the sudoers file\"",
+      "description": "Get the commands to give a user sudo on Ubuntu, Debian, Fedora, Arch, Mac or WSL: full rights, without a password, or for a few commands only.",
+      "image": "https://projects.halit.org/haltos/og.png",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "en",
+      "keywords": "add user to sudoers",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "mainEntityOfPage": "https://projects.halit.org/haltos/blog/add-user-to-sudoers.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaltOS",
+          "item": "https://projects.halit.org/haltos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/haltos/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Add a user to sudoers, and fix \"not in the sudoers file\"",
+          "item": "https://projects.halit.org/haltos/blog/add-user-to-sudoers.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does \"is not in the sudoers file\" mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your account may not use sudo. Someone who can become root has to add it to the group sudo on Ubuntu and Debian, or wheel on Fedora and Arch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I add a user to sudoers on Ubuntu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run sudo usermod -aG sudo anna, with your user name. The user has to log out and in again before it counts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does it still say that after I added myself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The session you are in still has the old groups. Log out completely, not only the terminal window. On a server, close all SSH sessions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to edit /etc/sudoers directly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. One mistake in the file and sudo stops working for everybody. visudo checks the rules before it saves them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I use sudo without a password?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add a rule with NOPASSWD in its own file under /etc/sudoers.d. Better allow only the commands you need."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-home" href="../" aria-label="HaltOS home">
+    <img src="../favicon.svg" alt="" width="22" height="22">
+    <span>HaltOS</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="../#install">Install</a>
+    <a href="../kde-plasma-theme/">Theme</a>
+    <a href="./">Blog</a>
+    <a class="bar-gh" href="https://github.com/halitsever/haltos">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="post">
+  <article>
+    <p class="post-meta"><time datetime="2026-12-29">29 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>Add a user to sudoers, and fix &quot;not in the sudoers file&quot;</h1>
+<p class="post-lede">On Ubuntu and Debian, this gives the user anna full sudo rights:</p>
+<pre class="post-code"><code>sudo usermod -aG sudo anna</code></pre>
+<p>On Fedora, Red Hat and Arch the group is called <code>wheel</code>. The user has to log out and in again before it counts. If you can't use <code>sudo</code> yourself yet, or want something else, choose it here:</p>
+<div class="ff ct" id="sudoers" hidden>
+<label class="ct-label" for="su-user">User name</label><input class="ct-input" id="su-user" data-user value="anna" spellcheck="false" autocapitalize="off" autocomplete="off">
+<label class="ct-label" for="su-system">System</label><select class="ct-input" id="su-system" data-system><option value="ubuntu">Ubuntu, Mint, Pop!_OS</option><option value="debian">Debian, Raspberry Pi OS</option><option value="fedora">Fedora, Red Hat, Rocky</option><option value="arch">Arch, Manjaro</option><option value="mac">macOS</option></select>
+<label class="ct-label" for="su-access">What can you do now?</label><select class="ct-input" id="su-access" data-access><option value="sudo">I can use sudo</option><option value="root">I have the root password</option><option value="wsl">I use WSL on Windows</option><option value="none">None of these</option></select>
+<label class="ct-label" for="su-right">What should the user be able to do?</label><select class="ct-input" id="su-right" data-right><option value="all">Everything, with a password</option><option value="some">Some commands, no password</option><option value="nopass">Everything, no password</option></select>
+<div data-some hidden><label class="ct-label" for="su-commands">The commands, one per line</label><textarea id="su-commands" data-commands rows="3" spellcheck="false">/usr/bin/systemctl restart nginx</textarea></div>
+<div data-out aria-live="polite"></div>
+</div>
+<p>Nothing you type leaves the page.</p>
+<h2 id="not-in-sudoers">Fix "is not in the sudoers file"</h2>
+<p>Your account isn't allowed to use <code>sudo</code>, so <code>sudo</code> can't help you out of it. You need root in another way:</p>
+<div class="post-table"><table><thead><tr><th>Where</th><th>How to become root</th></tr></thead><tbody>
+<tr><td>Debian</td><td><code>su -</code>, with the root password from the installation</td></tr>
+<tr><td>Ubuntu</td><td>Another account with sudo, or the root shell in recovery mode</td></tr>
+<tr><td>WSL</td><td><code>wsl -u root</code> in PowerShell</td></tr>
+<tr><td>Docker</td><td><code>docker exec -u root -it NAME bash</code></td></tr>
+<tr><td>Rented server</td><td>Log in as root, or use the console of your provider</td></tr>
+</tbody></table></div>
+<p>Then add yourself to the group, log out completely and log in again. A new terminal window is often not enough. <code>groups</code> has to show <code>sudo</code> or <code>wheel</code>.</p>
+<p>Debian surprises many people here. If you set a root password while installing it, your own account gets no sudo rights, and the <a href="https://wiki.debian.org/sudo">sudo program isn't installed</a> at all. Leave the root password empty, and Debian sets up both.</p>
+<h3>usermod: command not found</h3>
+<p>You typed <code>su</code> without the dash. We tried it on Debian 12 and 13: after <code>su</code>, <code>usermod</code> wasn't found, after <code>su -</code> it was. The dash loads root's own settings, with the folder <code>/usr/sbin</code> in the search path.</p>
+<h3>Ubuntu says something else</h3>
+<p>Since 25.10, Ubuntu has a <a href="https://documentation.ubuntu.com/server/how-to/security/user-management/">sudo written in Rust</a>. Its message is <code>I'm sorry anna. I'm afraid I can't do that.</code> The fix is the same.</p>
+<h2 id="file">What a line in sudoers means</h2>
+<pre class="post-code"><code>anna ALL=(ALL:ALL) NOPASSWD: /usr/bin/systemctl restart nginx</code></pre>
+<div class="post-table"><table><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>anna</code></td><td>The user. <code>%devs</code> would be a group</td></tr>
+<tr><td><code>ALL=</code></td><td>On every computer that has this file</td></tr>
+<tr><td><code>(ALL:ALL)</code></td><td>As any user and any group, root included</td></tr>
+<tr><td><code>NOPASSWD:</code></td><td>Without asking for a password</td></tr>
+<tr><td>The rest</td><td>The commands, separated by commas, or <code>ALL</code></td></tr>
+</tbody></table></div>
+<p>Give each rule its own file in <code>/etc/sudoers.d</code>, and open it with <code>visudo</code>:</p>
+<pre class="post-code"><code>sudo visudo -f /etc/sudoers.d/anna</code></pre>
+<h2 id="mistakes">Mistakes that cost time</h2>
+<p>We gave these to <code>visudo</code>, version 1.9.17:</p>
+<div class="post-table"><table><thead><tr><th>Line</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>anna ALL=(ALL) NOPASSWD ALL</code></td><td>Refused, the colon after NOPASSWD is missing</td></tr>
+<tr><td><code>anna ALL=(root) systemctl restart nginx</code></td><td>Refused, a command needs its full path</td></tr>
+<tr><td><code>Anna Smith ALL=(ALL) ALL</code></td><td>Refused, only the login name works</td></tr>
+</tbody></table></div>
+<p><code>visudo</code> doesn't catch these three:</p>
+<ul><li><strong>A dot in the file name.</strong> sudo skips files in <code>/etc/sudoers.d</code> that have a dot in the name or end with <code>~</code>. So a file called <code>anna.smith</code> or <code>rules.conf</code> does nothing, without any message.</li><li><strong>The order.</strong> If several rules fit, the last one counts, not the most exact one. A <code>NOPASSWD</code> line above the line for the group <code>sudo</code> has no effect.</li><li><strong>Programs that start others.</strong> Whoever may run <code>vim</code>, <code>less</code> or <code>find</code> with sudo can open a root shell from there.</li></ul>
+<p>See what sudo really allows a user:</p>
+<pre class="post-code"><code>sudo -l -U anna</code></pre>
+<h2 id="broken">sudo is broken after an edit</h2>
+<p>If someone changed the file without <code>visudo</code>, sudo can refuse to work at all. On a desktop, <code>pkexec visudo</code> often still opens it, because it asks for rights in another way. Otherwise become root as in the <a href="#not-in-sudoers">table above</a> and run:</p>
+<pre class="post-code"><code>visudo -c</code></pre>
+<p>It names the file and the line with the mistake.</p>
+<h2 id="faq">Questions</h2>
+<h3>What does "is not in the sudoers file" mean?</h3>
+<p>Your account may not use sudo. Someone who can become root has to add it to the group sudo on Ubuntu and Debian, or wheel on Fedora and Arch.</p>
+<h3>How do I add a user to sudoers on Ubuntu?</h3>
+<p>Run sudo usermod -aG sudo anna, with your user name. The user has to log out and in again before it counts.</p>
+<h3>Why does it still say that after I added myself?</h3>
+<p>The session you are in still has the old groups. Log out completely, not only the terminal window. On a server, close all SSH sessions.</p>
+<h3>Is it safe to edit /etc/sudoers directly?</h3>
+<p>No. One mistake in the file and sudo stops working for everybody. visudo checks the rules before it saves them.</p>
+<h3>How do I use sudo without a password?</h3>
+<p>Add a rule with NOPASSWD in its own file under /etc/sudoers.d. Better allow only the commands you need.</p>
+<p>Sources: the <a href="https://www.sudo.ws/docs/man/sudoers.man/">sudoers manual</a>, the <a href="https://wiki.debian.org/sudo">Debian wiki</a> and Ubuntu's <a href="https://documentation.ubuntu.com/server/how-to/security/user-management/">page on users</a>, read on 29 December 2026.</p>
+<h2 id="related">Related posts</h2>
+<ul><li><a href="linux-add-user-to-group.html">How to add a user to a group in Linux, and keep the other groups</a></li><li><a href="linux-list-users.html">How to list users in Linux, without the system accounts</a></li><li><a href="linux-commands.html">Linux commands cheat sheet, filled in with your names</a></li><li><a href="secure-vps-remote-development.html">Locking down a remote development VPS: SSH keys, ufw and RDP</a></li></ul>
+    <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
+  <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
+</footer>
+<script src="sudoers.js" defer></script>
+</body>
+</html>
