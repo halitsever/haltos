@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rsync Command: Options, Exclude and Delete Explained</title>
+<meta name="description" content="Paste an rsync command to see what each option does and where the files land. With exclude patterns that work, a safe way to use --delete, and Mac notes.">
+<link rel="canonical" href="https://projects.halit.org/haltos/blog/rsync-command.html">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HaltOS">
+<meta property="og:title" content="rsync Command: Options, Exclude and Delete Explained">
+<meta property="og:description" content="Paste an rsync command to see what each option does and where the files land. With exclude patterns that work, a safe way to use --delete, and Mac notes.">
+<meta property="og:url" content="https://projects.halit.org/haltos/blog/rsync-command.html">
+<meta property="og:image" content="https://projects.halit.org/haltos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "rsync: what your command does, before you run it",
+      "description": "Paste an rsync command to see what each option does and where the files land. With exclude patterns that work, a safe way to use --delete, and Mac notes.",
+      "image": "https://projects.halit.org/haltos/og.png",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "en",
+      "keywords": "rsync",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "mainEntityOfPage": "https://projects.halit.org/haltos/blog/rsync-command.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaltOS",
+          "item": "https://projects.halit.org/haltos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/haltos/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "rsync: what your command does, before you run it",
+          "item": "https://projects.halit.org/haltos/blog/rsync-command.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does rsync -avz mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "-a copies everything with folders, links, times and permissions, -v shows the file names, -z compresses the data on the way. On the same computer, leave out the z."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the slash at the end mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With a slash, rsync copies what is in the folder. Without it, the folder itself. A slash at the end of the target makes no difference if the target is a folder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does rsync delete files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not by itself. Only with --delete or one of its relatives, and then it deletes files at the target that the source does not have."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is rsync better than cp or scp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a second run, yes. rsync copies only what changed. For one file, once, cp or scp is just as good."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I use another SSH port?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Write -e \"ssh -p 2222\". The option --port is for an rsync server without SSH."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-home" href="../" aria-label="HaltOS home">
+    <img src="../favicon.svg" alt="" width="22" height="22">
+    <span>HaltOS</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="../#install">Install</a>
+    <a href="../kde-plasma-theme/">Theme</a>
+    <a href="./">Blog</a>
+    <a class="bar-gh" href="https://github.com/halitsever/haltos">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="post">
+  <article>
+    <p class="post-meta"><time datetime="2026-12-29">29 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>rsync: what your command does, before you run it</h1>
+<p class="post-lede">This copies what is in the folder site to a server, and the next time only what changed:</p>
+<pre class="post-code"><code>rsync -av site/ anna@example.com:/var/www/site/</code></pre>
+<p>Paste your own command. You see what each option does, where the files land, and the same command as a test run that changes nothing.</p>
+<div class="ff ct" id="rsync" hidden>
+<label class="ct-label" for="rs-command">Your rsync command</label><textarea id="rs-command" data-command rows="3" spellcheck="false" autocapitalize="off">rsync -avz --delete --exclude=node_modules site/ anna@example.com:/var/www/site/</textarea>
+<div class="ct-examples"><button type="button" data-example="rsync -avh photos/ /mnt/backup/photos/">Backup</button><button type="button" data-example="rsync -av --delete photos/ /mnt/backup/photos/">Exact copy</button><button type="button" data-example="rsync -avm --include=&#x27;*/&#x27; --include=&#x27;*.jpg&#x27; --exclude=&#x27;*&#x27; photos/ out/">Only JPG</button><button type="button" data-example="rsync -av -e &quot;ssh -p 2222&quot; site/ anna@example.com:site/">Other SSH port</button></div>
+<div data-out aria-live="polite"></div>
+</div>
+<p>Nothing you type leaves the page.</p>
+<h2 id="options">The options you need most</h2>
+<div class="post-table"><table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>-a</code></td><td>Everything inside, with times and permissions</td></tr>
+<tr><td><code>-v</code></td><td>Shows the file names</td></tr>
+<tr><td><code>-h</code></td><td>Sizes as K, M and G</td></tr>
+<tr><td><code>-n</code></td><td>Test run, changes nothing</td></tr>
+<tr><td><code>-P</code></td><td>Progress, and keeps half-copied files</td></tr>
+<tr><td><code>-z</code></td><td>Compresses on the way</td></tr>
+<tr><td><code>-u</code></td><td>Skips files that are newer at the target</td></tr>
+<tr><td><code>-c</code></td><td>Compares the content</td></tr>
+<tr><td><code>--delete</code></td><td>Removes what the source no longer has</td></tr>
+<tr><td><code>--exclude</code></td><td>Skips files and folders</td></tr>
+<tr><td><code>--bwlimit=2m</code></td><td>At most 2 MB per second</td></tr>
+</tbody></table></div>
+<p>In <code>rsync -avhp</code>, the small p does nothing new, because -a already keeps permissions. Often the large P was meant, for progress.</p>
+<p>Without <code>-u</code>, a newer file at the target gets replaced by an older one from the source. We tried it: same name, target six years newer, and <code>-a</code> overwrote it. rsync only asks whether size or time is different.</p>
+<h2 id="slash">The slash at the end</h2>
+<div class="post-table"><table><thead><tr><th>Command</th><th>Result</th></tr></thead><tbody>
+<tr><td><code>rsync -a site backup</code></td><td><code>backup/site/index.html</code></td></tr>
+<tr><td><code>rsync -a site/ backup</code></td><td><code>backup/index.html</code></td></tr>
+</tbody></table></div>
+<p>Mixing them up is why you sometimes find a <code>site/site</code>.</p>
+<h2 id="exclude">Exclude files and folders</h2>
+<p>A pattern counts from the folder you copy, not from the root of the disk. We ran these with <code>rsync -a --exclude=PATTERN site/ backup</code>:</p>
+<div class="post-table"><table><thead><tr><th>Pattern</th><th>What is skipped</th></tr></thead><tbody>
+<tr><td><code>node_modules</code></td><td>Every node_modules, at any depth</td></tr>
+<tr><td><code>/node_modules</code></td><td>Only the one directly in site</td></tr>
+<tr><td><code>/home/anna/site/cache</code></td><td>Nothing</td></tr>
+<tr><td><code>site/cache</code></td><td>Nothing, because site/ is already the start</td></tr>
+<tr><td><code>/cache</code></td><td>The folder site/cache</td></tr>
+</tbody></table></div>
+<p>rsync says nothing when a pattern fits no file. Look at the list of a test run before you rely on it.</p>
+<h3>Copy only one type of file</h3>
+<pre class="post-code"><code>rsync -avm --include='*/' --include='*.jpg' --exclude='*' photos/ out/</code></pre>
+<p>The first rule matters. Without <code>--include='*/'</code>, rsync skips all subfolders, and you only get the pictures at the top. <code>-m</code> leaves out folders that would be empty.</p>
+<h2 id="delete">Use --delete without losing files</h2>
+<p>Run it with <code>-n</code> first and read the lines that start with <code>deleting</code>:</p>
+<pre class="post-code"><code>rsync -avn --delete site/ backup/</code></pre>
+<ul><li><strong>An empty source empties the target.</strong> A disk that isn't mounted is an empty folder. <code>--max-delete=100</code> stops after 100 files, with exit code 25.</li><li><strong>Excluded files are safe.</strong> rsync leaves them at the target, unless you write <code>--delete-excluded</code>.</li><li><strong>A star breaks it.</strong> With <code>site/*</code>, old files at the top level of the target stayed. Write <code>site/</code>.</li></ul>
+<h2 id="errors">Two errors, and why they appear</h2>
+<div class="post-table"><table><thead><tr><th>Message</th><th>Reason</th></tr></thead><tbody>
+<tr><td><code>change_dir … failed: No such file or directory</code> and code 23</td><td>The source is misspelled, or the slash in front is missing</td></tr>
+<tr><td><code>mkdir … failed: No such file or directory</code> and code 11</td><td>rsync creates only the last folder of the target path</td></tr>
+</tbody></table></div>
+<p>For the second one, add <code>--mkpath</code>. It has been there since rsync 3.2.3. On an older one, create the folder with <code>mkdir -p</code> first. What other numbers mean is in the list of <a href="exit-codes.html">exit codes</a>.</p>
+<h2 id="mac">rsync on a Mac</h2>
+<p>macOS comes with <a href="https://github.com/kristapsdz/openrsync">openrsync</a>, a different program with the same name. All examples on this page gave the same files there. On macOS 26 it refused <code>--info=progress2</code>, <code>--mkpath</code>, <code>--chmod</code>, <code>--chown</code>, <code>-A</code> and <code>-X</code>. It doesn't need <code>--mkpath</code>, because it creates missing folders without asking.</p>
+<p>See which one you have with <code>rsync --version</code>.</p>
+<h2 id="faq">Questions</h2>
+<h3>What does rsync -avz mean?</h3>
+<p>-a copies everything with folders, links, times and permissions, -v shows the file names, -z compresses the data on the way. On the same computer, leave out the z.</p>
+<h3>What does the slash at the end mean?</h3>
+<p>With a slash, rsync copies what is in the folder. Without it, the folder itself. A slash at the end of the target makes no difference if the target is a folder.</p>
+<h3>Does rsync delete files?</h3>
+<p>Not by itself. Only with --delete or one of its relatives, and then it deletes files at the target that the source does not have.</p>
+<h3>Is rsync better than cp or scp?</h3>
+<p>For a second run, yes. rsync copies only what changed. For one file, once, cp or scp is just as good.</p>
+<h3>How do I use another SSH port?</h3>
+<p>Write -e "ssh -p 2222". The option --port is for an rsync server without SSH.</p>
+<p>Tested with rsync 3.2.8 and openrsync on 29 December 2026. Source: the <a href="https://download.samba.org/pub/rsync/rsync.1">rsync manual</a>.</p>
+<h2 id="related">Related posts</h2>
+<ul><li><a href="linux-commands.html">Linux commands cheat sheet, filled in with your names</a></li><li><a href="secure-vps-remote-development.html">Locking down a remote development VPS: SSH keys, ufw and RDP</a></li><li><a href="crontab.html">Crontab: read a line, see its next runs, fix the job</a></li><li><a href="dotfiles-sync-without-leaks.html">Dotfiles in a public repo, with nothing private in it</a></li></ul>
+    <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
+  <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
+</footer>
+<script src="rsync.js" defer></script>
+</body>
+</html>

@@ -210,6 +210,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://projects.halit.org/haltos/blog/rsync-command.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://projects.halit.org/haltos/blog/add-user-to-sudoers.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>yearly</changefreq>
