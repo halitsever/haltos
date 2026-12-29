@@ -187,7 +187,7 @@
 <h2 id="windows">Swap file on Windows</h2>
 <p>Windows calls it the page file. It is <code>C:\pagefile.sys</code>, hidden, and Windows chooses the size by itself. Leave it on. Some programs need it, and so does Windows if it should <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file">save a report after a crash</a>.</p>
 <h2 id="vim">Vim found a swap file</h2>
-<p>That is something else with the same name. Vim keeps unsaved changes in a hidden file next to yours, such as <code>.notes.txt.swp</code>. The message means that the file is open in another Vim, or that Vim crashed. Press R to get the changes back, save, and delete the <code>.swp</code> file.</p>
+<p>That is something else with the same name. Vim keeps unsaved changes in a hidden file next to yours, such as <code>.notes.txt.swp</code>. The message means that the file is open in another Vim, or that Vim crashed. If it is still open, press Q and go there. After a crash, press R to get the changes back, save, and delete the <code>.swp</code> file.</p>
 <h2 id="faq">Questions</h2>
 <h3>What is a swap file?</h3>
 <p>A file on the disk that the system uses when memory runs low. It moves data there that no program has needed for a while. Windows calls it a page file.</p>
