@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Find File: Command Builder and Examples</title>
+<meta name="description" content="Say what you know about the file and copy the finished find command. With tested examples for name, size, date and text, and the traps that hide files.">
+<link rel="canonical" href="https://projects.halit.org/haltos/blog/find-file-linux.html">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HaltOS">
+<meta property="og:title" content="Linux Find File: Command Builder and Examples">
+<meta property="og:description" content="Say what you know about the file and copy the finished find command. With tested examples for name, size, date and text, and the traps that hide files.">
+<meta property="og:url" content="https://projects.halit.org/haltos/blog/find-file-linux.html">
+<meta property="og:image" content="https://projects.halit.org/haltos/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://projects.halit.org/haltos/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Find a file in Linux by name, size, date or text",
+      "description": "Say what you know about the file and copy the finished find command. With tested examples for name, size, date and text, and the traps that hide files.",
+      "image": "https://projects.halit.org/haltos/og.png",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "en",
+      "keywords": "linux find file",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "mainEntityOfPage": "https://projects.halit.org/haltos/blog/find-file-linux.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaltOS",
+          "item": "https://projects.halit.org/haltos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/haltos/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Find a file in Linux by name, size, date or text",
+          "item": "https://projects.halit.org/haltos/blog/find-file-linux.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I find a file by name in Linux?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run find . -iname \"*report*\". The dot means the folder you are in, and the stars allow other text before and after the name."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I search the whole computer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a slash as the folder: sudo find / -iname \"*report*\". It can take minutes. locate is faster, but you have to install it, and it does not know files that are newer than its last update."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I find large files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run find . -type f -size +100M. To see the biggest first, add -exec du -h {} + | sort -hr | head."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I find a text in files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run grep -rl \"the text\" . to get the names of all files that contain it. Leave out the l to see the lines too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does find print \"Permission denied\"?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You may not read some of the folders. Put sudo in front, or hide the messages with 2>/dev/null at the end."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="bar-home" href="../" aria-label="HaltOS home">
+    <img src="../favicon.svg" alt="" width="22" height="22">
+    <span>HaltOS</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="../#install">Install</a>
+    <a href="../kde-plasma-theme/">Theme</a>
+    <a href="./">Blog</a>
+    <a class="bar-gh" href="https://github.com/halitsever/haltos">GitHub</a>
+  </nav>
+</header>
+
+<main id="main" class="post">
+  <article>
+    <p class="post-meta"><time datetime="2026-12-29">29 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>Find a file in Linux by name, size, date or text</h1>
+<p class="post-lede">This finds every file with "report" in its name, in the folder you are in and all folders below:</p>
+<pre class="post-code"><code>find . -iname "*report*"</code></pre>
+<p>For anything else, say what you know about the file:</p>
+<div class="ff ct" id="find" hidden>
+<label class="ct-label" for="fi-name">Name, or a part of it</label><input class="ct-input" id="fi-name" data-name value="report" spellcheck="false" autocapitalize="off" autocomplete="off">
+<label class="ct-label" for="fi-match">That is</label><select class="ct-input" id="fi-match" data-match><option value="part">a part of the name</option><option value="exact">the whole name</option><option value="ext">the ending, such as jpg</option></select>
+<label class="ct-label" for="fi-where">Search in</label><input class="ct-input" id="fi-where" data-where value="." spellcheck="false" autocapitalize="off" autocomplete="off">
+<label class="ct-label" for="fi-action">What do you want?</label><select class="ct-input" id="fi-action" data-action><option value="list">Show the files</option><option value="size">Show the biggest first</option><option value="text">Only files that contain a text</option><option value="delete">Delete them</option></select>
+<div data-if-text hidden><label class="ct-label" for="fi-text">The text</label><input class="ct-input" id="fi-text" data-text value="TODO" spellcheck="false" autocapitalize="off" autocomplete="off"></div>
+<details><summary>Size, date and folders to skip</summary>
+<div data-if-kind><label class="ct-label" for="fi-kind">Files or folders</label><select class="ct-input" id="fi-kind" data-kind><option value="any">Both</option><option value="f">Only files</option><option value="d">Only folders</option></select></div>
+<label class="ct-label" for="fi-size">Size</label><select class="ct-input" id="fi-size" data-size><option value="any">Any</option><option value="big">Bigger than</option><option value="small">Smaller than</option></select>
+<div data-if-mb hidden><label class="ct-label" for="fi-mb">Megabytes</label><input class="ct-input" id="fi-mb" data-mb value="100" spellcheck="false" autocapitalize="off" autocomplete="off" inputmode="numeric"></div>
+<label class="ct-label" for="fi-age">Last changed</label><select class="ct-input" id="fi-age" data-age><option value="any">Any time</option><option value="new">In the last days</option><option value="old">Longer ago than</option></select>
+<div data-if-days hidden><label class="ct-label" for="fi-days">Days</label><input class="ct-input" id="fi-days" data-days value="7" spellcheck="false" autocapitalize="off" autocomplete="off" inputmode="numeric"></div>
+<label class="ct-label" for="fi-skip">Skip folders called</label><input class="ct-input" id="fi-skip" data-skip value="" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="node_modules">
+</details>
+<div data-out aria-live="polite"></div>
+</div>
+<p>A dot under "Search in" is the folder you are in, <code>~</code> your home folder and <code>/</code> the whole computer. The commands work on Linux and on a Mac, and nothing you type leaves the page.</p>
+<h2 id="examples">Commands to copy</h2>
+<div class="post-table"><table><thead><tr><th>Command</th><th>What it finds</th></tr></thead><tbody>
+<tr><td><code>find . -iname "*.jpg"</code></td><td>All JPG files, .JPG too</td></tr>
+<tr><td><code>find . -type d -name src</code></td><td>Folders called src</td></tr>
+<tr><td><code>find ~ -mtime -1</code></td><td>Changed in the last 24 hours</td></tr>
+<tr><td><code>find . -mmin -10</code></td><td>Changed in the last 10 minutes</td></tr>
+<tr><td><code>find . -type f -size +100M</code></td><td>Files over 100 MB</td></tr>
+<tr><td><code>find . -empty</code></td><td>Empty files and folders</td></tr>
+<tr><td><code>find . -maxdepth 1 -name "*.log"</code></td><td>Only in this folder, not below</td></tr>
+<tr><td><code>find /srv -user anna</code></td><td>Everything that belongs to anna</td></tr>
+</tbody></table></div>
+<h2 id="quotes">Always put the name in quotes</h2>
+<pre class="post-code"><code>find . -name *.log</code></pre>
+<p>Without quotes, the shell replaces <code>*.log</code> before <code>find</code> starts. If there are several log files in your folder, you get this:</p>
+<pre class="post-code"><code>find: paths must precede expression: `one.log'
+find: possible unquoted pattern after predicate `-name'?</code></pre>
+<p>If there is exactly one, you get no error. <code>find</code> then only looks for that one name and misses all others. With <code>"*.log"</code>, both problems are gone.</p>
+<h2 id="numbers">Sizes and days are not what you think</h2>
+<p>We made files of known size and age and let <code>find</code> look for them:</p>
+<div class="post-table"><table><thead><tr><th>You write</th><th>You get</th></tr></thead><tbody>
+<tr><td><code>-size -1M</code></td><td>Only empty files</td></tr>
+<tr><td><code>-size 1M</code></td><td>Everything from 1 byte to 1 MB</td></tr>
+<tr><td><code>-size -1024k</code></td><td>Files under 1 MB</td></tr>
+<tr><td><code>-mtime -2</code></td><td>Less than 2 days old</td></tr>
+<tr><td><code>-mtime 1</code></td><td>Between 1 and 2 days old</td></tr>
+<tr><td><code>-mtime +1</code></td><td>At least 2 days old, not 1</td></tr>
+</tbody></table></div>
+<p>For sizes, GNU find rounds up to whole units. A file of 500 KB counts as 1 MB, and that isn't less than 1. The <code>find</code> on a Mac doesn't round, there <code>-size -1M</code> finds what you expect. For days it is the other way round: what is left of a day is dropped. So <code>-mtime +7</code> starts at 8 days.</p>
+<h2 id="skip">Leave out a folder</h2>
+<pre class="post-code"><code>find . -name node_modules -prune -o -name "*.js" -print</code></pre>
+<p><code>-prune</code> means "don't go in there", <code>-o</code> means "or". Don't forget <code>-print</code>, or the skipped folder itself is in the list.</p>
+<h2 id="or">Look for two endings</h2>
+<pre class="post-code"><code>find . \( -name "*.jpg" -o -name "*.png" \) -print</code></pre>
+<p>The brackets matter as soon as something follows. Without them, <code>-print</code>, <code>-exec</code> or <code>-delete</code> only counts for the last name. In our test, the files of the first name were missing from the list.</p>
+<h2 id="delete">Delete what find finds</h2>
+<p>Run the command without <code>-delete</code> first and read the list. Then add it at the very end:</p>
+<pre class="post-code"><code>find . -type f -name "*.tmp" -delete</code></pre>
+<p><strong>The place decides.</strong> <code>find</code> works from left to right. We ran <code>find . -delete -name "*.log"</code> in a test folder, and afterwards it was empty. There is no trash to get anything back from.</p>
+<h2 id="exec">Do something with each file</h2>
+<pre class="post-code"><code>find . -name "*.jpg" -exec ls -l {} +</code></pre>
+<p><code>{}</code> stands for the files. With <code>+</code> at the end, all of them go to one command, with <code>\;</code> each file gets its own. The often seen <code>find … | xargs ls</code> breaks on names with spaces: <code>a b.jpg</code> became two files that don't exist.</p>
+<h2 id="nothing">find shows nothing</h2>
+<ul><li><strong>Capital letters.</strong> <code>-name</code> takes them seriously. Use <code>-iname</code>.</li><li><strong>Only a part of the name.</strong> <code>-name report</code> doesn't find <code>report.pdf</code>. Write <code>"*report*"</code>.</li><li><strong>The folder is a link.</strong> <code>find</code> doesn't follow it. Put a slash after it. On a Mac, <code>find /etc -name hosts</code> finds nothing, and <code>find /etc/ -name hosts</code> does.</li></ul>
+<h2 id="faq">Questions</h2>
+<h3>How do I find a file by name in Linux?</h3>
+<p>Run find . -iname "*report*". The dot means the folder you are in, and the stars allow other text before and after the name.</p>
+<h3>How do I search the whole computer?</h3>
+<p>Use a slash as the folder: sudo find / -iname "*report*". It can take minutes. locate is faster, but you have to install it, and it does not know files that are newer than its last update.</p>
+<h3>How do I find large files?</h3>
+<p>Run find . -type f -size +100M. To see the biggest first, add -exec du -h {} + | sort -hr | head.</p>
+<h3>How do I find a text in files?</h3>
+<p>Run grep -rl "the text" . to get the names of all files that contain it. Leave out the l to see the lines too.</p>
+<h3>Why does find print "Permission denied"?</h3>
+<p>You may not read some of the folders. Put sudo in front, or hide the messages with 2&gt;/dev/null at the end.</p>
+<p>Tested with GNU find 4.9.0 on Ubuntu 24.04 and the find of macOS 26 on 29 December 2026. Source: the <a href="https://man7.org/linux/man-pages/man1/find.1.html">find manual</a>.</p>
+<h2 id="related">Related posts</h2>
+<ul><li><a href="linux-commands.html">Linux commands cheat sheet, filled in with your names</a></li><li><a href="bash-for-loop.html">Bash for loop: ranges, arrays and files, with a preview</a></li><li><a href="rsync-command.html">rsync: what your command does, before you run it</a></li><li><a href="netstat-command.html">The netstat command: read the output, find who uses a port</a></li></ul>
+    <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
+  <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
+</footer>
+<script src="find-file.js" defer></script>
+</body>
+</html>
