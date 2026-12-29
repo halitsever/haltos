@@ -15,6 +15,7 @@ Install on a fresh Ubuntu 25.04 or newer server, as root: `curl -fsSL https://ra
 ## Optional
 
 - [Blog](https://projects.halit.org/haltos/blog/): all posts
+- [Exit codes: what 1, 137, 139 and -1073741819 mean](https://projects.halit.org/haltos/blog/exit-codes.html): Paste an exit code and see what stopped the program and what to do next. For Linux, Docker, Mac and Windows, with the codes Minecraft shows after a crash.
 - [Linux commands cheat sheet, filled in with your names](https://projects.halit.org/haltos/blog/linux-commands.html): 82 Linux commands by task. Type your file, folder and server once and copy each command ready to run. Search the list, or print it and save it as a PDF.
 - [Crontab: read a line, see its next runs, fix the job](https://projects.halit.org/haltos/blog/crontab.html): Paste a crontab line to see when it runs next and what keeps it from working. With the format, crontab -e and -l, and lines for every 5 minutes or every hour.
 - [The netstat command: read the output, find who uses a port](https://projects.halit.org/haltos/blog/netstat-command.html): Paste the output of netstat, ss or lsof and see which ports are open, who can reach them and which program it is. Commands for Windows, Linux and Mac.
