@@ -340,7 +340,9 @@ img { max-width: 100%; height: auto; display: block; }
 .ct-notes { margin: 16px 0; }
 #rsync textarea, #rsync pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 #rsync textarea, #rsync .post-code { margin-bottom: 12px; }
-#rsync td code { word-break: break-all; }
+#rsync table { table-layout: fixed; }
+#rsync td:first-child { width: 42%; }
+#rsync td code { overflow-wrap: anywhere; }
 .cron-table td:last-child code { white-space: nowrap; }
 .fi-out { margin-top: 18px; }
 .fi-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 500; color: var(--ink); }
