@@ -33,7 +33,7 @@ The install itself is tested only by hand, on a fresh Ubuntu 25.04+ server, foll
 - Commit subjects use conventional-commit style, in English, with no body or trailer.
 - Work on a branch and open a PR. The owner merges.
 - Don't add emoji to new text. Code comments are short, one line where possible, and explain why.
-- The README follows the owner's template. Leave every image from `halitsever-api.vercel.app` byte-for-byte as it is. Only the `title=` value of `api/repo-title` and the issue wrapper link may be corrected.
+- The README follows the owner's template. Leave every image from `halitsever-api.vercel.app` byte-for-byte as it is. Only the issue wrapper link may be corrected. `assets/readme-banner.webp` replaces the template's icon and `api/repo-title` image, so don't add them back.
 - The owner bumps `VERSION`, updates `CHANGELOG.md` and tags releases with `tools/release.sh` (see `docs/releasing.md`).
 
 ## Site

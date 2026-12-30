@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src="branding/haltos-logo-tile.svg" alt="HaltOS logo" height="80" width="80"/>
-<br/>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=HaltOS">
+<img src="assets/readme-banner.webp" width="100%" alt="HaltOS: monochrome KDE Plasma theme and desktop for an Ubuntu VPS"/>
 
 <p align="center">
 A monochrome KDE Plasma desktop for your Ubuntu VPS: a terminal-flavoured theme and OS identity layer that sits on top of claude-code-vps, reached over RDP.<br>
