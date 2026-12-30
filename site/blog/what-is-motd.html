@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What Is MOTD? A Custom SSH Login Banner on Ubuntu</title>
-<meta name="description" content="What MOTD means on a Linux server, how Ubuntu builds it from /etc/update-motd.d at SSH login, how to turn off its ads and notices, and a custom banner script.">
+<title>MOTD Generator for Linux and Minecraft, and What MOTD Is</title>
+<meta name="description" content="What MOTD means, plus a generator: build an SSH login banner for Ubuntu or Debian, or a colored motd line for a Minecraft server, and see it before you copy.">
 <link rel="canonical" href="https://projects.halit.org/haltos/blog/what-is-motd.html">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HaltOS">
-<meta property="og:title" content="What Is MOTD? A Custom SSH Login Banner on Ubuntu">
-<meta property="og:description" content="What MOTD means on a Linux server, how Ubuntu builds it from /etc/update-motd.d at SSH login, how to turn off its ads and notices, and a custom banner script.">
+<meta property="og:title" content="MOTD Generator for Linux and Minecraft, and What MOTD Is">
+<meta property="og:description" content="What MOTD means, plus a generator: build an SSH login banner for Ubuntu or Debian, or a colored motd line for a Minecraft server, and see it before you copy.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/what-is-motd.html">
 <meta property="og:image" content="https://projects.halit.org/haltos/og.png">
 <meta property="og:image:width" content="1200">
@@ -29,13 +29,13 @@
   "@graph": [
     {
       "@type": "BlogPosting",
-      "headline": "MOTD on Linux servers, and how to write your own",
-      "description": "What MOTD means on a Linux server, how Ubuntu builds it from /etc/update-motd.d at SSH login, how to turn off its ads and notices, and a custom banner script.",
+      "headline": "What MOTD means, and how to make your own",
+      "description": "What MOTD means, plus a generator: build an SSH login banner for Ubuntu or Debian, or a colored motd line for a Minecraft server, and see it before you copy.",
       "image": "https://projects.halit.org/haltos/og.png",
       "datePublished": "2026-11-28",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-30",
       "inLanguage": "en",
-      "keywords": "what is motd",
+      "keywords": "motd generator",
       "author": {
         "@type": "Person",
         "name": "Halit Sever",
@@ -66,7 +66,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "MOTD on Linux servers, and how to write your own",
+          "name": "What MOTD means, and how to make your own",
           "item": "https://projects.halit.org/haltos/blog/what-is-motd.html"
         }
       ]
@@ -74,30 +74,11 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What does MOTD mean?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Message of the day. On Linux it is the text shown after a login, traditionally the contents of /etc/motd. Game servers such as Minecraft use the same name for the line shown in the server list, which is unrelated."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where is the MOTD on Ubuntu?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ubuntu builds it at login from the executable scripts in /etc/update-motd.d, run in name order. The static /etc/motd file is shown too if it exists."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I disable the Ubuntu MOTD news?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Set ENABLED=0 in /etc/default/motd-news, or remove the execute bit from /etc/update-motd.d/50-motd-news with chmod -x."
-          }
-        }
+        {"@type": "Question", "name": "What does MOTD mean?", "acceptedAnswer": {"@type": "Answer", "text": "Message of the day. On Linux it is the text you see after you log in. On a Minecraft server it is the text under the server's name in the server list."}},
+        {"@type": "Question", "name": "Where is the MOTD on Ubuntu?", "acceptedAnswer": {"@type": "Answer", "text": "Ubuntu builds it at login from the scripts in /etc/update-motd.d, in name order. If /etc/motd exists, its text is shown too."}},
+        {"@type": "Question", "name": "How do I change the MOTD on Linux?", "acceptedAnswer": {"@type": "Answer", "text": "For fixed text, edit /etc/motd. For live figures such as load or disk space, put an executable script in /etc/update-motd.d on Ubuntu or Debian."}},
+        {"@type": "Question", "name": "How do I disable the Ubuntu MOTD news?", "acceptedAnswer": {"@type": "Answer", "text": "Set ENABLED=0 in /etc/default/motd-news, or run sudo chmod -x /etc/update-motd.d/50-motd-news."}},
+        {"@type": "Question", "name": "How do I add color to a Minecraft MOTD?", "acceptedAnswer": {"@type": "Answer", "text": "Put a section sign and a code before the text, for example §a for green. In server.properties, write the sign as \\u00A7. Then restart the server."}}
       ]
     }
   ]
@@ -122,10 +103,36 @@
 
 <main id="main" class="post">
   <article>
-    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
-    <h1>MOTD on Linux servers, and how to write your own</h1>
-<p class="post-lede">MOTD stands for message of the day: the text a server prints right after you log in over SSH. On Ubuntu it is built fresh at each login from a folder of small scripts, which is why it shows system load one minute and an Ubuntu Pro notice the next. This post explains how that works and how HaltOS replaces it with one script.</p>
-<h2 id="static-and-dynamic-motd">Static and dynamic MOTD</h2>
+    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-30">30 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>What MOTD means, and how to make your own</h1>
+<p class="post-lede">MOTD stands for message of the day. On a Linux server it is the text you see after you log in. On a Minecraft server it is the text under the name in the server list. Make either one here: <a href="#linux-generator">Linux</a> or <a href="#minecraft-generator">Minecraft</a>.</p>
+<h2 id="linux-generator">Linux MOTD generator</h2>
+<p>For Ubuntu and Debian. It makes a small script that runs at every login, so the figures are always current.</p>
+<div class="ff ct" id="motd-linux" hidden>
+<label class="ct-label" for="ml-text">Message</label><textarea id="ml-text" rows="4" data-text spellcheck="false">Welcome to web-01
+Ask Anna before you restart anything.</textarea>
+<label class="ct-label" for="ml-color" style="margin-top:16px">Color of the message</label><select class="ct-input ct-short" id="ml-color" data-color><option value="green">Green</option><option value="cyan">Cyan</option><option value="yellow">Yellow</option><option value="red">Red</option><option value="white">White</option><option value="none">No color</option></select>
+<fieldset style="margin:0"><legend>Also show</legend><div class="motd-checks"><label><input type="checkbox" value="system" data-fact checked> System</label><label><input type="checkbox" value="uptime" data-fact checked> Uptime</label><label><input type="checkbox" value="load" data-fact> Load</label><label><input type="checkbox" value="memory" data-fact checked> Memory</label><label><input type="checkbox" value="disk" data-fact checked> Disk</label><label><input type="checkbox" value="address" data-fact> IP address</label></div></fieldset>
+<div class="motd-checks"><label><input type="checkbox" data-quiet> Hide Ubuntu's welcome, help links and news</label></div>
+<div data-out aria-live="polite"></div>
+</div>
+<p>See the result without logging in again:</p>
+<pre class="post-code"><code>sudo run-parts /etc/update-motd.d/</code></pre>
+<p>To remove it, delete the file:</p>
+<pre class="post-code"><code>sudo rm /etc/update-motd.d/01-custom</code></pre>
+<p>If you hid Ubuntu's parts, bring them back with <code>sudo chmod +x</code> and the same three files. We ran the script as root in an Ubuntu 24.04 container.</p>
+<h2 id="minecraft-generator">Minecraft MOTD generator</h2>
+<p>For the Java Edition. Type your text, put the cursor before a word and press a color.</p>
+<div class="ff ct" id="motd-minecraft" hidden>
+<label class="ct-label" for="mm-text">Text, up to two lines</label><textarea id="mm-text" rows="2" data-text spellcheck="false">&amp;a&amp;lMy Server &amp;7| &amp;eSurvival
+&amp;bNew map this week!</textarea>
+<div class="ct-examples motd-colors" data-colors style="margin:14px 0 8px"></div>
+<div class="ct-examples"><button type="button" data-code="l">Bold</button><button type="button" data-code="o">Italic</button><button type="button" data-code="n">Underline</button><button type="button" data-code="m">Strike</button><button type="button" data-code="r">Reset</button></div>
+<div data-out aria-live="polite"></div>
+</div>
+<ol><li>Open <code>server.properties</code> in the server's folder.</li><li>Replace the line that starts with <code>motd=</code>.</li><li>Restart the server.</li></ol>
+<p>Pick the color first and bold or italic after it, because a color switches the style off. The colors come from the <a href="https://minecraft.wiki/w/Formatting_codes">Minecraft Wiki</a>. The wiki also warns that the server list may show a communication error if the MOTD is <a href="https://minecraft.wiki/w/Server.properties">over 59 characters</a>, so keep it short. The preview uses another font than the game, and we did not try the line on a running server.</p>
+<h2 id="static-and-dynamic-motd">How the Linux MOTD works</h2>
 <p>The classic MOTD is a text file, <code>/etc/motd</code>, printed after login. Edit it and every user sees the new text. It is static: it says the same thing until someone edits it again.</p>
 <p>Ubuntu adds a dynamic part. At each login, PAM's <code>pam_motd</code> module runs every executable script in <code>/etc/update-motd.d/</code> in name order, and prints what they output. That is where the "Welcome to Ubuntu" header, the system load table and the update counts come from.</p>
 <h2 id="what-is-in-etc-update-motd-d">What is in /etc/update-motd.d</h2>
@@ -173,15 +180,17 @@ printf '\n  %s\n' "$PRETTY_NAME"
 printf '  load   %s\n' "$(cut -d' ' -f1-3 /proc/loadavg)"
 printf '  disk   %s\n\n' "$(df -h / | awk 'NR==2 {print $3 " / " $2}')"</code></pre>
 <p>Save it as <code>/etc/update-motd.d/01-custom</code>, <code>sudo chmod +x</code> it, and log in again over SSH. Keep it fast: every second it spends is a second added to every login. Anything that needs the network belongs in a <a href="systemd-timer.html">systemd timer</a>, as above, not in the MOTD script.</p>
-<h2 id="motd-in-games">MOTD in games</h2>
-<p>Search for MOTD and you will also find Minecraft and other game servers. There it means the short message shown in the server list. Same name, unrelated feature.</p>
 <h2 id="faq">Questions</h2>
 <h3>What does MOTD mean?</h3>
-<p>Message of the day. On Linux it is the text shown after a login, traditionally the contents of /etc/motd. Game servers such as Minecraft use the same name for the line shown in the server list, which is unrelated.</p>
+<p>Message of the day. On Linux it is the text you see after you log in. On a Minecraft server it is the text under the server's name in the server list.</p>
 <h3>Where is the MOTD on Ubuntu?</h3>
-<p>Ubuntu builds it at login from the executable scripts in /etc/update-motd.d, run in name order. The static /etc/motd file is shown too if it exists.</p>
+<p>Ubuntu builds it at login from the scripts in /etc/update-motd.d, in name order. If /etc/motd exists, its text is shown too.</p>
+<h3>How do I change the MOTD on Linux?</h3>
+<p>For fixed text, edit /etc/motd. For live figures such as load or disk space, put an executable script in /etc/update-motd.d on Ubuntu or Debian.</p>
 <h3>How do I disable the Ubuntu MOTD news?</h3>
-<p>Set ENABLED=0 in /etc/default/motd-news, or remove the execute bit from /etc/update-motd.d/50-motd-news with chmod -x.</p>
+<p>Set ENABLED=0 in /etc/default/motd-news, or run sudo chmod -x /etc/update-motd.d/50-motd-news.</p>
+<h3>How do I add color to a Minecraft MOTD?</h3>
+<p>Put a section sign and a code before the text, for example §a for green. In server.properties, write the sign as \u00A7. Then restart the server.</p>
 <h2 id="related">Related posts</h2>
 <ul><li><a href="install-fastfetch-ubuntu.html">How to install fastfetch on Ubuntu 24.04 and other releases</a></li><li><a href="fastfetch-config.html">fastfetch config: build your own with a live preview</a></li><li><a href="plymouth-themes.html">Changing the Plymouth boot splash on Ubuntu and Debian</a></li><li><a href="bash-vs-sh.html">sh is not bash on Ubuntu: what breaks and how to tell</a></li><li><a href="systemd-timer.html">How to create a systemd timer, with a cron converter</a></li></ul>
     <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
@@ -192,5 +201,6 @@ printf '  disk   %s\n\n' "$(df -h / | awk 'NR==2 {print $3 " / " $2}')"</code></
   <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
   <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
 </footer>
+<script src="motd.js" defer></script>
 </body>
 </html>
