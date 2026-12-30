@@ -424,3 +424,7 @@ code, .ct-input, .ff textarea { font-variant-ligatures: none; }
 #find summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 #find .post-code { margin-bottom: 12px; }
 #find .post-code code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.motd-screen { margin: 0 0 18px; padding: 16px; border: 1px solid var(--rule); border-radius: 8px; background: #17171a; color: var(--soft); font: 14px/1.5 var(--mono); overflow-x: auto; }
+.motd-colors button { width: 40px; padding: 0; }
+.motd-checks { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 14px; }
+.motd-checks label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 15px; color: var(--soft); cursor: pointer; }
