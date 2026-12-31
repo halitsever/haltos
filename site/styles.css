@@ -428,3 +428,8 @@ code, .ct-input, .ff textarea { font-variant-ligatures: none; }
 .motd-colors button { width: 40px; padding: 0; }
 .motd-checks { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 14px; }
 .motd-checks label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 15px; color: var(--soft); cursor: pointer; }
+#bashisms textarea { resize: vertical; font-size: 14px; line-height: 1.6; }
+.post .sh-list { margin: 14px 0 0; padding: 0; list-style: none; }
+.post .sh-list li { margin: 0; padding: 14px 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.sh-list span { display: block; margin-bottom: 4px; font-size: 14px; color: var(--muted); }
+.post .sh-list p { margin: 6px 0 0; font-size: 15px; }
