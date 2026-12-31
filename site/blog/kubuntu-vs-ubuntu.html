@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kubuntu vs Ubuntu: Same Base, Different Desktop</title>
-<meta name="description" content="Kubuntu vs Ubuntu: the same archive with KDE Plasma instead of GNOME. Plasma versions per release, kubuntu-desktop vs kde-plasma-desktop, and servers.">
+<title>Kubuntu vs Ubuntu 26.04: Which Apps Each One Installs</title>
+<meta name="description" content="Kubuntu vs Ubuntu 26.04 from the real package lists: look up any program, then compare download size, support years and what adding Plasma to Ubuntu costs.">
 <link rel="canonical" href="https://projects.halit.org/haltos/blog/kubuntu-vs-ubuntu.html">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HaltOS">
-<meta property="og:title" content="Kubuntu vs Ubuntu: Same Base, Different Desktop">
-<meta property="og:description" content="Kubuntu vs Ubuntu: the same archive with KDE Plasma instead of GNOME. Plasma versions per release, kubuntu-desktop vs kde-plasma-desktop, and servers.">
+<meta property="og:title" content="Kubuntu vs Ubuntu 26.04: Which Apps Each One Installs">
+<meta property="og:description" content="Kubuntu vs Ubuntu 26.04 from the real package lists: look up any program, then compare download size, support years and what adding Plasma to Ubuntu costs.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/kubuntu-vs-ubuntu.html">
 <meta property="og:image" content="https://projects.halit.org/haltos/assets/screens/desktop.png">
 <meta property="og:image:width" content="1800">
@@ -29,11 +29,11 @@
   "@graph": [
     {
       "@type": "BlogPosting",
-      "headline": "What actually differs between Kubuntu and Ubuntu",
-      "description": "Kubuntu vs Ubuntu: the same archive with KDE Plasma instead of GNOME. Plasma versions per release, kubuntu-desktop vs kde-plasma-desktop, and servers.",
+      "headline": "Kubuntu vs Ubuntu: what is really different",
+      "description": "Kubuntu vs Ubuntu 26.04 from the real package lists: look up any program, then compare download size, support years and what adding Plasma to Ubuntu costs.",
       "image": "https://projects.halit.org/haltos/assets/screens/desktop.png",
       "datePublished": "2026-11-28",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-31",
       "inLanguage": "en",
       "keywords": "kubuntu vs ubuntu",
       "author": {
@@ -66,7 +66,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "What actually differs between Kubuntu and Ubuntu",
+          "name": "Kubuntu vs Ubuntu: what is really different",
           "item": "https://projects.halit.org/haltos/blog/kubuntu-vs-ubuntu.html"
         }
       ]
@@ -79,7 +79,7 @@
           "name": "Is Kubuntu the same as Ubuntu?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is Ubuntu with a different default desktop. Ubuntu's flavours page says Kubuntu unites Ubuntu with KDE and the Plasma desktop, and that flavours are backed by the full Ubuntu archive for packages and updates."
+            "text": "Underneath, yes. Kubuntu 26.04 and Ubuntu 26.04 share 1,266 packages in the same versions, including the kernel. The desktop and the preinstalled programs differ, and Kubuntu LTS releases are supported for three years instead of five."
           }
         },
         {
@@ -87,7 +87,15 @@
           "name": "Can I install KDE Plasma on Ubuntu instead of Kubuntu?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. kubuntu-desktop installs the full Kubuntu set, and kde-plasma-desktop installs Plasma with a minimal set of applications. Both come from the normal Ubuntu archive."
+            "text": "Yes. sudo apt install kde-plasma-desktop adds Plasma with a few programs, about 1.6 GB. sudo apt install kubuntu-desktop adds all of Kubuntu, about 2.7 GB. You choose the desktop when you log in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Ubuntu software work on Kubuntu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Both use the same archive, so apt, snap and .deb files work the same way. A program made for GNOME also runs in Plasma, it only looks a little different."
           }
         },
         {
@@ -95,7 +103,7 @@
           "name": "Which Ubuntu release has Plasma 6?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In the containers checked on 28 November 2026, Ubuntu 24.04 offered plasma-workspace 5.27.12 and Ubuntu 26.04 offered 6.6.7. HaltOS requires Plasma 6 and stops on 24.04."
+            "text": "Ubuntu 26.04 has Plasma 6.6 and 26.10 has 6.7. Ubuntu 24.04 has Plasma 5.27."
           }
         }
       ]
@@ -122,50 +130,65 @@
 
 <main id="main" class="post">
   <article>
-    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
-    <h1>What actually differs between Kubuntu and Ubuntu</h1>
-    <figure class="post-figure"><img src="../assets/screens/desktop.png" width="1800" height="1130" alt="The HaltOS Plasma desktop as it looks over RDP: an ASCII HALTOS wallpaper and a floating top panel"><figcaption>The HaltOS Plasma desktop as it looks over RDP: an ASCII HALTOS wallpaper and a floating top panel</figcaption></figure>
-<p class="post-lede">Kubuntu and Ubuntu install the same packages from the same archive. What differs is the desktop that comes preinstalled, and the applications and settings around it. This post lays out the differences with package data from Ubuntu 24.04 and 26.04 containers, and explains why HaltOS starts from Ubuntu Server rather than either desktop image.</p>
-<h2 id="the-short-version">The short version</h2>
-<div class="post-table"><table><thead><tr><th></th><th>Ubuntu Desktop</th><th>Kubuntu</th></tr></thead><tbody><tr><td>Desktop</td><td>GNOME</td><td>KDE Plasma</td></tr><tr><td>Toolkit of the core apps</td><td>GTK</td><td>Qt</td></tr><tr><td>Login screen</td><td>GDM</td><td>SDDM</td></tr><tr><td>Package archive</td><td>Ubuntu</td><td>Ubuntu, the same one</td></tr><tr><td>Made by</td><td>Canonical</td><td>Ubuntu community members</td></tr></tbody></table></div>
-<p>Ubuntu's <a href="https://ubuntu.com/desktop/flavors">flavours page</a> describes flavours as each having their own choice of default applications and settings, owned and developed by members of the community and backed by the full Ubuntu archive. For Kubuntu it says: Kubuntu unites Ubuntu with KDE and the Plasma desktop.</p>
-<p>So a package you install on one installs the same way on the other. Kernel, apt, snaps and security updates come from the same place.</p>
+    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-31">31 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>Kubuntu vs Ubuntu: what is really different</h1>
+<p class="post-lede">Kubuntu is Ubuntu with KDE Plasma instead of GNOME. Both use the same kernel and the same package archive, so any program you can install on one installs on the other. What differs is the desktop, the programs that are there on day one, and how long an LTS release is supported: five years for Ubuntu, three for Kubuntu.</p>
+<div class="post-table"><table><thead><tr><th>26.04 LTS</th><th>Ubuntu</th><th>Kubuntu</th></tr></thead><tbody><tr><td>Desktop</td><td>GNOME 50</td><td>KDE Plasma 6.6</td></tr><tr><td>Looks like</td><td>Dock on the left, full-screen app overview</td><td>Taskbar and start menu at the bottom</td></tr><tr><td>Download</td><td>6.5 GB</td><td>5.1 GB</td></tr><tr><td>Updates</td><td>5 years</td><td>3 years, until April 2029</td></tr><tr><td>Made by</td><td>Canonical</td><td>Volunteers, with Ubuntu's archive</td></tr><tr><td>Files, terminal</td><td>Files, Ptyxis</td><td>Dolphin, Konsole</td></tr><tr><td>Text, PDF</td><td>Text Editor, Papers</td><td>Kate, Okular</td></tr><tr><td>Video, music</td><td>Showtime, Rhythmbox</td><td>Haruna, Elisa</td></tr><tr><td>Same in both</td><td>Firefox, Thunderbird, LibreOffice</td><td>Firefox, Thunderbird, LibreOffice</td></tr></tbody></table></div>
+<h2 id="which-to-choose">Which to choose</h2>
+<ul><li><strong>You come from Windows, or like to change how things look:</strong> Kubuntu. Panels, shortcuts and window rules are all in System Settings.</li><li><strong>You want the longest support, or a work machine that others look after:</strong> Ubuntu.</li><li><strong>You already have Ubuntu and are curious:</strong> <a href="#kubuntu-on-top-of-ubuntu">add Plasma next to GNOME</a> before you reinstall anything.</li><li><strong>A server:</strong> <a href="#on-a-server">neither one</a>.</li></ul>
+<p>Speed is not on this list. Memory use depends on what starts with the desktop and on your graphics card, and it was not measured here.</p>
+<h2 id="look-up-a-program">Is it already installed?</h2>
+<p>Each Ubuntu image comes with a list of everything in it. Type a program to see which of the four 26.04.1 images has it.</p>
+<div class="ff ct" id="flavours" hidden>
+<label class="ct-label" for="fl-name">Program or package</label><input class="ct-input" id="fl-name" value="curl" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="ct-examples" aria-label="Examples"><button type="button" data-pick="curl">curl</button><button type="button" data-pick="git">git</button><button type="button" data-pick="kdeconnect">kdeconnect</button><button type="button" data-pick="vlc">vlc</button><button type="button" data-pick="gparted">gparted</button><button type="button" data-pick="thunderbird">thunderbird</button></div>
+<div data-out aria-live="polite"></div>
+</div>
+<noscript><p>The lookup needs JavaScript. The lists themselves are the <code>.manifest</code> files on <a href="https://releases.ubuntu.com/26.04/">releases.ubuntu.com</a> and <a href="https://cdimage.ubuntu.com/kubuntu/releases/26.04/release/">cdimage.ubuntu.com</a>.</p></noscript>
+<p>Some differences are easy to miss. Kubuntu 26.04 comes with <code>curl</code>, <code>git</code>, <code>vim</code> and <code>ffmpeg</code>. Ubuntu Desktop has none of the four, so the first <code>curl</code> command you paste from a guide fails until you install it.</p>
+<p>The lists describe the live system you boot from the USB stick. That includes the installer, which is gone after the installation.</p>
+<h2 id="the-same-packages">The same packages, in the same versions</h2>
+<p>The Ubuntu image has 1,814 packages and the Kubuntu image has 2,283. They share 1,266, and every one of those has the same version in both, the kernel (7.0.0-30) included. Kubuntu has 1,017 that Ubuntu lacks, mostly Plasma and KDE programs. Ubuntu has 548 that Kubuntu lacks.</p>
+<p>Unpacked, the packages take about 5.8 GB in Ubuntu and 6.2 GB in Kubuntu. Ubuntu is still the larger download, and it comes with more snaps: 15 against 10. The snaps are not counted in those two sizes.</p>
 <h2 id="support-periods">Support periods</h2>
-<p>Ubuntu's <a href="https://ubuntu.com/about/release-cycle">release cycle page</a> says LTS releases receive five years of standard security maintenance, and that the release cycle for flavours may differ. It sends you to each flavour's own site for its support policy. Check Kubuntu's before you pick an LTS for a long-lived machine.</p>
+<div class="post-table"><table><thead><tr><th>Release</th><th>Ubuntu</th><th>Kubuntu</th></tr></thead><tbody><tr><td>26.10</td><td>until July 2027</td><td>until July 2027</td></tr><tr><td>26.04 LTS</td><td>5 years</td><td>until April 2029</td></tr><tr><td>24.04 LTS</td><td>5 years</td><td>until April 2027</td></tr></tbody></table></div>
+<p>The dates are from the <a href="https://kubuntu.org/download/">Kubuntu download page</a>, the five years from <a href="https://ubuntu.com/about/release-cycle">Ubuntu's release cycle page</a>. If you are on Kubuntu 24.04, plan the upgrade now. <a href="check-ubuntu-version.html">Check your version</a> if you are not sure.</p>
+<h2 id="kubuntu-on-top-of-ubuntu">Add Kubuntu to an Ubuntu you already have</h2>
+<p>Two packages do it. The extra space is what <code>apt</code> reports for Ubuntu 26.04 with the standard desktop already there:</p>
+<div class="post-table"><table><thead><tr><th>Package</th><th>You get</th><th>Extra space</th></tr></thead><tbody><tr><td><code>kubuntu-desktop</code></td><td>All of Kubuntu</td><td>2.7 GB</td></tr><tr><td><code>kde-plasma-desktop</code></td><td>Plasma and a few programs</td><td>1.6 GB</td></tr></tbody></table></div>
+<pre class="post-code"><code>sudo apt install kde-plasma-desktop</code></pre>
+<p>During the installation you may be asked for a login screen, <code>gdm3</code> or <code>sddm</code>. Both can start both desktops. Log out, choose <strong>Plasma</strong> in the session menu and log in. GNOME stays where it was.</p>
+<p>The menus then show the programs of both desktops, two file managers and two settings apps among them. If you know you want Plasma, a fresh Kubuntu is tidier.</p>
 <h2 id="plasma-versions-per-release">Plasma versions per release</h2>
-<p>Which Plasma you get depends on the release. From <code>apt-cache policy plasma-workspace</code> in official containers on 28 November 2026:</p>
-<div class="post-table"><table><thead><tr><th>Release</th><th>plasma-workspace</th></tr></thead><tbody><tr><td>Ubuntu 24.04.5 LTS</td><td>5.27.12 (Plasma 5)</td></tr><tr><td>Ubuntu 26.04.1 LTS</td><td>6.6.7 (Plasma 6)</td></tr></tbody></table></div>
-<p>Those packages are the same whether you start from Kubuntu or from Ubuntu.</p>
-<h2 id="kubuntu-on-top-of-ubuntu">Kubuntu on top of Ubuntu</h2>
-<p>Because the archive is shared, you can turn an Ubuntu install into Kubuntu, or add Plasma beside GNOME. Two metapackages matter:</p>
-<div class="post-table"><table><thead><tr><th>Package</th><th>apt description</th><th>Direct dependencies on 26.04</th></tr></thead><tbody><tr><td><code>kubuntu-desktop</code></td><td>Kubuntu Plasma Desktop/Netbook system</td><td>80 Depends, 166 Recommends</td></tr><tr><td><code>kde-plasma-desktop</code></td><td>KDE Plasma Desktop and minimal set of applications</td><td>7 Depends, 6 Recommends</td></tr></tbody></table></div>
-<pre class="post-code"><code>sudo apt install kubuntu-desktop      # the whole Kubuntu set
-sudo apt install kde-plasma-desktop   # Plasma with a few apps</code></pre>
-<p>Installing either next to GNOME adds a Plasma session you can pick at login, next to the GNOME one.</p>
+<div class="post-table"><table><thead><tr><th>Release</th><th>Plasma</th></tr></thead><tbody><tr><td>24.04 LTS</td><td>5.27</td></tr><tr><td>26.04 LTS</td><td>6.6</td></tr><tr><td>26.10</td><td>6.7</td></tr></tbody></table></div>
+<p>These are the same whether you start from Kubuntu or from Ubuntu. Kubuntu 26.04 starts Plasma on Wayland, and its image has no X11 session. If a program needs one, install <code>plasma-session-x11</code> and choose it at login.</p>
 <h2 id="on-a-server">On a server</h2>
+<figure class="post-figure"><img src="../assets/screens/desktop.png" width="1800" height="1130" alt="The HaltOS Plasma desktop as it looks over RDP: an ASCII HALTOS wallpaper and a floating top panel"><figcaption>The HaltOS Plasma desktop as it looks over RDP: an ASCII HALTOS wallpaper and a floating top panel</figcaption></figure>
 <p>Neither desktop image fits a VPS that has no screen. <a href="https://projects.halit.org/claude-code-vps/">claude-code-vps</a>, which HaltOS builds on, starts from Ubuntu Server and installs the minimal metapackage plus what a remote desktop needs: <code>kde-plasma-desktop</code>, <code>plasma-session-x11</code>, <code>kwin-x11</code>, Konsole, Dolphin, Kate, fonts including <code>fonts-jetbrains-mono</code>, and <code>breeze-gtk-theme</code>. It then turns the login screen off and boots to the console, because nobody sits in front of a server. You reach the desktop over RDP, as the <a href="kde-plasma-over-rdp-xrdp.html">xrdp post</a> explains.</p>
 <p>HaltOS's <code>bootstrap.sh</code> checks the Plasma version first and stops with a message on releases without Plasma 6:</p>
 <pre class="post-code"><code>plasma=$(apt-cache policy plasma-workspace | awk '/Candidate:/ {sub(/^[0-9]+:/, "", $2); print $2}')
 [ "${plasma%%.*}" -ge 6 ] 2&gt;/dev/null || die "HaltOS needs Plasma 6, ..."</code></pre>
 <p>That is why HaltOS needs Ubuntu 25.04 or newer.</p>
-<h2 id="which-to-choose">Which to choose</h2>
-<ul><li>A laptop or desktop where you want Plasma: Kubuntu. It ships Plasma configured as a whole, with Discover, SDDM and its applications set up together.</li><li>You already run Ubuntu and want to try Plasma: install <code>kde-plasma-desktop</code> and pick the session at login.</li><li>A server: Ubuntu Server, with the minimal Plasma packages only if you need a remote desktop.</li><li>You like GNOME: Ubuntu as it comes.</li></ul>
 <h2 id="faq">Questions</h2>
 <h3>Is Kubuntu the same as Ubuntu?</h3>
-<p>It is Ubuntu with a different default desktop. Ubuntu's flavours page says Kubuntu unites Ubuntu with KDE and the Plasma desktop, and that flavours are backed by the full Ubuntu archive for packages and updates.</p>
+<p>Underneath, yes. Kubuntu 26.04 and Ubuntu 26.04 share 1,266 packages in the same versions, including the kernel. The desktop and the preinstalled programs differ, and Kubuntu LTS releases are supported for three years instead of five.</p>
 <h3>Can I install KDE Plasma on Ubuntu instead of Kubuntu?</h3>
-<p>Yes. kubuntu-desktop installs the full Kubuntu set, and kde-plasma-desktop installs Plasma with a minimal set of applications. Both come from the normal Ubuntu archive.</p>
+<p>Yes. sudo apt install kde-plasma-desktop adds Plasma with a few programs, about 1.6 GB. sudo apt install kubuntu-desktop adds all of Kubuntu, about 2.7 GB. You choose the desktop when you log in.</p>
+<h3>Does Ubuntu software work on Kubuntu?</h3>
+<p>Yes. Both use the same archive, so apt, snap and .deb files work the same way. A program made for GNOME also runs in Plasma, it only looks a little different.</p>
 <h3>Which Ubuntu release has Plasma 6?</h3>
-<p>In the containers checked on 28 November 2026, Ubuntu 24.04 offered plasma-workspace 5.27.12 and Ubuntu 26.04 offered 6.6.7. HaltOS requires Plasma 6 and stops on 24.04.</p>
+<p>Ubuntu 26.04 has Plasma 6.6 and 26.10 has 6.7. Ubuntu 24.04 has Plasma 5.27.</p>
 <h2 id="related">Related posts</h2>
 <ul><li><a href="check-ubuntu-version.html">How to check your Ubuntu version, and if it is still supported</a></li><li><a href="kde-plasma-over-rdp-xrdp.html">Running a KDE Plasma desktop on a headless VPS through xrdp</a></li><li><a href="install-vscode-ubuntu.html">Install VS Code on Ubuntu: apt, .deb or snap?</a></li><li><a href="sddm-themes.html">SDDM themes that work on Plasma 6, and how to install them</a></li></ul>
     <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
   </article>
 </main>
 
+
 <footer class="foot">
   <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
   <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
 </footer>
+<script src="flavours.js" defer></script>
 </body>
 </html>
