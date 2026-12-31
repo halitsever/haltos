@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bash vs sh on Ubuntu: Why Scripts Break in dash</title>
-<meta name="description" content="bash vs sh on Ubuntu: /bin/sh is dash, so bash-only syntax fails under sh. Real dash errors, the common bashisms, shebangs, and finding them with ShellCheck.">
+<title>bash vs sh: Check Your Script, and What Breaks in dash</title>
+<meta name="description" content="bash vs sh: paste a script to see what fails when sh runs it, and what to write instead. With real dash errors, and the same lines tested on Alpine and macOS.">
 <link rel="canonical" href="https://projects.halit.org/haltos/blog/bash-vs-sh.html">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HaltOS">
-<meta property="og:title" content="bash vs sh on Ubuntu: Why Scripts Break in dash">
-<meta property="og:description" content="bash vs sh on Ubuntu: /bin/sh is dash, so bash-only syntax fails under sh. Real dash errors, the common bashisms, shebangs, and finding them with ShellCheck.">
+<meta property="og:title" content="bash vs sh: Check Your Script, and What Breaks in dash">
+<meta property="og:description" content="bash vs sh: paste a script to see what fails when sh runs it, and what to write instead. With real dash errors, and the same lines tested on Alpine and macOS.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/bash-vs-sh.html">
 <meta property="og:image" content="https://projects.halit.org/haltos/og.png">
 <meta property="og:image:width" content="1200">
@@ -29,11 +29,11 @@
   "@graph": [
     {
       "@type": "BlogPosting",
-      "headline": "sh is not bash on Ubuntu: what breaks and how to tell",
-      "description": "bash vs sh on Ubuntu: /bin/sh is dash, so bash-only syntax fails under sh. Real dash errors, the common bashisms, shebangs, and finding them with ShellCheck.",
+      "headline": "bash vs sh: what breaks when sh is not bash",
+      "description": "bash vs sh: paste a script to see what fails when sh runs it, and what to write instead. With real dash errors, and the same lines tested on Alpine and macOS.",
       "image": "https://projects.halit.org/haltos/og.png",
       "datePublished": "2026-11-28",
-      "dateModified": "2026-11-28",
+      "dateModified": "2026-12-31",
       "inLanguage": "en",
       "keywords": "bash vs sh",
       "author": {
@@ -66,7 +66,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "sh is not bash on Ubuntu: what breaks and how to tell",
+          "name": "bash vs sh: what breaks when sh is not bash",
           "item": "https://projects.halit.org/haltos/blog/bash-vs-sh.html"
         }
       ]
@@ -122,9 +122,25 @@
 
 <main id="main" class="post">
   <article>
-    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
-    <h1>sh is not bash on Ubuntu: what breaks and how to tell</h1>
-<p class="post-lede">On Ubuntu, sh and bash are two different programs. A script that works when you type bash script.sh can fail with a syntax error under sh script.sh, because Ubuntu's /bin/sh is dash, a smaller shell that only does what POSIX requires. This post shows the errors dash really prints, and how HaltOS keeps one of its scripts POSIX on purpose.</p>
+    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-31">31 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>bash vs sh: what breaks when sh is not bash</h1>
+<p class="post-lede">sh is the small, standard shell language. bash is a bigger shell that adds arrays, [[ ]], {1..3} and more. On Ubuntu and Debian, sh is a different program called dash, so a script written for bash can fail when it is started with sh. Use bash for your own scripts, and sh when the script has to run on systems without bash.</p>
+<h2 id="check-your-script">Check your script</h2>
+<p>Paste a script to see which lines behave differently in <code>sh</code>, and what to write instead. The check runs in this page and the script is not sent anywhere.</p>
+<div class="ff ct" id="bashisms" hidden>
+<label class="ct-label" for="sh-text">Script</label><textarea id="sh-text" rows="9" spellcheck="false" autocapitalize="off">#!/bin/sh
+name="web-01"
+if [[ $name == web-* ]]; then
+  echo "${name^^}"
+fi
+for i in {1..3}; do
+  echo "try $i" &amp;&gt; /tmp/log
+done
+</textarea>
+<div data-out aria-live="polite" style="margin-top:18px"></div>
+</div>
+<noscript><p>The checker needs JavaScript. The table of common differences is further down.</p></noscript>
+<p>I compared each rule with dash 0.5.12 on Ubuntu 24.04, then ran the checker over 395 <code>sh</code> scripts that Ubuntu, Debian and Git ship. It found bash-only syntax in one of them: <code>xdg-settings</code> 1.1.3 in Debian 12 uses <code>${browser:0:1}</code>, which dash refuses with “Bad substitution”. The checker reads the text and does not run it, so test the script in <code>dash</code> as well.</p>
 <h2 id="what-bin-sh-is-on-ubuntu">What /bin/sh is on Ubuntu</h2>
 <pre class="post-code"><code>$ ls -l /bin/sh
 lrwxrwxrwx 1 root root 4 Feb  2  2026 /bin/sh -&gt; dash</code></pre>
@@ -153,6 +169,13 @@ bashisms.sh: 4: Syntax error: "(" unexpected</code></pre>
 <h2 id="common-bashisms-and-posix-versions">Common bashisms and POSIX versions</h2>
 <div class="post-table"><table><thead><tr><th>bash</th><th>POSIX sh</th></tr></thead><tbody><tr><td><code>[[ $a == b* ]]</code></td><td><code>case $a in b*) ... ;; esac</code></td></tr><tr><td><code>[ "$a" == "$b" ]</code></td><td><code>[ "$a" = "$b" ]</code></td></tr><tr><td>arrays <code>arr=(a b)</code></td><td><code>set -- a b</code> and <code>"$@"</code>, or separate variables</td></tr><tr><td><code>{1..3}</code></td><td><code>seq 1 3</code> or a <code>while</code> loop</td></tr><tr><td><code>$((2**3))</code></td><td><code>$((2*2*2))</code></td></tr><tr><td><code>function f { }</code></td><td><code>f() { }</code></td></tr><tr><td><code>source file</code></td><td><code>. file</code></td></tr><tr><td><code>echo -e</code></td><td><code>printf</code></td></tr><tr><td><code>$'\n'</code></td><td><code>printf '\n'</code></td></tr></tbody></table></div>
 <p>The <a href="https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html">POSIX shell command language</a> is the reference for what sh must support.</p>
+<h2 id="sh-on-alpine-and-macos">sh is a different program on Alpine and macOS</h2>
+<p>I ran the same lines with <code>sh</code> on three systems. A script that passes on a Mac or in an Alpine container can still break on Ubuntu:</p>
+<div class="post-table"><table><thead><tr><th>Line</th><th>Ubuntu</th><th>Alpine</th><th>macOS</th></tr></thead><tbody><tr><td><code>[[ $a == a* ]]</code></td><td>fails</td><td>works</td><td>works</td></tr><tr><td><code>x=(one two)</code></td><td>fails</td><td>fails</td><td>works</td></tr><tr><td><code>{1..3}</code></td><td>stays text</td><td>stays text</td><td>works</td></tr><tr><td><code>${a:1:1}</code></td><td>fails</td><td>works</td><td>works</td></tr><tr><td><code>${a^^}</code></td><td>fails</td><td>fails</td><td>fails</td></tr><tr><td><code>a+=2</code></td><td>fails</td><td>fails</td><td>works</td></tr><tr><td><code>echo -e</code></td><td>prints -e</td><td>works</td><td>prints -e</td></tr></tbody></table></div>
+<p>Ubuntu 24.04 has dash there, Alpine 3.25 has BusyBox, and macOS 26 has bash 3.2 running in its sh mode. Alpine does not install bash unless you ask for it with <code>apk add bash</code>.</p>
+<h2 id="change-sh-to-bash">Change sh to bash</h2>
+<ul><li><strong>One script:</strong> make its first line <code>#!/usr/bin/env bash</code>, then start it with <code>./script.sh</code> or <code>bash script.sh</code>. <code>sh script.sh</code> ignores the first line.</li><li><strong>Your login shell:</strong> <code>chsh -s /bin/bash</code>, then log out and in.</li><li><strong>A Dockerfile:</strong> <code>SHELL ["/bin/bash", "-c"]</code> before the <code>RUN</code> lines that need it.</li></ul>
+<p>Do not point <code>/bin/sh</code> itself at bash. Scripts that belong to the system expect dash there, and the next one you write would hide the same mistake.</p>
 <h2 id="when-to-choose-which">When to choose which</h2>
 <p>Write for bash when the script is yours to run and bash is guaranteed, which it is on Ubuntu. Say so with <code>#!/usr/bin/env bash</code> and use the features freely. HaltOS's <code>install.sh</code> and <code>bootstrap.sh</code> do that, and turn on bash's strict mode near the top (<code>set -euo pipefail</code> and <code>set -Eeuo pipefail</code>).</p>
 <p>Write for POSIX sh when another program starts the script with <code>sh</code>. HaltOS's SSH login banner, <code>system/motd/00-haltos</code>, is that case: Ubuntu's <code>update-motd</code> runs the files in <code>/etc/update-motd.d</code>, so the script starts with <code>#!/bin/sh</code> and sticks to <code>[ ]</code>, <code>$(...)</code>, <code>case</code> and <code>printf</code>. The <a href="what-is-motd.html">MOTD post</a> shows the full script.</p>
@@ -176,5 +199,6 @@ bashisms.sh: 4: Syntax error: "(" unexpected</code></pre>
   <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
   <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
 </footer>
+<script src="bashisms.js" defer></script>
 </body>
 </html>
