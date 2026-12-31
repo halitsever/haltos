@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generate a Kvantum theme from design tokens | HaltOS</title>
-<meta name="description" content="Generate a Kvantum theme from a few design tokens instead of drawing hundreds of SVG elements, so every widget stays consistent and recolours in one place.">
+<title>Kvantum Themes: Make Your Own, Install and Apply Them</title>
+<meta name="description" content="Pick three colours and download a finished Kvantum theme for KDE Plasma 6. Plus the install steps on Ubuntu, Fedora and Arch, and six ready-made theme packs.">
 <link rel="canonical" href="https://projects.halit.org/haltos/blog/kvantum-theme-from-design-tokens.html">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HaltOS">
-<meta property="og:title" content="Generate a Kvantum theme from design tokens">
-<meta property="og:description" content="Generate a Kvantum theme from a few design tokens instead of drawing hundreds of SVG elements, so every widget stays consistent and recolours in one place.">
+<meta property="og:title" content="Kvantum Themes: Make Your Own, Install and Apply Them">
+<meta property="og:description" content="Pick three colours and download a finished Kvantum theme for KDE Plasma 6. Plus the install steps on Ubuntu, Fedora and Arch, and six ready-made theme packs.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/kvantum-theme-from-design-tokens.html">
 <meta property="og:image" content="https://projects.halit.org/haltos/blog/covers/kvantum-theme-from-design-tokens.png">
 <meta property="og:image:width" content="1200">
@@ -26,17 +26,89 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Generate a Kvantum theme from design tokens",
-  "description": "Generate a Kvantum theme from a few design tokens instead of drawing hundreds of SVG elements, so every widget stays consistent and recolours in one place.",
-  "image": "https://projects.halit.org/haltos/blog/covers/kvantum-theme-from-design-tokens.png",
-  "datePublished": "2026-11-16",
-  "author": {
-    "@type": "Person",
-    "name": "Halit Sever",
-    "url": "https://github.com/halitsever"
-  },
-  "mainEntityOfPage": "https://projects.halit.org/haltos/blog/kvantum-theme-from-design-tokens.html"
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Kvantum themes: make one in your colours, then install it",
+      "description": "Pick three colours and download a finished Kvantum theme for KDE Plasma 6. Plus the install steps on Ubuntu, Fedora and Arch, and six ready-made theme packs.",
+      "image": "https://projects.halit.org/haltos/blog/covers/kvantum-theme-from-design-tokens.png",
+      "datePublished": "2026-11-16",
+      "dateModified": "2026-12-31",
+      "inLanguage": "en",
+      "keywords": "kvantum themes",
+      "author": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Halit Sever",
+        "url": "https://halit.org"
+      },
+      "mainEntityOfPage": "https://projects.halit.org/haltos/blog/kvantum-theme-from-design-tokens.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HaltOS",
+          "item": "https://projects.halit.org/haltos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://projects.halit.org/haltos/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kvantum themes: make one in your colours, then install it",
+          "item": "https://projects.halit.org/haltos/blog/kvantum-theme-from-design-tokens.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where do Kvantum themes go?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In ~/.config/Kvantum/THEME/ for one user, or /usr/share/Kvantum/THEME/ for everyone. The folder holds THEME.kvconfig and THEME.svg with the same name. If a theme exists in both places, the one in your home folder wins."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my Kvantum theme not change anything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kvantum only draws an app when it is the active widget style. In System Settings, open Application Style and choose kvantum, then log out and in. GTK apps such as Firefox or GIMP never use Kvantum."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do Kvantum themes work on Plasma 6?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with the Qt 6 build of Kvantum. The package is called qt6-style-kvantum on Ubuntu 26.04 and kvantum on Arch and Fedora."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can one app use a different Kvantum theme?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Run kvantummanager --assign THEME APP with the name of the program file, for example kvantummanager --assign Nord dolphin. kvantummanager --noAssign THEME removes it."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd7e54d3f48841c187d72d9dbb92a6b6"}'></script>
@@ -58,28 +130,95 @@
 
 <main id="main" class="post">
   <article>
-    <p class="post-meta">16 November 2026, Halit Sever</p>
-    <h1>Building a whole Kvantum theme from a handful of design tokens</h1>
-    <figure class="post-cover"><img src="covers/kvantum-theme-from-design-tokens.png" width="1200" height="630" alt=""></figure>
-<p class="post-lede">Kvantum styles every Qt and KDE widget from an SVG file and a config file. A complete theme needs over a thousand SVG elements. HaltOS generates all of them from about a dozen colours taken from shadcn's zinc palette.</p>
-<h2>How Kvantum draws a widget</h2>
-<p>For each widget type, the <code>.kvconfig</code> names an element, say <code>button</code>. Kvantum then looks up nine pieces per state in the SVG: <code>button-normal-topleft</code>, <code>button-normal-top</code>, and so on around the edges, plus <code>button-normal</code> for the middle. It stretches the edges and keeps the corners, so one small drawing fits a button of any size. States are <code>normal</code>, <code>focused</code> (hover), <code>pressed</code>, <code>toggled</code> and <code>disabled</code>.</p>
-<h2>Tokens instead of drawings</h2>
-<p>Instead of drawing those pieces, a script computes them. Each element gets a fill and a border colour per state, picked from tokens:</p>
-<pre class="post-code"><code>button:  normal  (bg, border)   focused (accent, border)
-         pressed (strong, strong) toggled (primary, primary)
-lineedit: normal (none, border) focused (none, ring)</code></pre>
-<p>The script turns each pair into rounded corner paths and edge rectangles at the right coordinates. Change one token and every widget follows.</p>
-<h2>Gotchas worth knowing</h2>
+    <p class="post-meta"><time datetime="2026-11-16">16 November 2026</time>, updated <time datetime="2026-12-31">31 December 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>Kvantum themes: make one in your colours, then install it</h1>
+<p class="post-lede">A Kvantum theme changes how buttons, menus and fields look in Qt and KDE apps. Choose a background, a text colour and an accent here, and download a complete theme with a matching Plasma colour scheme. If you would rather take one off the shelf, six packs are listed below.</p>
+<h2>Make a theme</h2>
+<div class="ff ct" id="kvmaker">
+  <span class="ct-label">Start from</span>
+  <div class="ct-examples"><button type="button" data-preset="Mocha">Catppuccin Mocha</button><button type="button" data-preset="Nord">Nord</button><button type="button" data-preset="Gruvbox">Gruvbox</button><button type="button" data-preset="Dracula">Dracula</button><button type="button" data-preset="Latte">Catppuccin Latte</button><button type="button" data-preset="Mono">HaltOS</button></div>
+  <div class="kvm-fields">
+    <label>Background <input type="color" name="bg" value="#1e1e2e"></label>
+    <label>Text <input type="color" name="fg" value="#cdd6f4"></label>
+    <label>Accent <input type="color" name="accent" value="#cba6f7"></label>
+  </div>
+  <div class="kvm-preview" aria-hidden="true">
+    <div class="kvm-tabs"><span class="on">General</span><span>Fonts</span><span>Colours</span></div>
+    <div class="kvm-cols">
+      <div><p><i class="kvm-check"></i>Show hidden files</p><p><i class="kvm-radio"></i>Open folders in tabs</p><p class="kvm-field">Search</p><p class="kvm-bar"><b></b></p></div>
+      <div class="kvm-menu"><span>Open</span><span class="on">Rename</span><span>Copy</span><span class="off">Paste</span></div>
+    </div>
+    <div class="kvm-buttons"><span>Cancel</span><span class="on">Bold</span><span class="off">Apply</span><a>Learn more</a></div>
+  </div>
+  <p class="ct-error" data-note role="status"></p>
+  <label class="ct-label" for="kvm-name">Theme name</label>
+  <input class="ct-input ct-short" id="kvm-name" name="name" value="MyTheme" autocomplete="off" spellcheck="false" maxlength="40">
+  <button type="button" class="kvm-save" data-save>Download the theme</button>
+  <p>Then run this in a terminal:</p>
+  <pre class="post-code"><code data-code>mkdir -p ~/.config/Kvantum
+tar -xf ~/Downloads/MyTheme.tar -C ~/.config/Kvantum
+kvantummanager --set MyTheme</code></pre>
+</div>
+<p>The file is put together in your browser. The preview is a sketch: Kvantum draws the real widgets, so spacing and details differ. The shapes come from HaltMono, the theme HaltOS uses, and only the colours change.</p>
+<h2>Install Kvantum first</h2>
+<p>Plasma 6 needs the Qt 6 build. <a href="https://github.com/tsujan/Kvantum/blob/master/Kvantum/INSTALL.md">Kvantum's install page</a> gives these commands for Fedora, Arch and openSUSE. On Ubuntu 26.04 the package is in the normal archive.</p>
+<pre class="post-code"><code># Ubuntu and Kubuntu 26.04
+sudo apt install qt6-style-kvantum
+
+# Fedora
+sudo dnf install kvantum
+
+# Arch
+sudo pacman -S kvantum
+
+# openSUSE Tumbleweed
+sudo zypper install kvantum-manager kvantum-qt6</code></pre>
+<p>On Ubuntu, <code>qt-style-kvantum-themes</code> adds the themes that Kvantum's own project ships, such as KvArcDark and KvGnomeDark. Ubuntu 24.04 has no Qt 6 package in its archive. Kvantum's page points to the Papirus PPA for Ubuntu.</p>
+<h2>Apply a theme in KDE Plasma</h2>
+<ol>
+<li>Choose the theme: <code>kvantummanager --set THEME</code>, or open Kvantum Manager and pick it under <strong>Change/Delete Theme</strong>.</li>
+<li>In System Settings, open <strong>Application Style</strong>, select <strong>kvantum</strong> and apply.</li>
+<li>In System Settings, open <strong>Colors</strong> and select the scheme that belongs to the theme. Apps mix both, so a dark theme with a light scheme leaves unreadable text.</li>
+<li>Log out and in, so that Plasma itself picks up the change.</li>
+</ol>
+<p>The download above contains a scheme too. To list it in System Settings, copy it once:</p>
+<pre class="post-code"><code>mkdir -p ~/.local/share/color-schemes
+cp ~/.config/Kvantum/MyTheme/MyTheme.colors ~/.local/share/color-schemes/</code></pre>
+<h2>Six ready-made Kvantum themes</h2>
+<p>All six had Kvantum files in their repository on 31 December 2026.</p>
 <ul>
-<li>The keyboard focus frame uses stateless ids: <code>focus-top</code>, not <code>focus-normal-top</code>. Get it wrong and Kvantum falls back to a dashed rectangle.</li>
-<li>Dials are stateless too: <code>dial</code>, <code>dial-handle</code> and <code>dial-notches</code>.</li>
-<li>Missing elements fall back to Kvantum's built-in default theme, which is light. One forgotten element, such as <code>button-default-indicator</code>, shows up as a stray triangle.</li>
-<li>Avoid <code>rgba()</code> in fills. Use <code>fill-opacity</code>, which Qt's SVG renderer always understands.</li>
+<li><a href="https://github.com/catppuccin/kvantum">Catppuccin</a>: pastel, light and dark, one folder per accent colour. MIT.</li>
+<li><a href="https://github.com/EliverLara/Nordic">Nordic</a>: cool blue-grey in six versions, some solid and some see-through. GPL-3.0.</li>
+<li><a href="https://github.com/dracula/gtk">Dracula</a>: purple on dark grey, in the <code>kde/kvantum</code> folder of the GTK theme. GPL-3.0.</li>
+<li><a href="https://github.com/vinceliuice/WhiteSur-kde">WhiteSur</a>: macOS look, light, dark and opaque. GPL-3.0.</li>
+<li><a href="https://github.com/vinceliuice/Layan-kde">Layan</a>: rounded and flat, light and dark, with solid versions. GPL-3.0.</li>
+<li><a href="https://github.com/vinceliuice/Fluent-kde">Fluent</a>: Windows 11 style in several accent colours. GPL-3.0.</li>
 </ul>
-<h2>The same trick for Plasma</h2>
-<p>Plasma themes can be partial. HaltOS ships only a panel background, opaque and translucent, and everything else falls back to Breeze. The generator draws that panel from the same tokens, so the top bar matches the widgets.</p>
-<p>The generators are small Python scripts in the <a href="https://github.com/halitsever/haltos">HaltOS repository</a>, and CI checks that the committed theme matches what they produce.</p>
+<p>These repositories often hold a whole desktop theme. For Kvantum you only need the folder that contains the <code>.kvconfig</code> file. With Catppuccin:</p>
+<pre class="post-code"><code>git clone --depth 1 https://github.com/catppuccin/kvantum catppuccin-kvantum
+mkdir -p ~/.config/Kvantum
+cp -r catppuccin-kvantum/themes/catppuccin-mocha-mauve ~/.config/Kvantum/
+kvantummanager --set catppuccin-mocha-mauve</code></pre>
+<h2>What is inside a Kvantum theme</h2>
+<p>Two files with the same name as their folder. The <code>.kvconfig</code> sets sizes, text colours and switches. The <code>.svg</code> holds the drawings: for a button there are nine pieces per state, <code>button-normal-topleft</code>, <code>button-normal-top</code> and so on around the edge, plus <code>button-normal</code> for the middle. Kvantum keeps the corners and stretches the rest, so one small drawing fits every size. The states are <code>normal</code>, <code>focused</code> (hover), <code>pressed</code>, <code>toggled</code> and <code>disabled</code>.</p>
+<p>That makes over a thousand elements, so HaltOS computes them with <a href="https://github.com/halitsever/haltos/blob/main/tools/build-kvantum.py">a Python script</a> from about a dozen colours. The maker above fills the same drawing with yours.</p>
+<h3>If you edit the SVG by hand</h3>
+<ul>
+<li>The keyboard focus frame has no state in its name: <code>focus-top</code>, not <code>focus-normal-top</code>. With the wrong name you get a dashed rectangle.</li>
+<li>Dials have none either: <code>dial</code>, <code>dial-handle</code> and <code>dial-notches</code>.</li>
+<li>A missing element comes from Kvantum's default theme. One forgotten <code>button-default-indicator</code> shows up as a stray triangle.</li>
+<li>Use <code>fill-opacity</code> instead of <code>rgba()</code> in fills. Qt's SVG renderer always understands it.</li>
+</ul>
+<h2>FAQ</h2>
+<h3>Where do Kvantum themes go?</h3>
+<p>In ~/.config/Kvantum/THEME/ for one user, or /usr/share/Kvantum/THEME/ for everyone. The folder holds THEME.kvconfig and THEME.svg with the same name. If a theme exists in both places, the one in your home folder wins.</p>
+<h3>Why did my Kvantum theme not change anything?</h3>
+<p>Kvantum only draws an app when it is the active widget style. In System Settings, open Application Style and choose kvantum, then log out and in. GTK apps such as Firefox or GIMP never use Kvantum.</p>
+<h3>Do Kvantum themes work on Plasma 6?</h3>
+<p>Yes, with the Qt 6 build of Kvantum. The package is called qt6-style-kvantum on Ubuntu 26.04 and kvantum on Arch and Fedora.</p>
+<h3>Can one app use a different Kvantum theme?</h3>
+<p>Yes. Run kvantummanager --assign THEME APP with the name of the program file, for example kvantummanager --assign Nord dolphin. kvantummanager --noAssign THEME removes it.</p>
+<p>To theme the rest of the desktop, see <a href="../kde-plasma-theme/">the HaltOS Plasma theme</a>, <a href="konsole-theme.html">Konsole themes</a> and <a href="sddm-themes.html">SDDM login themes</a>.</p>
     <p class="post-links"><a href="./">All posts</a> <a href="dotfiles-sync-without-leaks.html">Next: Keep your dotfiles in git without leaking private files</a></p>
   </article>
 </main>
@@ -88,5 +227,6 @@ lineedit: normal (none, border) focused (none, ring)</code></pre>
   <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
   <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
 </footer>
+<script src="kvantum-maker.js" defer></script>
 </body>
 </html>

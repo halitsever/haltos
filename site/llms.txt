@@ -43,7 +43,7 @@ Install on a fresh Ubuntu 25.04 or newer server, as root: `curl -fsSL https://ra
 - [Secure a VPS for remote development](https://projects.halit.org/haltos/blog/secure-vps-remote-development.html): key-only SSH, ufw, unattended upgrades and RDP
 - [KDE Plasma over RDP on a VPS with xrdp](https://projects.halit.org/haltos/blog/kde-plasma-over-rdp-xrdp.html): xrdp, the X11 session and running without a display manager or GPU
 - [Rebrand Ubuntu without breaking apt](https://projects.halit.org/haltos/blog/rebrand-ubuntu-os-release-dpkg-divert.html): os-release fields and dpkg-divert
-- [Generate a Kvantum theme from design tokens](https://projects.halit.org/haltos/blog/kvantum-theme-from-design-tokens.html): building the HaltMono Kvantum SVG from a few tokens
+- [Kvantum themes: make one in your colours, then install it](https://projects.halit.org/haltos/blog/kvantum-theme-from-design-tokens.html): theme maker, install commands, ready-made packs and what a theme contains
 - [Keep your dotfiles in git without leaking private files](https://projects.halit.org/haltos/blog/dotfiles-sync-without-leaks.html): scrubbing paths, skipping binaries and a local-only list
 - [Why a monochrome desktop works for AI coding](https://projects.halit.org/haltos/blog/monochrome-desktop-for-ai-coding.html): one palette and one typeface to keep attention on agent output
 - [Self-updating shell scripts without the footguns](https://projects.halit.org/haltos/blog/safe-self-updating-shell-scripts.html): safe git-based updates that follow release tags
