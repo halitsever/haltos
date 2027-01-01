@@ -490,3 +490,22 @@ code, .ct-input, .ff textarea { font-variant-ligatures: none; }
 /* Command maker on blog/plymouth-themes.html */
 #plymaker [data-distro][aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
 #plymaker .ff-bar { margin-top: 16px; }
+
+/* Theme preview on kde-plasma-theme/ */
+#kp-themes button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+#kp-desk { padding: 22px; border-radius: 10px; background: linear-gradient(135deg, #3b6ea5, #a5673b); font: 14px/1.5 var(--sans); }
+.kp-win { overflow: hidden; border-radius: 8px; background: var(--w); color: var(--wt); box-shadow: 0 8px 30px rgb(0 0 0 / .45); }
+.kp-head { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: var(--h); color: var(--ht); font-weight: 500; }
+.kp-main { display: grid; grid-template-columns: 130px 1fr; }
+.kp-side { padding: 10px 8px; }
+.kp-side span, .kp-list span { display: block; padding: 5px 10px; border-radius: 5px; }
+.kp-list { padding: 10px; background: var(--v); color: var(--vt); }
+.kp-list span { display: flex; justify-content: space-between; gap: 12px; }
+#kp-desk .kp-on { background: var(--s); color: var(--st); }
+#kp-desk i { color: var(--dim); font-style: normal; }
+#kp-desk .kp-on i { color: inherit; }
+#kp-desk u { color: var(--link); }
+.kp-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 14px; }
+.kp-foot span { padding: 5px 16px; border: 1px solid color-mix(in srgb, var(--wt) 22%, transparent); border-radius: 6px; background: var(--b); color: var(--bt); }
+#kp .ff-bar { margin-top: 16px; }
+@media (max-width: 480px) { #kp-desk { padding: 10px; } .kp-main { grid-template-columns: 96px 1fr; } .kp-side span, .kp-list span { padding: 5px 7px; } #kp-desk { font-size: 13px; } }

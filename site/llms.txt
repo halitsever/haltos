@@ -7,7 +7,7 @@ Install on a fresh Ubuntu 25.04 or newer server, as root: `curl -fsSL https://ra
 ## Docs
 
 - [HaltOS home](https://projects.halit.org/haltos/): what HaltOS installs, the one-command install, removal and FAQ
-- [KDE Plasma theme](https://projects.halit.org/haltos/kde-plasma-theme/): screenshots, what the theme changes, installing it on any Plasma 6 desktop without root, and undo
+- [KDE Plasma themes](https://projects.halit.org/haltos/kde-plasma-theme/): preview 19 themes, copy the commands that install them, which ones are ready for Plasma 6, and the HaltOS Mono theme with install and undo
 - [README](https://github.com/halitsever/haltos/blob/main/Readme.md): features, install on an existing Plasma 6 machine, updates, removal and known limits
 - [Testing a release](https://github.com/halitsever/haltos/blob/main/docs/testing.md): step-by-step checks on a fresh server
 - [Releasing](https://github.com/halitsever/haltos/blob/main/docs/releasing.md): how versions are tagged and published

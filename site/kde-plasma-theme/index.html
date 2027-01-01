@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KDE Plasma Theme: HaltOS Monochrome for Plasma 6</title>
-<meta name="description" content="HaltOS is a free monochrome KDE Plasma theme: colour scheme, Kvantum widgets, Konsole, splash and login. Install it on any Plasma 6 desktop without root.">
+<title>KDE Plasma 6 Themes: Preview 19 and Install Without Root</title>
+<meta name="description" content="Try 19 KDE Plasma themes in the browser, from Breeze and Catppuccin to WhiteSur and HaltOS Mono. Copy the commands for the colors or the whole theme.">
 <link rel="canonical" href="https://projects.halit.org/haltos/kde-plasma-theme/">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HaltOS">
-<meta property="og:title" content="KDE Plasma Theme: HaltOS Monochrome for Plasma 6">
-<meta property="og:description" content="HaltOS is a free monochrome KDE Plasma theme: colour scheme, Kvantum widgets, Konsole, splash and login. Install it on any Plasma 6 desktop without root.">
+<meta property="og:title" content="KDE Plasma 6 Themes: Preview 19 and Install Without Root">
+<meta property="og:description" content="Try 19 KDE Plasma themes in the browser, from Breeze and Catppuccin to WhiteSur and HaltOS Mono. Copy the commands for the colors or the whole theme.">
 <meta property="og:url" content="https://projects.halit.org/haltos/kde-plasma-theme/">
 <meta property="og:image" content="https://projects.halit.org/haltos/assets/screens/desktop.png">
 <meta property="og:image:width" content="1800">
@@ -29,8 +29,8 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "name": "KDE Plasma Theme: HaltOS Monochrome for Plasma 6",
-      "description": "HaltOS is a free monochrome KDE Plasma theme: colour scheme, Kvantum widgets, Konsole, splash and login. Install it on any Plasma 6 desktop without root.",
+      "name": "KDE Plasma 6 Themes: Preview 19 and Install Without Root",
+      "description": "Try 19 KDE Plasma themes in the browser, from Breeze and Catppuccin to WhiteSur and HaltOS Mono. Copy the commands for the colors or the whole theme.",
       "url": "https://projects.halit.org/haltos/kde-plasma-theme/",
       "inLanguage": "en",
       "primaryImageOfPage": "https://projects.halit.org/haltos/assets/screens/desktop.png",
@@ -60,6 +60,14 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where does KDE keep themes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In your home folder under ~/.local/share: color-schemes for colors, plasma/desktoptheme for the panel style and plasma/look-and-feel for global themes. Themes for all users are in the same folders under /usr/share."
+          }
+        },
         {
           "@type": "Question",
           "name": "Does the HaltOS theme work on Kubuntu, Fedora KDE or Arch?",
@@ -116,8 +124,29 @@
 
 <main id="main" class="post">
   <article>
-    <h1>A monochrome KDE Plasma 6 theme you can install without root</h1>
-    <p class="post-lede">HaltOS started as the look of a Claude Code server reached over RDP. The theme part works on any KDE Plasma 6 desktop: one command themes your account without root, and one command puts your old setup back. Everything below is from the repository and its own screenshots.</p>
+    <h1>KDE Plasma themes: try the colors, then install</h1>
+    <p class="post-lede">A KDE theme is a set of parts: colors, window frames, panel, widgets and icons. The colors make most of the difference and need one small file. Pick a theme, look at it in the window below, then copy the commands. None of them needs root.</p>
+<div class="ff ct" id="kp" hidden>
+<div class="ct-examples" id="kp-themes" role="group" aria-label="Theme"></div>
+<div id="kp-desk" role="img" aria-label="A file manager window in the colors of the theme"><div class="kp-win">
+<div class="kp-head"><span>Files</span><span>×</span></div>
+<div class="kp-main"><div class="kp-side"><span>Home</span><span class="kp-on">Projects</span><span>Downloads</span></div>
+<div class="kp-list"><span>notes.md <i>4 KB</i></span><span class="kp-on">wallpaper.png <i>2 MB</i></span><span>site <i>12 items</i></span><span><u>Show hidden files</u></span></div></div>
+<div class="kp-foot"><span>Cancel</span><span>Open</span></div>
+</div></div>
+<p id="kp-note" aria-live="polite"></p>
+<div class="ff-bar"><span>Only the colors</span><div><button type="button" data-kp-copy="kp-colors">Copy</button></div></div>
+<pre class="post-code" tabindex="0"><code id="kp-colors"></code></pre>
+<div id="kp-whole-box"><div class="ff-bar"><span>The whole theme</span><div><button type="button" data-kp-copy="kp-whole">Copy</button></div></div>
+<pre class="post-code" tabindex="0"><code id="kp-whole"></code></pre></div>
+</div>
+<p>To go back, run <code>plasma-apply-colorscheme BreezeLight</code> or <code>BreezeDark</code>. The colors above are read from each theme's own <code>.colors</code> file. The window is a drawing, so shapes and icons differ on your desktop.</p>
+<h2 id="plasma-6">Which themes are ready for Plasma 6</h2>
+<p>Plasma 5 themes described themselves in a file called <code>metadata.desktop</code>. Since Plasma 6 it is <code>metadata.json</code> (<a href="https://develop.kde.org/docs/plasma/theme/theme-details/">KDE's theme docs</a>). We looked for that file in the global theme of each repository on 1 January 2027:</p>
+<div class="post-table"><table><thead><tr><th>Theme</th><th>Plasma 6 file</th><th>Last change</th></tr></thead><tbody><tr><td><a href="https://github.com/vinceliuice/WhiteSur-kde">WhiteSur</a></td><td>Yes</td><td>August 2026</td></tr><tr><td><a href="https://github.com/vinceliuice/Graphite-kde-theme">Graphite</a></td><td>Yes</td><td>August 2026</td></tr><tr><td><a href="https://github.com/vinceliuice/Layan-kde">Layan</a></td><td>Yes</td><td>November 2025</td></tr><tr><td><a href="https://github.com/vinceliuice/Fluent-kde">Fluent</a></td><td>Yes</td><td>November 2025</td></tr><tr><td><a href="https://github.com/vinceliuice/Orchis-kde">Orchis</a></td><td>Yes</td><td>October 2025</td></tr><tr><td><a href="https://github.com/vinceliuice/Colloid-kde">Colloid</a></td><td>Yes</td><td>July 2025</td></tr><tr><td><a href="https://github.com/vinceliuice/Qogir-kde">Qogir</a></td><td>Yes</td><td>December 2024</td></tr><tr><td><a href="https://github.com/yeyushengfan258/Win11OS-kde">Win11OS</a></td><td>Yes</td><td>June 2025</td></tr><tr><td><a href="https://github.com/catppuccin/kde">Catppuccin</a></td><td>Yes</td><td>November 2026</td></tr><tr><td><a href="https://github.com/dracula/gtk">Dracula</a></td><td>Yes</td><td>August 2026</td></tr><tr><td><a href="https://github.com/EliverLara/Nordic">Nordic</a></td><td>No, colors only</td><td>July 2026</td></tr><tr><td><a href="https://github.com/EliverLara/Sweet">Sweet</a></td><td>No, colors only</td><td>November 2026</td></tr><tr><td><a href="https://github.com/PapirusDevelopmentTeam/arc-kde">Arc</a></td><td>No, colors only</td><td>December 2025</td></tr></tbody></table></div>
+<p>From a theme without the file take only the colors, which are a separate file. Read an install script before you run it, also the ones here: it runs with all the rights of your account.</p>
+<h2 id="haltos-theme">HaltOS Mono, a monochrome theme</h2>
+<p>HaltOS Mono is our own theme for Plasma 6. It started as the look of a Claude Code server reached over RDP. One command themes your account, and one command puts your old setup back.</p>
     <div class="post-figure-grid">
       <figure class="post-figure"><img src="../assets/screens/desktop.png" width="1800" height="1130" alt="The HaltOS desktop: HALTOS in ASCII block letters on a black wallpaper with a floating panel and a dot start button" loading="eager"><figcaption>The HaltOS desktop: HALTOS in ASCII block letters on a black wallpaper with a floating panel and a dot start button</figcaption></figure>
       <figure class="post-figure"><img src="../assets/screens/widgets.png" width="1005" height="765" alt="Kvantum widget preview: outline push buttons, a white toggled button and rounded inputs" loading="lazy"><figcaption>Kvantum widget preview: outline push buttons, a white toggled button and rounded inputs</figcaption></figure>
@@ -126,7 +155,7 @@
       <figure class="post-figure"><img src="../assets/screens/login.png" width="1512" height="949" alt="SDDM login card with username and password fields and a white sign in button" loading="lazy"><figcaption>SDDM login card with username and password fields and a white sign in button</figcaption></figure>
       <figure class="post-figure"><img src="../assets/screens/libadwaita.png" width="410" height="666" alt="GNOME Calculator in the HaltOS palette with a white equals key" loading="lazy"><figcaption>GNOME Calculator in the HaltOS palette with a white equals key</figcaption></figure>
     </div>
-<h2 id="install-it-on-your-plasma-6-desktop">Install it on your Plasma 6 desktop</h2>
+<h2 id="install-it-on-your-plasma-6-desktop">Install HaltOS Mono</h2>
 <pre class="post-code"><code>git clone https://github.com/halitsever/haltos ~/haltos
 ~/haltos/install.sh user</code></pre>
 <p>Then log out and back in once, so running apps pick up the widget style. That is the whole install for your account. It needs Plasma 6; on Ubuntu that means 25.04 or newer.</p>
@@ -146,10 +175,12 @@ sudo ~/haltos/install.sh undo-system   # only if you ran the system install</cod
 <p><code>undo-user</code> unpacks the saved config, removes the HaltOS colour scheme, Konsole files, wallpaper, Plasma and Kvantum themes, the VS Code theme and the prompt line in <code>~/.bashrc</code>, then asks you to log out. <code>undo-system</code> restores Ubuntu's identity files, login banner and defaults.</p>
 <h2 id="known-limits">Known limits</h2>
 <p>From the README:</p>
-<ul><li>The SDDM theme shows only when SDDM is the active display manager. Ubuntu flavours often ship GDM, and RDP sessions skip the login screen entirely.</li><li>Kvantum has no keyboard-only focus, so the focus frame is off to avoid boxes on every click. Inputs still show a ring when focused.</li><li>Chromium-based browsers keep their own theme unless <strong>Use GTK</strong> is selected in their appearance settings.</li><li>The Plymouth boot splash in the repository is not installed on Ubuntu today, because the installer looks for a tool Ubuntu does not ship. <a href="../blog/plymouth-themes.html">Plymouth themes</a> shows how to set it by hand.</li></ul>
+<ul><li>The SDDM theme shows only when SDDM is the active display manager. Ubuntu flavours often ship GDM, and RDP sessions skip the login screen entirely.</li><li>Kvantum has no keyboard-only focus, so the focus frame is off to avoid boxes on every click. Inputs still show a ring when focused.</li><li>Chromium-based browsers keep their own theme unless <strong>Use GTK</strong> is selected in their appearance settings.</li><li>The boot splash needs <code>splash</code> on the kernel command line, which many cloud images lack. See <a href="../blog/plymouth-themes.html">Plymouth themes</a>.</li></ul>
 <h2 id="the-whole-haltos">The whole HaltOS</h2>
 <p>On a fresh Ubuntu 25.04 or newer server, one command installs <a href="https://projects.halit.org/claude-code-vps/">claude-code-vps</a> (Plasma over RDP, hardened SSH, Docker, Claude Code) and this theme on top. The <a href="../">HaltOS home page</a> covers that setup, and <a href="../blog/xrdp-session-theme.html">xrdp looks different from your desktop?</a> explains how the theme reaches an RDP session.</p>
 <h2 id="faq">Questions</h2>
+<h3>Where does KDE keep themes?</h3>
+<p>In your home folder under ~/.local/share: color-schemes for colors, plasma/desktoptheme for the panel style and plasma/look-and-feel for global themes. Themes for all users are in the same folders under /usr/share.</p>
 <h3>Does the HaltOS theme work on Kubuntu, Fedora KDE or Arch?</h3>
 <p>The user install needs Plasma 6 and the kwriteconfig6, qdbus6, plasma-apply-colorscheme and plasma-apply-wallpaperimage commands, which Plasma 6 ships. It is tested on Ubuntu 25.04 and newer. On other distributions the user part should apply, but only Ubuntu is tested.</p>
 <h3>Do I need root to install it?</h3>
@@ -165,5 +196,6 @@ sudo ~/haltos/install.sh undo-system   # only if you ran the system install</cod
   <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
   <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
 </footer>
+<script src="themes.js" defer></script>
 </body>
 </html>
