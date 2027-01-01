@@ -472,3 +472,17 @@ code, .ct-input, .ff textarea { font-variant-ligatures: none; }
 #kvmaker [data-note] { min-height: 24px; margin: 8px 0; font-size: 15px; }
 .kvm-save { min-height: 44px; margin-bottom: 16px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--ink); color: #09090b; font: 500 15px var(--sans); cursor: pointer; }
 @media (max-width: 480px) { .kvm-cols { grid-template-columns: 1fr; gap: 14px; } }
+
+/* Theme preview on blog/konsole-theme.html */
+#ko-themes button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+.ko-desk { overflow: hidden; margin-bottom: 18px; padding: 18px; border-radius: 10px; background: linear-gradient(135deg, #3b6ea5, #a5673b); }
+#ko-screen { min-height: 250px; margin: 0; padding: 16px; overflow-x: auto; border-radius: 6px; font-size: 14px; line-height: 1.6; font-variant-ligatures: none; }
+.ko-fields { display: grid; grid-template-columns: 2fr 1fr 2fr auto; gap: 12px 20px; align-items: end; }
+.ko-fields label { font-size: 15px; color: var(--ink); }
+.ko-fields .ct-input { margin: 6px 0 0; }
+.ko-fields input[type="range"] { display: block; width: 100%; height: 44px; margin-top: 6px; accent-color: var(--ink); }
+.ko-fields .ko-check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.ko-check input { width: 18px; height: 18px; accent-color: var(--ink); }
+.ko-check:has(input:disabled) { color: var(--muted); }
+.ko-fields input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 640px) { .ko-fields { grid-template-columns: 1fr 1fr; } .ko-desk { padding: 10px; } #ko-screen { font-size: 12.5px; } }
