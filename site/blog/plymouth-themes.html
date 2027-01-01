@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plymouth Themes: Change the Ubuntu Boot Splash</title>
-<meta name="description" content="How Plymouth themes work and how to change the boot splash: update-alternatives on Ubuntu, plymouth-set-default-theme on Debian, initramfs and the splash flag.">
+<title>Plymouth Themes: Install Commands for 91 Boot Splashes</title>
+<meta name="description" content="Pick one of 91 Plymouth themes and copy the commands for Ubuntu, Debian, Fedora or Arch. Why a theme is missing from the Ubuntu list, and how to go back.">
 <link rel="canonical" href="https://projects.halit.org/haltos/blog/plymouth-themes.html">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HaltOS">
-<meta property="og:title" content="Plymouth Themes: Change the Ubuntu Boot Splash">
-<meta property="og:description" content="How Plymouth themes work and how to change the boot splash: update-alternatives on Ubuntu, plymouth-set-default-theme on Debian, initramfs and the splash flag.">
+<meta property="og:title" content="Plymouth Themes: Install Commands for 91 Boot Splashes">
+<meta property="og:description" content="Pick one of 91 Plymouth themes and copy the commands for Ubuntu, Debian, Fedora or Arch. Why a theme is missing from the Ubuntu list, and how to go back.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/plymouth-themes.html">
 <meta property="og:image" content="https://projects.halit.org/haltos/og.png">
 <meta property="og:image:width" content="1200">
@@ -29,11 +29,11 @@
   "@graph": [
     {
       "@type": "BlogPosting",
-      "headline": "Changing the Plymouth boot splash on Ubuntu and Debian",
-      "description": "How Plymouth themes work and how to change the boot splash: update-alternatives on Ubuntu, plymouth-set-default-theme on Debian, initramfs and the splash flag.",
+      "headline": "Plymouth themes, and the commands to install one",
+      "description": "Pick one of 91 Plymouth themes and copy the commands for Ubuntu, Debian, Fedora or Arch. Why a theme is missing from the Ubuntu list, and how to go back.",
       "image": "https://projects.halit.org/haltos/og.png",
       "datePublished": "2026-11-28",
-      "dateModified": "2026-11-28",
+      "dateModified": "2027-01-01",
       "inLanguage": "en",
       "keywords": "plymouth themes",
       "author": {
@@ -66,7 +66,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Changing the Plymouth boot splash on Ubuntu and Debian",
+          "name": "Plymouth themes, and the commands to install one",
           "item": "https://projects.halit.org/haltos/blog/plymouth-themes.html"
         }
       ]
@@ -79,7 +79,7 @@
           "name": "Where are Plymouth themes stored?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In /usr/share/plymouth/themes, one folder per theme, each with a .plymouth file that names the plugin and its files."
+            "text": "In /usr/share/plymouth/themes, one folder per theme, each with a .plymouth file of the same name."
           }
         },
         {
@@ -87,15 +87,23 @@
           "name": "How do I change the Plymouth theme on Ubuntu?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Register the theme with update-alternatives for default.plymouth, select it with update-alternatives --config default.plymouth, then run sudo update-initramfs -u."
+            "text": "Register the theme with update-alternatives --install for default.plymouth, select it with update-alternatives --set, then run sudo update-initramfs -u. Ubuntu has no plymouth-set-default-theme command."
           }
         },
         {
           "@type": "Question",
-          "name": "Why do I not see a boot splash on my server?",
+          "name": "What is the default Plymouth theme?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Plymouth only shows a splash when splash is on the kernel command line. Many cloud images boot without it, often with a serial console instead."
+            "text": "On Ubuntu it is bgrt, which shows the logo of the computer maker with a spinner. On Debian, Fedora and Arch, plymouth-set-default-theme without arguments prints the current one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do I not see a boot splash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Plymouth only draws a splash when splash is on the kernel command line. Many cloud images boot without it, often with a serial console instead."
           }
         }
       ]
@@ -122,10 +130,39 @@
 
 <main id="main" class="post">
   <article>
-    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
-    <h1>Changing the Plymouth boot splash on Ubuntu and Debian</h1>
-<p class="post-lede">Plymouth draws the graphics between the boot loader and the login screen. Changing its theme is a two-part job on most systems: pick the theme, then rebuild the initramfs so the theme is there early in boot. Ubuntu does this differently from Debian, and many servers never show a splash at all. This post covers all three, and an honest note on the HaltOS splash.</p>
-<h2 id="what-a-theme-is">What a theme is</h2>
+    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2027-01-01">1 January 2027</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>Plymouth themes, and the commands to install one</h1>
+<p class="post-lede">Plymouth draws the boot splash. Pick your system and a theme below and copy the commands. They install the theme, make it the default and rebuild the initramfs, the small system Plymouth starts from.</p>
+<div class="ff ct" id="plymaker">
+<div class="ct-examples" role="group" aria-label="System">
+<button type="button" data-distro="ubuntu">Ubuntu</button><button type="button" data-distro="debian">Debian</button><button type="button" data-distro="fedora">Fedora</button><button type="button" data-distro="arch">Arch</button>
+</div>
+<label class="ct-label" for="pl-theme">Theme</label>
+<select class="ct-input" id="pl-theme"></select>
+<div id="pl-own-box" hidden><label class="ct-label" for="pl-own">Name of the folder</label><input class="ct-input" id="pl-own" type="text" value="mytheme" autocomplete="off" spellcheck="false"></div>
+<p id="pl-note" aria-live="polite"></p>
+<div class="ff-bar"><span>Install</span><div><button type="button" id="pl-copy">Copy commands</button></div></div>
+<pre class="post-code" tabindex="0"><code id="pl-out"></code></pre>
+<div class="ff-bar"><span>Go back to the default</span></div>
+<pre class="post-code" tabindex="0"><code id="pl-undo"></code></pre>
+</div>
+<p>Then reboot. If you see text or a black screen in place of the splash, check <a href="#the-splash-flag">the splash flag</a>.</p>
+<h2 id="default-themes">The themes that come with Plymouth</h2>
+<div class="post-table"><table><thead><tr><th>Theme</th><th>What you see</th><th>Ubuntu package</th></tr></thead><tbody><tr><td><code>bgrt</code></td><td>The computer maker's logo with a spinner</td><td><code>plymouth-theme-spinner</code></td></tr><tr><td><code>spinner</code></td><td>A simple spinner</td><td><code>plymouth-theme-spinner</code></td></tr><tr><td><code>spinfinity</code></td><td>A rotating infinity sign</td><td><code>plymouth-themes</code></td></tr><tr><td><code>glow</code></td><td>A pie chart, then a glowing logo</td><td><code>plymouth-themes</code></td></tr><tr><td><code>solar</code></td><td>Space with a flaring blue star</td><td><code>plymouth-themes</code></td></tr><tr><td><code>fade-in</code></td><td>A logo with shimmering stars</td><td><code>plymouth-themes</code></td></tr><tr><td><code>script</code></td><td>Example for the script language</td><td><code>plymouth-themes</code></td></tr><tr><td><code>tribar</code></td><td>Text mode, a three-color bar</td><td><code>plymouth</code></td></tr><tr><td><code>details</code></td><td>The boot messages</td><td><code>plymouth</code></td></tr></tbody></table></div>
+<p>On Debian the same themes are in <code>plymouth-themes</code>, and the two text ones in <code>plymouth</code>. Fedora has one package per theme, such as <code>plymouth-theme-solar</code>, and leaves <code>glow</code> out. KDE's own splash is <code>plymouth-theme-breeze</code> on Ubuntu, Debian and Fedora and <code>breeze-plymouth</code> on Arch.</p>
+<h2 id="more-themes">80 more themes from GitHub</h2>
+<p><a href="https://github.com/adi1090x/plymouth-themes">adi1090x/plymouth-themes</a> holds 80 animated themes, with previews in its readme. The commands above fetch only the folder you picked. Two things we looked up in all 80:</p>
+<ul>
+<li><strong>Disk password:</strong> every theme has code for the prompt of an encrypted disk.</li>
+<li><strong>Size:</strong> half of them are 2.2 MB or less. The smallest is <code>cuts</code> with 0.2 MB, the largest <code>infinite_seal</code> with 20.7 MB. The theme is copied into every initramfs on <code>/boot</code>, so take a small one if that partition is nearly full.</li>
+</ul>
+<p>The list also has the four <a href="https://github.com/catppuccin/plymouth">Catppuccin</a> flavors.</p>
+<h2 id="ubuntu-list">Why a theme is missing from the Ubuntu list</h2>
+<p>Ubuntu does not ship <code>plymouth-set-default-theme</code>. It picks the theme through the alternatives system:</p>
+<pre class="post-code"><code>sudo update-alternatives --config default.plymouth</code></pre>
+<p>That list only holds themes that were registered. After <code>apt install plymouth-themes</code>, glow, solar, fade-in and spinfinity are on the disk but not in the list, because <a href="https://patches.ubuntu.com/p/plymouth/">Ubuntu's package</a> registers only <code>spinner</code>. Register a theme yourself with the <code>--install</code> line above.</p>
+<p>The number at the end of that line is the priority. We use 50, below the 110 of Ubuntu's own bgrt theme, so <code>--auto</code> brings Ubuntu's splash back.</p>
+<h2 id="what-a-theme-is">Make your own theme</h2>
 <p>Themes live in <code>/usr/share/plymouth/themes/</code>, one folder each. The folder holds a <code>.plymouth</code> file plus images or a script. HaltOS's <a href="https://github.com/halitsever/haltos/blob/main/plymouth/haltos/haltos.plymouth">haltos.plymouth</a>:</p>
 <pre class="post-code"><code>[Plymouth Theme]
 Name=HaltOS
@@ -136,25 +173,7 @@ ModuleName=script
 ImageDir=/usr/share/plymouth/themes/haltos
 ScriptFile=/usr/share/plymouth/themes/haltos/haltos.script</code></pre>
 <p><code>ModuleName=script</code> means the theme is a small program in Plymouth's script language that draws images (here a wordmark, a progress track and bar, and a cursor) frame by frame. Other plugins such as <code>two-step</code> and <code>text</code> are configured with settings instead of a script.</p>
-<p>List what is installed:</p>
-<pre class="post-code"><code>ls /usr/share/plymouth/themes/</code></pre>
-<h2 id="change-the-theme-on-ubuntu">Change the theme on Ubuntu</h2>
-<p>Ubuntu chooses the theme through the alternatives system, with the link name <code>default.plymouth</code>. On an Ubuntu 26.04 machine:</p>
-<pre class="post-code"><code>$ update-alternatives --display default.plymouth
-default.plymouth - auto mode
-  link best version is /usr/share/plymouth/themes/bgrt/bgrt.plymouth
-  link currently points to /usr/share/plymouth/themes/bgrt/bgrt.plymouth</code></pre>
-<p>To switch to a theme you installed into <code>/usr/share/plymouth/themes/mytheme/</code>:</p>
-<pre class="post-code"><code>sudo update-alternatives --install /usr/share/plymouth/themes/default.plymouth \
-  default.plymouth /usr/share/plymouth/themes/mytheme/mytheme.plymouth 100
-sudo update-alternatives --config default.plymouth
-sudo update-initramfs -u</code></pre>
-<p>The last line copies the theme into the initramfs. Without it, the old theme keeps showing, because Plymouth starts before the root filesystem is mounted.</p>
-<h2 id="change-the-theme-on-debian-fedora-and-arch">Change the theme on Debian, Fedora and Arch</h2>
-<p>These ship a helper script:</p>
-<pre class="post-code"><code>plymouth-set-default-theme --list
-sudo plymouth-set-default-theme -R mytheme</code></pre>
-<p><code>-R</code> rebuilds the initramfs in the same step. Ubuntu does not ship this script: a search of Ubuntu's package contents for the file name finds nothing. Guides that tell Ubuntu users to run it are written for another distribution.</p>
+<p>Copy one of these folders, rename the folder and the <code>.plymouth</code> file to the same name, and change the paths inside. Then choose "My own theme folder" in the list at the top.</p>
 <h2 id="the-splash-flag">The splash flag</h2>
 <p>Plymouth only draws graphics when the kernel command line contains <code>splash</code>. Check yours:</p>
 <pre class="post-code"><code>cat /proc/cmdline</code></pre>
@@ -165,24 +184,18 @@ sudo plymouth --show-splash
 sleep 5
 sudo plymouth quit</code></pre>
 <p>Run it from a text console (Ctrl+Alt+F3), not from inside a graphical session, or the splash and your desktop fight over the screen.</p>
-<h2 id="a-note-on-the-haltos-splash">A note on the HaltOS splash</h2>
-<p>HaltOS ships the theme above and its README lists "a Plymouth splash with a blinking cursor". Up to release 1.3.0 its installer only installed the theme when <code>plymouth-set-default-theme</code> existed:</p>
-<pre class="post-code"><code>if command -v plymouth-set-default-theme &gt;/dev/null; then</code></pre>
-<p>Because Ubuntu does not ship that script, on Ubuntu, the only system HaltOS supports, the step was skipped and the HaltOS splash was not installed. Releases after 1.3.0 fall back to the Ubuntu steps above when the script is missing:</p>
-<pre class="post-code"><code>update-alternatives --install /usr/share/plymouth/themes/default.plymouth \
-  default.plymouth /usr/share/plymouth/themes/haltos/haltos.plymouth 150
-update-alternatives --set default.plymouth /usr/share/plymouth/themes/haltos/haltos.plymouth</code></pre>
-<p>The installer runs <code>update-initramfs -u</code> only when <code>splash</code> is on the kernel command line, because without it Plymouth draws nothing. The HaltOS README notes that many cloud images lack the flag; if you add it later, run <code>sudo update-initramfs -u</code> yourself. On a server still on 1.3.0 or earlier, copy <code>plymouth/haltos/</code> from the repository into <code>/usr/share/plymouth/themes/haltos/</code> and follow the Ubuntu steps above with <code>haltos/haltos.plymouth</code>.</p>
-<p>The graphical splash that does appear on HaltOS after login is the Plasma splash (KSplash), which is a different system and part of the <a href="../kde-plasma-theme/">Plasma theme</a>.</p>
-<h2 id="undo">Undo</h2>
-<p>On Ubuntu, <code>sudo update-alternatives --config default.plymouth</code> back to the previous entry, then <code>sudo update-initramfs -u</code>. With the helper script, <code>sudo plymouth-set-default-theme --reset</code> and rebuild. The login screen after the splash is configured separately; see <a href="sddm-themes.html">SDDM themes</a>.</p>
+<h2 id="a-note-on-the-haltos-splash">The HaltOS splash</h2>
+<p>HaltOS brings its own boot splash, a wordmark with a blinking cursor. Releases up to 1.3.0 skipped it on Ubuntu, because the installer looked for <code>plymouth-set-default-theme</code>. Later releases register the theme as shown here. On an older one, copy <code>plymouth/haltos/</code> from <a href="https://github.com/halitsever/haltos/tree/main/plymouth/haltos">the repository</a> and use "My own theme folder" with the name <code>haltos</code>.</p>
+<p>The splash after login is a different one. That is KSplash, part of the <a href="../kde-plasma-theme/">Plasma theme</a>.</p>
 <h2 id="faq">Questions</h2>
 <h3>Where are Plymouth themes stored?</h3>
-<p>In /usr/share/plymouth/themes, one folder per theme, each with a .plymouth file that names the plugin and its files.</p>
+<p>In /usr/share/plymouth/themes, one folder per theme, each with a .plymouth file of the same name.</p>
 <h3>How do I change the Plymouth theme on Ubuntu?</h3>
-<p>Register the theme with update-alternatives for default.plymouth, select it with update-alternatives --config default.plymouth, then run sudo update-initramfs -u.</p>
-<h3>Why do I not see a boot splash on my server?</h3>
-<p>Plymouth only shows a splash when splash is on the kernel command line. Many cloud images boot without it, often with a serial console instead.</p>
+<p>Register the theme with update-alternatives --install for default.plymouth, select it with update-alternatives --set, then run sudo update-initramfs -u. Ubuntu has no plymouth-set-default-theme command.</p>
+<h3>What is the default Plymouth theme?</h3>
+<p>On Ubuntu it is bgrt, which shows the logo of the computer maker with a spinner. On Debian, Fedora and Arch, plymouth-set-default-theme without arguments prints the current one.</p>
+<h3>Why do I not see a boot splash?</h3>
+<p>Plymouth only draws a splash when splash is on the kernel command line. Many cloud images boot without it, often with a serial console instead.</p>
 <h2 id="related">Related posts</h2>
 <ul><li><a href="sddm-themes.html">SDDM themes that work on Plasma 6, and how to install them</a></li><li><a href="what-is-motd.html">What MOTD means, and how to make your own</a></li><li><a href="xrdp-session-theme.html">Why xrdp opens a different desktop, and how to theme it</a></li></ul>
     <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
@@ -193,5 +206,6 @@ update-alternatives --set default.plymouth /usr/share/plymouth/themes/haltos/hal
   <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
   <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
 </footer>
+<script src="plymouth-maker.js" defer></script>
 </body>
 </html>

@@ -486,3 +486,7 @@ code, .ct-input, .ff textarea { font-variant-ligatures: none; }
 .ko-check:has(input:disabled) { color: var(--muted); }
 .ko-fields input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (max-width: 640px) { .ko-fields { grid-template-columns: 1fr 1fr; } .ko-desk { padding: 10px; } #ko-screen { font-size: 12.5px; } }
+
+/* Command maker on blog/plymouth-themes.html */
+#plymaker [data-distro][aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+#plymaker .ff-bar { margin-top: 16px; }
