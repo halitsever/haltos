@@ -509,3 +509,4 @@ code, .ct-input, .ff textarea { font-variant-ligatures: none; }
 .kp-foot span { padding: 5px 16px; border: 1px solid color-mix(in srgb, var(--wt) 22%, transparent); border-radius: 6px; background: var(--b); color: var(--bt); }
 #kp .ff-bar { margin-top: 16px; }
 @media (max-width: 480px) { #kp-desk { padding: 10px; } .kp-main { grid-template-columns: 96px 1fr; } .kp-side span, .kp-list span { padding: 5px 7px; } #kp-desk { font-size: 13px; } }
+#kde-remote .post-code + .ct-examples { margin-top: 10px; }
