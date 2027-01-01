@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Monochrome Konsole Theme and Two-Line Prompt</title>
-<meta name="description" content="How Konsole themes work: .colorscheme and .profile files, where they live, setting the default profile, plus the HaltMono scheme and a two-line bash prompt.">
+<title>Konsole Themes: Preview 16 Color Schemes and Install One</title>
+<meta name="description" content="Preview 16 Konsole themes such as Catppuccin, Nord, Dracula and Gruvbox in the browser, set font and transparency, then copy one command that installs it.">
 <link rel="canonical" href="https://projects.halit.org/haltos/blog/konsole-theme.html">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HaltOS">
-<meta property="og:title" content="A Monochrome Konsole Theme and Two-Line Prompt">
-<meta property="og:description" content="How Konsole themes work: .colorscheme and .profile files, where they live, setting the default profile, plus the HaltMono scheme and a two-line bash prompt.">
+<meta property="og:title" content="Konsole Themes: Preview 16 Color Schemes and Install One">
+<meta property="og:description" content="Preview 16 Konsole themes such as Catppuccin, Nord, Dracula and Gruvbox in the browser, set font and transparency, then copy one command that installs it.">
 <meta property="og:url" content="https://projects.halit.org/haltos/blog/konsole-theme.html">
 <meta property="og:image" content="https://projects.halit.org/haltos/assets/screens/terminal.png">
 <meta property="og:image:width" content="1110">
@@ -29,11 +29,11 @@
   "@graph": [
     {
       "@type": "BlogPosting",
-      "headline": "Konsole colour schemes and profiles, with a monochrome example",
-      "description": "How Konsole themes work: .colorscheme and .profile files, where they live, setting the default profile, plus the HaltMono scheme and a two-line bash prompt.",
+      "headline": "Konsole themes you can try here before you install one",
+      "description": "Preview 16 Konsole themes such as Catppuccin, Nord, Dracula and Gruvbox in the browser, set font and transparency, then copy one command that installs it.",
       "image": "https://projects.halit.org/haltos/assets/screens/terminal.png",
       "datePublished": "2026-11-28",
-      "dateModified": "2026-11-28",
+      "dateModified": "2027-01-01",
       "inLanguage": "en",
       "keywords": "konsole theme",
       "author": {
@@ -66,7 +66,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Konsole colour schemes and profiles, with a monochrome example",
+          "name": "Konsole themes you can try here before you install one",
           "item": "https://projects.halit.org/haltos/blog/konsole-theme.html"
         }
       ]
@@ -76,26 +76,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Where does Konsole store colour schemes?",
+          "name": "Where are Konsole themes stored?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "User colour schemes are .colorscheme files in ~/.local/share/konsole. System-wide ones live in /usr/share/konsole."
+            "text": "Your own are .colorscheme and .profile files in ~/.local/share/konsole. The ones that come with Konsole are in /usr/share/konsole."
           }
         },
         {
           "@type": "Question",
-          "name": "How do I set the default Konsole profile?",
+          "name": "How do I change the Konsole theme?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In Konsole open Settings, Configure Konsole, Profiles and mark one as default, or set DefaultProfile under [Desktop Entry] in ~/.config/konsolerc."
+            "text": "Open Settings, Configure Konsole, Profiles. Make a new profile or edit yours, choose a color scheme under Appearance, and set the profile as the default."
           }
         },
         {
           "@type": "Question",
-          "name": "Konsole or Alacritty?",
+          "name": "How do I make Konsole transparent?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Konsole is KDE's terminal with tabs, split views, profiles and desktop integration. Alacritty is a GPU-accelerated terminal configured with a TOML file and no built-in tabs. Pick Konsole if you live in Plasma and want tabs without a multiplexer."
+            "text": "Transparency belongs to the color scheme. Set Opacity below 1 in the .colorscheme file, or edit the scheme under Appearance. Blur=true blurs what is behind the window."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Alacritty better than Konsole?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Alacritty is a small GPU terminal with a TOML file and no tabs. Konsole has tabs, split views, profiles and a settings window. On KDE Plasma, Konsole is the easier choice."
           }
         }
       ]
@@ -122,15 +130,35 @@
 
 <main id="main" class="post">
   <article>
-    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, <a href="https://halit.org">Halit Sever</a></p>
-    <h1>Konsole colour schemes and profiles, with a monochrome example</h1>
-    <figure class="post-figure"><img src="../assets/screens/terminal.png" width="1110" height="380" alt="Konsole on HaltOS: fastfetch with the HALTOS banner, then the two-line prompt with the git branch"><figcaption>Konsole on HaltOS: fastfetch with the HALTOS banner, then the two-line prompt with the git branch</figcaption></figure>
-<p class="post-lede">A Konsole theme is two small text files: a colour scheme for the 16 terminal colours and the background, and a profile that picks the scheme, font, shell and scrolling. This post shows both, using the HaltOS files, and adds the two-line bash prompt with git branch and exit code that HaltOS pairs with them.</p>
-<h2 id="two-files">Two files</h2>
-<div class="post-table"><table><thead><tr><th>File</th><th>Holds</th><th>Lives in</th></tr></thead><tbody><tr><td><code>&lt;Name&gt;.colorscheme</code></td><td>background, foreground and the 16 ANSI colours, each in normal, faint and intense</td><td><code>~/.local/share/konsole/</code></td></tr><tr><td><code>&lt;Name&gt;.profile</code></td><td>which colour scheme, font, shell command, cursor, scrollback, margins</td><td><code>~/.local/share/konsole/</code></td></tr></tbody></table></div>
-<p>System-wide copies go in <code>/usr/share/konsole/</code>. Konsole lists both in <strong>Settings</strong> → <strong>Configure Konsole</strong> → <strong>Profiles</strong>, and the profile editor's <strong>Appearance</strong> page lists colour schemes.</p>
-<h2 id="the-haltmono-colour-scheme">The HaltMono colour scheme</h2>
-<p><a href="https://github.com/halitsever/haltos/blob/main/konsole/HaltMono.colorscheme">konsole/HaltMono.colorscheme</a> starts with:</p>
+    <p class="post-meta"><time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2027-01-01">1 January 2027</time>, <a href="https://halit.org">Halit Sever</a></p>
+    <h1>Konsole themes you can try here before you install one</h1>
+<p class="post-lede">A Konsole theme is a text file with colors. Click through 16 of them, set the font and the transparency, and copy one command that installs the theme and makes it your default.</p>
+<div class="ff ct" id="konsole" hidden>
+<div class="ct-examples" id="ko-themes" role="group" aria-label="Theme"></div>
+<div class="ko-desk"><pre id="ko-screen" aria-label="Preview of the theme"></pre></div>
+<div class="ko-fields">
+<label>Font <input class="ct-input" id="ko-font" type="text" value="" placeholder="as it is now" autocomplete="off" spellcheck="false"></label>
+<label>Size <input class="ct-input" id="ko-size" type="number" min="6" max="40" value="11"></label>
+<label>Opacity <span id="ko-opacity-value"></span><input id="ko-opacity" type="range" min="50" max="100" step="5" value="100"></label>
+<label class="ko-check"><input id="ko-blur" type="checkbox"> Blur behind it</label>
+</div>
+<div class="ff-bar"><span>Terminal</span><div><button type="button" id="ko-copy">Copy command</button><button type="button" id="ko-save">Save file</button></div></div>
+<pre class="post-code" tabindex="0"><code id="ko-command"></code></pre>
+</div>
+<p>Close every Konsole window afterwards and open a new one. The command is for Plasma 6. On Plasma 5, write <code>kwriteconfig5</code> in the last line. A theme file of the same name in your folder is replaced.</p>
+<h2 id="where-the-themes-come-from">Where these themes come from</h2>
+<p>The colors are read from each theme's own Konsole file: <a href="https://github.com/KDE/konsole/tree/master/data/color-schemes">Breeze, Campbell and Solarized</a> from KDE, <a href="https://github.com/catppuccin/konsole">Catppuccin</a>, <a href="https://github.com/nordtheme/konsole">Nord</a> and <a href="https://github.com/dracula/konsole">Dracula</a> from their projects. Gruvbox, Tokyo Night, Rosé Pine, Everforest, Kanagawa and One Dark come from <a href="https://github.com/mbadolato/iTerm2-Color-Schemes/tree/master/konsole">iTerm2-Color-Schemes</a>, which has hundreds more as <code>.colorscheme</code> files. HaltOS Mono is ours.</p>
+<p>Nord's file has no faint colors. Konsole then takes them from its built-in default scheme, and dim text gets a color that isn't Nord. The command here writes them too, halfway between the color and the background.</p>
+<h2 id="install-by-hand">Install a .colorscheme file by hand</h2>
+<ol>
+<li>Copy the file to <code>~/.local/share/konsole/</code>. Make the folder if it isn't there.</li>
+<li>Open <strong>Settings</strong> → <strong>Configure Konsole</strong> → <strong>Profiles</strong> and make a new profile.</li>
+<li>Choose the scheme on its <strong>Appearance</strong> page.</li>
+<li>Press <strong>Set as Default</strong>, and open a new window.</li>
+</ol>
+<h2 id="two-files">What is in the two files</h2>
+<div class="post-table"><table><thead><tr><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><code>Nord.colorscheme</code></td><td>Background, text and 8 colors, each normal, faint and intense, plus opacity and blur</td></tr><tr><td><code>Nord.profile</code></td><td>Which scheme to use, font, shell, cursor, scrollback</td></tr></tbody></table></div>
+<p>A color is three numbers, red, green and blue:</p>
 <pre class="post-code"><code>[General]
 Description=HaltOS Mono
 Opacity=1
@@ -139,27 +167,14 @@ Blur=false
 [Background]
 Color=9,9,11
 
-[Foreground]
-Color=250,250,250
-
-[ForegroundFaint]
-Color=161,161,170</code></pre>
-<p>Colours are plain <code>R,G,B</code>. The background <code>9,9,11</code> and foreground <code>250,250,250</code> are the darkest and lightest values of the zinc palette the whole HaltOS theme uses, so the terminal matches the panel, the windows and the login screen.</p>
-<p>The 16 ANSI colours follow as <code>[Color0]</code> to <code>[Color7]</code>, each with <code>Faint</code> and <code>Intense</code> variants. HaltOS keeps them recognisable instead of making them grey: red is <code>239,68,68</code>, green <code>34,197,94</code>, yellow <code>234,179,8</code>, blue <code>59,130,246</code>. "Monochrome" applies to the frame around the text, not to <code>git diff</code> or test output, where colour carries meaning.</p>
-<h2 id="the-profile">The profile</h2>
-<p><a href="https://github.com/halitsever/haltos/blob/main/konsole/HaltOS.profile">konsole/HaltOS.profile</a>:</p>
-<pre class="post-code"><code>[Appearance]
-ColorScheme=HaltMono
-Font=JetBrains Mono,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
-
-[Cursor Options]
+[Color1]
+Color=239,68,68</code></pre>
+<p><code>Color0</code> to <code>Color7</code> are black, red, green, yellow, blue, magenta, cyan and white. <code>Color1Intense</code> is the bright red.</p>
+<p>These lines in the profile are useful too:</p>
+<pre class="post-code"><code>[Cursor Options]
 CursorShape=0
 
 [General]
-Command=/bin/bash
-Icon=haltos-logo
-Name=HaltOS
-Parent=FALLBACK/
 TerminalMargin=10
 
 [Scrolling]
@@ -167,11 +182,9 @@ HistoryMode=2
 
 [Terminal Features]
 BlinkingCursorEnabled=true</code></pre>
-<ul><li><code>ColorScheme</code> names the scheme file without its extension.</li><li><code>Font</code> is Qt's font string: family, point size 12, then weight and style fields.</li><li><code>CursorShape=0</code> is a block cursor, and it blinks.</li><li><code>TerminalMargin=10</code> leaves 10 pixels around the text.</li><li><code>HistoryMode=2</code> is unlimited scrollback, useful when an agent prints a long log.</li></ul>
-<h2 id="make-it-the-default">Make it the default</h2>
-<pre class="post-code"><code>kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile HaltOS.profile</code></pre>
-<p>That is the line HaltOS's installer runs per user. It writes the same setting to <code>/etc/xdg/konsolerc</code> for accounts created later. In the UI it is the <strong>Set as Default</strong> button on the Profiles page.</p>
-<h2 id="the-two-line-prompt">The two-line prompt</h2>
+<ul><li><code>CursorShape=0</code> is a block cursor.</li><li><code>TerminalMargin=10</code> leaves 10 pixels around the text.</li><li><code>HistoryMode=2</code> keeps all output, with no limit on scrolling back.</li></ul>
+<h2 id="the-two-line-prompt">A two-line prompt to go with it</h2>
+<figure class="post-figure"><img src="../assets/screens/terminal.png" width="1110" height="380" alt="Konsole on HaltOS: fastfetch with the HALTOS banner, then the two-line prompt with the git branch"><figcaption>Konsole on HaltOS: fastfetch with the HALTOS banner, then the two-line prompt with the git branch</figcaption></figure>
 <p>The prompt is bash, not Konsole, but it is half of how the terminal looks. From <a href="https://github.com/halitsever/haltos/blob/main/shell/haltos-prompt.sh">shell/haltos-prompt.sh</a>:</p>
 <pre class="post-code"><code>__haltos_prompt() {
     local code=$? g='\[\e[38;2;250;250;250m\]' d='\[\e[38;2;113;113;122m\]' \
@@ -185,19 +198,22 @@ BlinkingCursorEnabled=true</code></pre>
 }
 PROMPT_COMMAND="__haltos_prompt${PROMPT_COMMAND:+; $PROMPT_COMMAND}"</code></pre>
 <p>What it does:</p>
-<ul><li>**<code>local code=$?</code> comes first**, before any other command overwrites the exit status of the last thing you ran.</li><li><strong>Branch or commit.</strong> <code>git symbolic-ref --short HEAD</code> prints the branch; on a detached HEAD it falls back to the short commit hash. Outside a repository both fail quietly and the segment disappears.</li><li><strong>Exit code only on failure</strong>, in red: <code>[exit 1]</code>.</li><li><strong>Root is visible.</strong> The sigil is a red <code>#</code> for root and a white <code>$</code> otherwise.</li><li>**<code>\[</code> and <code>\]</code>** wrap every colour code so bash knows they take no space; without them long commands wrap in the wrong place.</li><li><strong>Two lines</strong> keep the input position fixed no matter how long the path or branch is.</li></ul>
+<ul><li><strong><code>local code=$?</code> comes first</strong>, before any other command overwrites the exit status of the last thing you ran.</li><li><strong>Branch or commit.</strong> <code>git symbolic-ref --short HEAD</code> prints the branch; on a detached HEAD it falls back to the short commit hash. Outside a repository both fail quietly and the segment disappears.</li><li><strong>Exit code only on failure</strong>, in red: <code>[exit 1]</code>.</li><li><strong>Root is visible.</strong> The sigil is a red <code>#</code> for root and a white <code>$</code> otherwise.</li><li><strong><code>\[</code> and <code>\]</code></strong> wrap every colour code so bash knows they take no space; without them long commands wrap in the wrong place.</li><li><strong>Two lines</strong> keep the input position fixed no matter how long the path or branch is.</li></ul>
 <p>To use it on any machine, source the file from <code>~/.bashrc</code>. It also runs fastfetch once per terminal; see <a href="install-fastfetch-ubuntu.html">install fastfetch on Ubuntu</a> for that part.</p>
-<h2 id="konsole-and-alacritty">Konsole and Alacritty</h2>
-<p>Konsole is KDE's own terminal, with tabs, split views, profiles per task and Plasma integration such as the Dolphin terminal panel. Alacritty is a separate, GPU-accelerated terminal configured with a TOML file, and it leaves tabs and splits to a multiplexer such as tmux. On a Plasma desktop reached over RDP without a GPU, Konsole is the natural default, which is why HaltOS themes it. The colour values above work in any terminal that takes RGB colours.</p>
-<h2 id="get-the-theme">Get the theme</h2>
-<p><code>install.sh user</code> from the HaltOS repository installs both files, the prompt and the rest of the <a href="../kde-plasma-theme/">KDE Plasma theme</a> on any Plasma 6 machine without root.</p>
+<h2 id="konsole-and-alacritty">Alacritty vs Konsole</h2>
+<div class="post-table"><table><thead><tr><th></th><th>Konsole</th><th>Alacritty</th></tr></thead><tbody><tr><td>Tabs and splits</td><td>Yes</td><td>No, use tmux</td></tr><tr><td>Settings</td><td>Window and files</td><td>One TOML file</td></tr><tr><td>Needs OpenGL</td><td>No</td><td>Yes</td></tr><tr><td>Runs on</td><td>Linux, BSD</td><td>Linux, BSD, macOS, Windows</td></tr></tbody></table></div>
+<p>Take Konsole if you use KDE and want tabs, profiles and the terminal panel in Dolphin. Take Alacritty if you live in tmux, or want the same terminal on every system. Over remote desktop without a GPU, Konsole is the safer choice, which is why HaltOS uses it.</p>
+<h2 id="get-the-theme">The whole desktop in HaltOS Mono</h2>
+<p><code>install.sh user</code> from the HaltOS repository installs the HaltOS Mono scheme, its profile, the prompt and the rest of the <a href="../kde-plasma-theme/">KDE Plasma theme</a> on any Plasma 6 machine without root.</p>
 <h2 id="faq">Questions</h2>
-<h3>Where does Konsole store colour schemes?</h3>
-<p>User colour schemes are .colorscheme files in ~/.local/share/konsole. System-wide ones live in /usr/share/konsole.</p>
-<h3>How do I set the default Konsole profile?</h3>
-<p>In Konsole open Settings, Configure Konsole, Profiles and mark one as default, or set DefaultProfile under [Desktop Entry] in ~/.config/konsolerc.</p>
-<h3>Konsole or Alacritty?</h3>
-<p>Konsole is KDE's terminal with tabs, split views, profiles and desktop integration. Alacritty is a GPU-accelerated terminal configured with a TOML file and no built-in tabs. Pick Konsole if you live in Plasma and want tabs without a multiplexer.</p>
+<h3>Where are Konsole themes stored?</h3>
+<p>Your own are .colorscheme and .profile files in ~/.local/share/konsole. The ones that come with Konsole are in /usr/share/konsole.</p>
+<h3>How do I change the Konsole theme?</h3>
+<p>Open Settings, Configure Konsole, Profiles. Make a new profile or edit yours, choose a color scheme under Appearance, and set the profile as the default.</p>
+<h3>How do I make Konsole transparent?</h3>
+<p>Transparency belongs to the color scheme. Set Opacity below 1 in the .colorscheme file, or edit the scheme under Appearance. Blur=true blurs what is behind the window.</p>
+<h3>Is Alacritty better than Konsole?</h3>
+<p>Alacritty is a small GPU terminal with a TOML file and no tabs. Konsole has tabs, split views, profiles and a settings window. On KDE Plasma, Konsole is the easier choice.</p>
 <h2 id="related">Related posts</h2>
 <ul><li><a href="vim-undo-redo.html">How to undo and redo in Vim</a></li><li><a href="fastfetch-config.html">fastfetch config: build your own with a live preview</a></li><li><a href="sddm-themes.html">SDDM themes that work on Plasma 6, and how to install them</a></li><li><a href="xrdp-session-theme.html">Why xrdp opens a different desktop, and how to theme it</a></li><li><a href="install-fonts-ubuntu.html">Adding a font on Ubuntu so every app can use it</a></li></ul>
     <p class="post-links"><a href="./">All posts</a> <a href="../kde-plasma-theme/">The HaltOS KDE Plasma theme</a></p>
@@ -208,5 +224,6 @@ PROMPT_COMMAND="__haltos_prompt${PROMPT_COMMAND:+; $PROMPT_COMMAND}"</code></pre
   <pre aria-hidden="true">root@haltos:~# shutdown -h never<span class="cursor small"></span></pre>
   <p>HaltOS is open source under the MIT license. Built on Ubuntu and KDE Plasma, neither of which endorses it. Not affiliated with Anthropic.</p>
 </footer>
+<script src="konsole-maker.js" defer></script>
 </body>
 </html>
